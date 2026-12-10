@@ -50,7 +50,7 @@ public class Collection(NodeWithGraph subject, INode predicate) : ICollection<No
         subject.Graph.GetListItems(listRoot).ToList().CopyTo(array, arrayIndex);
     }
 
-    IEnumerator<NodeWithGraph> IEnumerable<NodeWithGraph>.GetEnumerator() => X.GetEnumerator();
+    public IEnumerator<NodeWithGraph> GetEnumerator() => X.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() =>
         ((IEnumerable<INode>)this).GetEnumerator();

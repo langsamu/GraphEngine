@@ -13,7 +13,7 @@ public class Collection<T>(NodeWithGraph subject, INode predicate, Func<NodeWith
 
     public void CopyTo(T[] array, int arrayIndex) => X.ToList().CopyTo(array, arrayIndex);
 
-    public IEnumerator<T> GetEnumerator() => X.Select(parser).GetEnumerator();
+    public new IEnumerator<T> GetEnumerator() => X.Select(parser).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable<T>)this).GetEnumerator();
 
