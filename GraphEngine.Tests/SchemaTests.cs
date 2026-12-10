@@ -83,14 +83,14 @@ public partial class SchemaTests
 
     // TODO: Enable
     // [TestMethod]
-    [DynamicData(nameof(Resources))]
-    public void Comment_is_not_empty(Resource resource)
-    {
-        foreach (var comment in resource.Comments.LiteralNodes())
-        {
-            comment.Value.Should().NotBeEmpty("comments must not be empty");
-        }
-    }
+    // [DynamicData(nameof(Resources))]
+    // public void Comment_is_not_empty(Resource resource)
+    // {
+    //     foreach (var comment in resource.Comments.LiteralNodes())
+    //     {
+    //         comment.Value.Should().NotBeEmpty("comments must not be empty");
+    //     }
+    // }
 
     [TestMethod]
     [DynamicData(nameof(Resources))]
