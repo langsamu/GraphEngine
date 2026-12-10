@@ -5,9 +5,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Using Include="VDS.RDF"/>
-    <Using Alias="Linq" Include="System.Linq.Expressions"/>
-  </ItemGroup>
-
 </Project>

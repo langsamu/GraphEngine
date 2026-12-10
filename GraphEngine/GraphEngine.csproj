@@ -16,11 +16,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Using Include="System.Diagnostics" />
-    <Using Static="true" Include="GraphEngine.Vocabulary" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Remove="Resources\schema.ttl" />
   </ItemGroup>
 

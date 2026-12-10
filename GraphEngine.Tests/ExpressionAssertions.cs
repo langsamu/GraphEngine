@@ -2,10 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using FluentAssertions.Execution;
-using FluentAssertions.Primitives;
-using LinqExpression = System.Linq.Expressions.Expression;
-
 internal class ExpressionAssertions(LinqExpression expression, AssertionChain chain) : ReferenceTypeAssertions<LinqExpression, ExpressionAssertions>(expression, chain)
 {
     protected override string Identifier => "expression";

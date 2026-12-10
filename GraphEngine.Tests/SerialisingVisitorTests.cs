@@ -2,10 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using Microsoft.CSharp.RuntimeBinder;
-using VDS.RDF.Writing;
-using LinqExpression = System.Linq.Expressions.Expression;
-
 [TestClass]
 public class SerialisingVisitorTests
 {
@@ -117,7 +113,7 @@ public class SerialisingVisitorTests
     {
         var expression =
             LinqExpression.Dynamic(
-                Binder.InvokeMember(
+                CSharp.Binder.InvokeMember(
                     CSharpBinderFlags.None,
                     "ToString",
                     null,
@@ -136,7 +132,7 @@ public class SerialisingVisitorTests
     {
         var expression =
             LinqExpression.Dynamic(
-                Binder.BinaryOperation(
+                CSharp.Binder.BinaryOperation(
                     CSharpBinderFlags.None,
                     Linq.ExpressionType.Add,
                     null,

@@ -2,8 +2,6 @@
 
 namespace GraphEngine;
 
-using System.Reflection;
-
 public class Member(NodeWithGraph node) : Node(node)
 {
     public Type Type

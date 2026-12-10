@@ -2,8 +2,6 @@
 
 namespace GraphEngine;
 
-using System.Reflection;
-
 // TODO: Improve derivation
 public class Method(NodeWithGraph node) : Member(node)
 {

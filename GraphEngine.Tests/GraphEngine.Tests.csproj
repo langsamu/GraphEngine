@@ -5,11 +5,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting"/>
-    <Using Include="FluentAssertions"/>
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="dotNetRDF" />
     <PackageReference Include="ExpressionTreeToolkit.Core" />
     <PackageReference Include="FluentAssertions" />

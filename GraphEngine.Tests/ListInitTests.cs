@@ -2,8 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using LinqExpression = System.Linq.Expressions.Expression;
-
 [TestClass]
 public class ListInitTests : TestBase
 {

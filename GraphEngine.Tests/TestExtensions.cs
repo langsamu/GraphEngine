@@ -2,9 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using System.Reflection;
-using FluentAssertions.Execution;
-
 internal static class TestExtensions
 {
     internal static string GetDebugView(this Linq.Expression exp) => (string)typeof(Linq.Expression).GetProperty("DebugView", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(exp);

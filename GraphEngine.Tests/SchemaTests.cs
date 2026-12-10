@@ -2,14 +2,10 @@
 
 namespace GraphEngine.Tests;
 
-using System.Text.RegularExpressions;
-using GraphEngine.Ontology;
-using VDS.RDF.Parsing;
-
 [TestClass]
 public partial class SchemaTests
 {
-    private static readonly Graph OntologyGraph = new();
+    private static readonly Ontology.Graph OntologyGraph = new();
     private static string ontologyString;
 
     [GeneratedRegex(@"^:\p{Lu}\w*", RegexOptions.Multiline)]
@@ -134,7 +130,7 @@ public partial class SchemaTests
 
     [TestMethod]
     [DynamicData(nameof(ObjectProperties))]
-    public void Object_property_ranges_are_classes(Property property)
+    public void Object_property_ranges_are_classes(Ontology.Property property)
     {
         foreach (var range in property.Ranges.Where(Is_from_namespace))
         {
@@ -164,7 +160,7 @@ public partial class SchemaTests
 
     [TestMethod]
     [DynamicData(nameof(Properties))]
-    public void Property_domains_are_classes(Property property)
+    public void Property_domains_are_classes(Ontology.Property property)
     {
         foreach (var domain in property.Domains.Where(Is_from_namespace))
         {
@@ -174,21 +170,21 @@ public partial class SchemaTests
 
     [TestMethod]
     [DynamicData(nameof(Properties))]
-    public void Property_has_one_domain(Property property)
+    public void Property_has_one_domain(Ontology.Property property)
     {
         property.Domains.Should().ContainSingle("properties must have exactly one domain");
     }
 
     [TestMethod]
     [DynamicData(nameof(Properties))]
-    public void Property_has_one_range(Property property)
+    public void Property_has_one_range(Ontology.Property property)
     {
         property.Ranges.Should().ContainSingle("properties must have exactly one range");
     }
 
     [TestMethod]
     [DynamicData(nameof(Properties))]
-    public void Property_name_is_in_camel_case(Property property)
+    public void Property_name_is_in_camel_case(Ontology.Property property)
     {
         Vocabulary.BaseUri.MakeRelativeUri(property.Uri).ToString().Should().MatchRegex(@"^[a-z]([a-z]|[A-Z]|[0-9])*$", "properties must be camelCased");
     }

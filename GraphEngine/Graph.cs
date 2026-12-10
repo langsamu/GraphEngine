@@ -2,9 +2,6 @@
 
 namespace GraphEngine;
 
-using VDS.RDF.Ontology;
-using VDS.RDF.Query.Inference;
-
 public class Graph : WrapperGraph
 {
     private static readonly StaticRdfsReasoner Reasoner = new();

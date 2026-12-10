@@ -2,8 +2,6 @@
 
 namespace GraphEngine;
 
-using System.Collections;
-
 public class Collection(NodeWithGraph subject, INode predicate) : ICollection<NodeWithGraph>
 {
     public int Count => !IsValid(out var listRoot)

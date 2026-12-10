@@ -2,8 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using LinqExpression = System.Linq.Expressions.Expression;
-
 public class TestBase
 {
     protected static void ShouldBe(string rdf, LinqExpression expected)

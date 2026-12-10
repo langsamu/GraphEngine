@@ -2,8 +2,6 @@
 
 namespace GraphEngine;
 
-using System.Collections;
-
 public class Collection<T>(NodeWithGraph subject, INode predicate, Func<NodeWithGraph, T> parser) : Collection(subject, predicate), ICollection<T>
     where T : NodeWithGraph
 {

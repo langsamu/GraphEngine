@@ -2,10 +2,6 @@
 
 namespace GraphEngine;
 
-using System.Dynamic;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-
 public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
 {
     private readonly Dictionary<object, NodeWithGraph> mapping = [];

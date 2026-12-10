@@ -9,8 +9,6 @@
 
 namespace GraphEngine.Tests;
 
-using System.Runtime.CompilerServices;
-
 public class SampleClass
 {
     public static string StaticField;

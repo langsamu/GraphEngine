@@ -2,9 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using Microsoft.CSharp.RuntimeBinder;
-using LinqExpression = System.Linq.Expressions.Expression;
-
 [TestClass]
 public class DynamicTests : TestBase
 {
@@ -13,7 +10,7 @@ public class DynamicTests : TestBase
     {
         var expected =
             LinqExpression.Dynamic(
-                Binder.InvokeMember(
+                CSharp.Binder.InvokeMember(
                     CSharpBinderFlags.None,
                     "ToString",
                     null,
@@ -54,7 +51,7 @@ public class DynamicTests : TestBase
     {
         var expected =
             LinqExpression.Dynamic(
-                Binder.BinaryOperation(
+                CSharp.Binder.BinaryOperation(
                     CSharpBinderFlags.None,
                     Linq.ExpressionType.Add,
                     null,

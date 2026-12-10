@@ -2,9 +2,6 @@
 
 namespace GraphEngine;
 
-using VDS.RDF.Ontology;
-using VDS.RDF.Parsing;
-
 public static partial class Vocabulary
 {
     private const string BaseUriString = "http://example.com/";

@@ -2,9 +2,6 @@
 
 namespace GraphEngine.Tests;
 
-using System.Reflection;
-using LinqExpression = System.Linq.Expressions.Expression;
-
 [TestClass]
 public class SwitchTests
 {

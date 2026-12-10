@@ -1,8 +1,6 @@
-// MIT License, Copyright 2020 Samu Lang
+﻿// MIT License, Copyright 2020 Samu Lang
 
 namespace GraphEngine.Tests;
-
-using LinqExpression = System.Linq.Expressions.Expression;
 
 [TestClass]
 public class ExampleTests
