@@ -4,7 +4,7 @@ permissions:
   contents: read
 
 env:
-    CONFIGURATION: Release
+  CONFIGURATION: Release
 
 on:
   push:
@@ -14,23 +14,23 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 11
+        global-json-file: global.json
 
     - name: Install dependencies
       run: dotnet restore
 
     - name: Build
-      run: dotnet build --no-restore --configuration $Env:CONFIGURATION
+      run: dotnet build --no-restore --configuration $CONFIGURATION
 
     - name: Test
-      run: dotnet test --no-build --coverage --coverage-output-format cobertura
+      run: dotnet test --no-build --configuration $CONFIGURATION --coverage --coverage-output-format cobertura
 
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v7.1.1

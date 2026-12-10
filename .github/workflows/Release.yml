@@ -4,7 +4,8 @@ permissions:
   contents: read
 
 env:
-    CONFIGURATION: Release
+  CONFIGURATION: Release
+  DO_NOT_TRACK: 1
 
 on:
   release:
@@ -12,40 +13,36 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
-    - name: Install tools
-      run: dotnet tool restore
-
-# gitversion calculates assembly version based on tag (etc)
-# adds properties to project file
-# also adds environment variables
-    - name: GitVersion
-      run: dotnet dotnet-gitversion /output buildserver /updateprojectfiles
-
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 11
+        global-json-file: global.json
+
+    - name: Install tools
+      run: dotnet tool restore
+
+    - name: GitVersion
+      run: dotnet dotnet-gitversion --output buildserver
 
     - name: Install dependencies
       run: dotnet restore
 
-# ContinuousIntegrationBuild obfuscates source file paths
     - name: Build
-      run: dotnet build --no-restore --configuration $Env:CONFIGURATION /p:ContinuousIntegrationBuild=true
+      run: dotnet build --no-restore --configuration $CONFIGURATION -p:ContinuousIntegrationBuild=true -p:Version=$GitVersion_SemVer
 
     - name: Test
-      run: dotnet test --no-build --coverage --coverage-output-format cobertura
+      run: dotnet test --no-build --configuration $CONFIGURATION
 
     - name: Pack
-      run: dotnet pack --no-build -p:PackageVersion=$Env:GitVersion_NuGetVersionV2
+      run: dotnet pack --no-build --configuration $CONFIGURATION --output artifacts -p:Version=$GitVersion_SemVer
 
     - name: Publish
       env:
-        NugetKey: ${{ secrets.NuGetKey }}
-      run: dotnet nuget push (Get-ChildItem *.nupkg -Recurse) --api-key $Env:NuGetKey --source https://api.nuget.org/v3/index.json
+        NUGET_KEY: ${{ secrets.NuGetKey }}
+      run: dotnet nuget push "artifacts/*.nupkg" --api-key $NUGET_KEY --source https://api.nuget.org/v3/index.json
