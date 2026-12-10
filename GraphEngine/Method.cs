@@ -16,7 +16,7 @@ public class Method(NodeWithGraph node) : Member(node)
             var methodInfo = Type.SystemType.GetMethod(Name);
 
             var typeArguments = TypeArguments.Select(ta => ta.SystemType).ToArray();
-            if (typeArguments.Any())
+            if (typeArguments.Length != 0)
             {
                 methodInfo = methodInfo.MakeGenericMethod(typeArguments);
             }

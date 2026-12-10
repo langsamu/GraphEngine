@@ -15,7 +15,7 @@ public class Block(NodeWithGraph node) : Expression(node)
 
     public ICollection<Parameter> Variables => Collection(BlockVariables, Parameter.Parse);
 
-    public override Linq.Expression LinqExpression => (type: Type, empty: !Variables.Any()) switch
+    public override Linq.Expression LinqExpression => (type: Type, empty: Variables.Count == 0) switch
     {
         (type: not null, _) => Linq.Expression.Block(
             Type.SystemType,

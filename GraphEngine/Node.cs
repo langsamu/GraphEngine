@@ -4,8 +4,7 @@ namespace GraphEngine;
 
 public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, node?.Graph ?? throw new ArgumentNullException(nameof(node)))
 {
-    public Node(NodeWithGraph node, INode? type = default)
-        : this(node)
+    public Node(NodeWithGraph node, INode? type = default) : this(node)
     {
         if (type is null)
         {
@@ -24,10 +23,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
 
     protected static int AsInt(NodeWithGraph node)
     {
-        if (node is null)
-        {
-            throw new ArgumentNullException(nameof(node));
-        }
+        ArgumentNullException.ThrowIfNull(node);
 
         if (!(node.NodeType == NodeType.Literal && node is ILiteralNode literalNode))
         {
@@ -50,10 +46,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
 
     protected static string AsString(NodeWithGraph node)
     {
-        if (node is null)
-        {
-            throw new ArgumentNullException(nameof(node));
-        }
+        ArgumentNullException.ThrowIfNull(node);
 
         if (!(node.NodeType == NodeType.Literal && node is ILiteralNode literalNode))
         {
@@ -65,10 +58,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
 
     protected static Guid AsGuid(NodeWithGraph node)
     {
-        if (node is null)
-        {
-            throw new ArgumentNullException(nameof(node));
-        }
+        ArgumentNullException.ThrowIfNull(node);
 
         if (!(node.NodeType == NodeType.Uri && node is IUriNode uriNode))
         {
@@ -99,10 +89,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
 
     protected static bool AsBool(NodeWithGraph node)
     {
-        if (node is null)
-        {
-            throw new ArgumentNullException(nameof(node));
-        }
+        ArgumentNullException.ThrowIfNull(node);
 
         if (!(node.NodeType == NodeType.Literal && node is ILiteralNode literalNode))
         {
@@ -128,9 +115,9 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
     protected void SetOptional(INode predicate, object? @object)
     {
         Graph.Retract(
-            Graph.GetTriplesWithSubjectPredicate(
+            [.. Graph.GetTriplesWithSubjectPredicate(
                 this,
-                predicate).ToList());
+                predicate)]);
 
         if (@object is not null)
         {

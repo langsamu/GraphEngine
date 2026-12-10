@@ -11,9 +11,9 @@ public class Property(NodeWithGraph node) : MemberAccess(node, Vocabulary.Proper
         get
         {
             var arguments = Arguments;
-            if (arguments.Any())
+            if (arguments.Count != 0)
             {
-                return Linq.Expression.Property(Expression?.LinqExpression, Name, arguments.LinqExpressions().ToArray());
+                return Linq.Expression.Property(Expression?.LinqExpression, Name, [.. arguments.LinqExpressions()]);
             }
 
             if (Type is Type type)

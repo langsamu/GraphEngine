@@ -21,7 +21,7 @@ public class Type(NodeWithGraph node) : Node(node)
 
             if (t.IsGenericTypeDefinition)
             {
-                return t.MakeGenericType(Arguments.Select(arg => arg.SystemType).ToArray());
+                return t.MakeGenericType([.. Arguments.Select(arg => arg.SystemType)]);
             }
 
             return t;

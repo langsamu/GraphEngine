@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public class Parameter(NodeWithGraph node) : Expression(node)
 {
-    private static readonly IDictionary<INode, Linq.ParameterExpression> Cache = new Dictionary<INode, Linq.ParameterExpression>();
+    private static readonly Dictionary<INode, Linq.ParameterExpression> Cache = [];
 
     public Type Type
     {

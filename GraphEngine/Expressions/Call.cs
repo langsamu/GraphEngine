@@ -6,7 +6,7 @@ public class Call(NodeWithGraph node) : Expression(node)
 {
     public Expression? Instance
     {
-        get => GetOptional(CallInstance, Expression.Parse);
+        get => GetOptional(CallInstance, Parse);
 
         set => SetOptional(CallInstance, value);
     }
@@ -32,7 +32,7 @@ public class Call(NodeWithGraph node) : Expression(node)
         set => SetOptional(CallMethodName, value);
     }
 
-    public ICollection<Expression> Arguments => Collection(CallArguments, Expression.Parse);
+    public ICollection<Expression> Arguments => Collection(CallArguments, Parse);
 
     public ICollection<Type> TypeArguments => Collection(CallTypeArguments, Type.Parse);
 
@@ -46,13 +46,13 @@ public class Call(NodeWithGraph node) : Expression(node)
         Call { Type: not null } => Linq.Expression.Call(
             Type.SystemType,
             MethodName,
-            (from typeArg in TypeArguments select typeArg.SystemType).ToArray(),
-            Arguments.LinqExpressions().ToArray()),
+            [.. (from typeArg in TypeArguments select typeArg.SystemType)],
+            [.. Arguments.LinqExpressions()]),
 
         _ => Linq.Expression.Call(
             Instance.LinqExpression,
             MethodName,
-            (from typeArg in TypeArguments select typeArg.SystemType).ToArray(),
-            Arguments.LinqExpressions().ToArray())
+            [.. (from typeArg in TypeArguments select typeArg.SystemType)],
+            [.. Arguments.LinqExpressions()])
     };
 }
