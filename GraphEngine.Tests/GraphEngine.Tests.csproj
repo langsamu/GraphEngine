@@ -15,10 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <AdditionalFiles Include="..\stylecop.json" Link="stylecop.json" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\GraphEngine\GraphEngine.csproj" />
   </ItemGroup>
 
