@@ -6,13 +6,13 @@ using FluentAssertions.Execution;
 using FluentAssertions.Primitives;
 using LinqExpression = System.Linq.Expressions.Expression;
 
-internal class ExpressionAssertions(LinqExpression expression) : ReferenceTypeAssertions<LinqExpression, ExpressionAssertions>(expression)
+internal class ExpressionAssertions(LinqExpression expression, AssertionChain chain) : ReferenceTypeAssertions<LinqExpression, ExpressionAssertions>(expression, chain)
 {
     protected override string Identifier => "expression";
 
     internal AndConstraint<ExpressionAssertions> Be(LinqExpression expected, string because = "", params object[] becauseArgs)
     {
-        Execute.Assertion
+        this.CurrentAssertionChain
             .BecauseOf(because, becauseArgs)
             .ForCondition(ExpressionTreeToolkit.ExpressionEqualityComparer.Default.Equals(this.Subject, expected))
             .FailWith("Expected {context:expression} to be equal to {0}{reason}, but {1} was not.", expected, this.Subject);
