@@ -1,4 +1,4 @@
-// MIT License, Copyright 2020 Samu Lang
+﻿// MIT License, Copyright 2020 Samu Lang
 
 namespace GraphEngine.Tests;
 
@@ -7,10 +7,16 @@ using GraphEngine.Ontology;
 using VDS.RDF.Parsing;
 
 [TestClass]
-public class SchemaTests
+public partial class SchemaTests
 {
-    private static readonly Ontology.Graph OntologyGraph = new ();
+    private static readonly Graph OntologyGraph = new();
     private static string ontologyString;
+
+    [GeneratedRegex(@"^:\p{Lu}\w*", RegexOptions.Multiline)]
+    private static partial Regex ClassNameExtractor { get; }
+
+    [GeneratedRegex(@"^:\p{Ll}\w*", RegexOptions.Multiline)]
+    private static partial Regex PropertyNameExtractor { get; }
 
     private static IEnumerable<object[]> Ontologies => OntologyGraph.Ontologies.Select(o => new[] { o });
 
@@ -23,12 +29,12 @@ public class SchemaTests
     private static IEnumerable<object[]> Resources => Ontologies.Union(Classes).Union(Properties);
 
     private static IEnumerable<object[]> ClassNames =>
-        Regex.Matches(ontologyString, @"^:\p{Lu}\w*", RegexOptions.Multiline)
+        ClassNameExtractor.Matches(ontologyString)
         .Select(m => m.Value)
         .Pairwise();
 
     private static IEnumerable<object[]> PropertyNames =>
-        Regex.Matches(ontologyString, @"^:\p{Ll}\w*", RegexOptions.Multiline)
+        PropertyNameExtractor.Matches(ontologyString)
         .Select(m => m.Value)
         .Pairwise();
 
@@ -37,7 +43,7 @@ public class SchemaTests
     {
         OntologyGraph.LoadFromEmbeddedResource("GraphEngine.Resources.Schema.ttl, GraphEngine");
 
-        using var reader = new StreamReader(typeof(Ontology.Graph).Assembly.GetManifestResourceStream("GraphEngine.Resources.Schema.ttl"));
+        using var reader = new StreamReader(typeof(Graph).Assembly.GetManifestResourceStream("GraphEngine.Resources.Schema.ttl"));
         ontologyString = reader.ReadToEnd();
     }
 
