@@ -889,9 +889,9 @@ _:g
         var lambdaExpression = (Linq.LambdaExpression)parsed;
         var lambda = lambdaExpression.Compile();
 
-        Assert.AreEqual(g.Triples.Count, 12); // 8 explicit, 4 implicit
+        Assert.AreEqual(12, g.Triples.Count); // 8 explicit, 4 implicit
         var result = lambda.DynamicInvoke(g);
-        Assert.AreEqual(g.Triples.Count, 0);
+        Assert.AreEqual(0, g.Triples.Count);
     }
 
     [TestMethod]
