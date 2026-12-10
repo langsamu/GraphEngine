@@ -40,7 +40,7 @@ jobs:
       run: dotnet build --no-restore --configuration $Env:CONFIGURATION /p:ContinuousIntegrationBuild=true
 
     - name: Test
-      run: dotnet test --no-build --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+      run: dotnet test --no-build --coverage --coverage-output-format cobertura
 
     - name: Pack
       run: dotnet pack --no-build -p:PackageVersion=$Env:GitVersion_NuGetVersionV2
