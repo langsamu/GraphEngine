@@ -1,4 +1,4 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 namespace GraphEngine.Tests;
 
@@ -34,7 +34,7 @@ public class ConstantTests : TestBase
         const string actual = @"
 @prefix : <http://example.com/> .
 
-:s 
+:s
     :constantType [
         :typeName ""System.String"" ;
     ] ;
@@ -54,7 +54,7 @@ public class ConstantTests : TestBase
         const string actual = @"
 @prefix : <http://example.com/> .
 
-:s 
+:s
     :constantValue <urn:s> ;
 .
 ";
@@ -72,7 +72,7 @@ public class ConstantTests : TestBase
         const string actual = @"
 @prefix : <http://example.com/> .
 
-:s 
+:s
     :constantValue """"@en ;
 .
 ";
@@ -90,7 +90,7 @@ public class ConstantTests : TestBase
         const string actual = @"
 @prefix : <http://example.com/> .
 
-:s 
+:s
     :constantValue 0 ;
 .
 ";
@@ -109,7 +109,7 @@ public class ConstantTests : TestBase
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix : <http://example.com/> .
 
-:s 
+:s
     :constantValue ""0""^^xsd:int ;
 .
 ";
@@ -128,7 +128,7 @@ public class ConstantTests : TestBase
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix : <http://example.com/> .
 
-:s 
+:s
     :constantValue ""x"" ;
 .
 ";

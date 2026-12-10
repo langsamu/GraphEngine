@@ -1,6 +1,6 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
-namespace GraphEngine; 
+namespace GraphEngine;
 
 public static partial class Vocabulary
 {

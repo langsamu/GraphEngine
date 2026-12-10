@@ -1,4 +1,4 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 #pragma warning disable IDE0079 // Remove unnecessary suppression
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.

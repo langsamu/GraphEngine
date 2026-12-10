@@ -1,4 +1,4 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 global using Microsoft.CSharp.RuntimeBinder;
 global using System.Collections;

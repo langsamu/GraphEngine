@@ -1,10 +1,10 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 namespace GraphEngine;
 
 public static class Extensions
 {
-    public static NodeWithGraph In(this INode node, IGraph graph) => new (node, graph);
+    public static NodeWithGraph In(this INode node, IGraph graph) => new(node, graph);
 
     internal static IEnumerable<NodeWithGraph> ObjectsOf(this INode predicate, NodeWithGraph subject) =>
         from t in subject.Graph.GetTriplesWithSubjectPredicate(subject, predicate)

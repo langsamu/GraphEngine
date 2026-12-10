@@ -1,4 +1,4 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 namespace GraphEngine;
 
@@ -6,7 +6,7 @@ public static partial class Vocabulary
 {
     private const string BaseUriString = "http://example.com/";
 
-    private static readonly NodeFactory Factory = new (new NodeFactoryOptions());
+    private static readonly NodeFactory Factory = new(new NodeFactoryOptions());
 
     public static Uri BaseUri => UriFactory.Create(BaseUriString);
 

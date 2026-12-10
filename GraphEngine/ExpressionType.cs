@@ -1,4 +1,4 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 namespace GraphEngine;
 
@@ -137,5 +137,5 @@ public class ExpressionType(NodeWithGraph node) : Node(node)
             var unknown => throw new InvalidOperationException($"Uknown expression type {unknown}")
         }, graph));
 
-    internal static ExpressionType Parse(NodeWithGraph node) => new (node);
+    internal static ExpressionType Parse(NodeWithGraph node) => new(node);
 }

@@ -3,7 +3,7 @@
 @prefix : <http://example.com/> .
 @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:fibonacci 
+:fibonacci
     :parameterType [
         :typeName "System.Func`2" ;
         :typeArguments (
@@ -17,7 +17,7 @@
     ] ;
 .
 
-:n 
+:n
     :parameterType [
         :typeName "System.Int64" ;
     ] ;

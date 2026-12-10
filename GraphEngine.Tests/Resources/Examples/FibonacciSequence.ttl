@@ -3,7 +3,7 @@
 @prefix : <http://example.com/> .
 @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:fibonacci 
+:fibonacci
     a :Variable ;
     :parameterType [
         a :Type ;
@@ -21,7 +21,7 @@
     ] ;
 .
 
-:n 
+:n
     a :Parameter ;
     :parameterType [
         a :Type ;

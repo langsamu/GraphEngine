@@ -3,17 +3,17 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 :Lambda
-	a rdfs:Class ;
+    a rdfs:Class ;
 .
 
 :Parameter
-	a rdfs:Class ;
+    a rdfs:Class ;
 .
 
 :lambdaBody
-	a rdf:Property ;
+    a rdf:Property ;
 .
 
 :lambdaParameters
-	a rdf:Property ;
+    a rdf:Property ;
 .

@@ -1,4 +1,4 @@
-﻿// MIT License, Copyright 2020 Samu Lang
+// MIT License, Copyright 2020 Samu Lang
 
 <#@ assembly name="System.Core" #>
 <#@ import namespace="System.Linq.Expressions" #>
@@ -7,7 +7,6 @@
 <#
     GenerateNamespace();
 #>
-
 <#+
 private void GenerateNamespace()
 {#>
