@@ -9,7 +9,7 @@
 
 namespace GraphEngine.Tests;
 
-public class SampleClass
+internal class SampleClass
 {
     public static string StaticField;
     public string InstanceField;
@@ -65,7 +65,7 @@ public class SampleClass
     }
 }
 
-public class SampleDerivedClass : SampleClass
+internal sealed class SampleDerivedClass : SampleClass
 {
 }
 
