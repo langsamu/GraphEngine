@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path=".filenesting.json" />
     <File Path=".github/workflows/CI.yml" />
     <File Path=".github/workflows/Release.yml" />
     <File Path="Directory.Build.props" />
