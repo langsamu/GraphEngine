@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-internal sealed partial class Loop(GraphWrapperNode node) : Expression(node)
+public partial class Loop(GraphWrapperNode node) : Expression(node)
 {
     public Expression Body
     {

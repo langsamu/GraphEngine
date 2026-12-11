@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-internal sealed partial class Loop
+public partial class Loop
 {
     public override Linq.Expression LinqExpression => this switch
     {
