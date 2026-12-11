@@ -6,30 +6,30 @@ public class SymbolDocument(NodeWithGraph node) : Node(node)
 {
     public string FileName
     {
-        get => GetRequired(SymbolDocumentFileName, AsString);
+        get => this.Singular(SymbolDocumentFileName, ValueMappings.As<string>, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(SymbolDocumentFileName, value);
+        set => this.Overwrite(SymbolDocumentFileName, value);
     }
 
     public Guid? Language
     {
-        get => GetOptionalS(SymbolDocumentLanguage, AsGuid);
+        get => this.Singular(SymbolDocumentLanguage, Mapping(AsGuid), throwWhenMore: true);
 
-        set => SetOptional(SymbolDocumentLanguage, value);
+        set => this.OverwriteNullable(SymbolDocumentLanguage, value, NodeFromGuid);
     }
 
     public Guid? LanguageVendor
     {
-        get => GetOptionalS(SymbolDocumentLanguageVendor, AsGuid);
+        get => this.Singular(SymbolDocumentLanguageVendor, Mapping(AsGuid), throwWhenMore: true);
 
-        set => SetOptional(SymbolDocumentLanguageVendor, value);
+        set => this.OverwriteNullable(SymbolDocumentLanguageVendor, value, NodeFromGuid);
     }
 
     public Guid? DocumentType
     {
-        get => GetOptionalS(SymbolDocumentDocumentType, AsGuid);
+        get => this.Singular(SymbolDocumentDocumentType, Mapping(AsGuid), throwWhenMore: true);
 
-        set => SetOptional(SymbolDocumentDocumentType, value);
+        set => this.OverwriteNullable(SymbolDocumentDocumentType, value, NodeFromGuid);
     }
 
     public Linq.SymbolDocumentInfo LinqDocument => this switch

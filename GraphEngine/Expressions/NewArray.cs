@@ -8,9 +8,9 @@ public abstract class NewArray(NodeWithGraph node, INode type) : Expression(node
 
     public Type Type
     {
-        get => GetRequired(NewArrayType, Type.Parse);
+        get => this.Singular(NewArrayType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(NewArrayType, value);
+        set => this.Overwrite(NewArrayType, value);
     }
 
     public ICollection<Expression> Expressions => Collection(NewArrayExpressions, Expression.Parse);

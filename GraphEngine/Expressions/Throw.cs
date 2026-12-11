@@ -6,16 +6,16 @@ public class Throw(NodeWithGraph node, INode? type = default) : Expression(node,
 {
     public Expression? Value
     {
-        get => GetOptional(ThrowValue, Expression.Parse);
+        get => this.Singular(ThrowValue, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(ThrowValue, value);
+        set => this.OverwriteNullable(ThrowValue, value);
     }
 
     public Type? Type
     {
-        get => GetOptional(ThrowType, Type.Parse);
+        get => this.Singular(ThrowType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(ThrowType, value);
+        set => this.OverwriteNullable(ThrowType, value);
     }
 
     public override Linq.Expression LinqExpression =>

@@ -6,9 +6,9 @@ public class ArrayAccess(NodeWithGraph node) : Expression(node)
 {
     public Expression Array
     {
-        get => GetRequired(ArrayAccessArray, Expression.Parse);
+        get => this.Singular(ArrayAccessArray, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ArrayAccessArray, value);
+        set => this.Overwrite(ArrayAccessArray, value);
     }
 
     public ICollection<Expression> Indexes => Collection(ArrayAccessIndexes, Expression.Parse);

@@ -6,9 +6,9 @@ public class Type(NodeWithGraph node) : Node(node)
 {
     public string Name
     {
-        get => GetRequired(TypeName, AsString);
+        get => this.Singular(TypeName, ValueMappings.As<string>, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(TypeName, value);
+        set => this.Overwrite(TypeName, value);
     }
 
     public ICollection<Type> Arguments => Collection(TypeArguments, Parse);

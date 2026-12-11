@@ -6,16 +6,16 @@ public abstract class Binder(NodeWithGraph node, INode type) : Node(node, type)
 {
     public string Name
     {
-        get => GetRequired(BinderName, AsString);
+        get => this.Singular(BinderName, ValueMappings.As<string>, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetOptional(BinderName, value);
+        set => this.OverwriteNullable(BinderName, value);
     }
 
     public ExpressionType? ExpressionType
     {
-        get => GetOptional(BinderExpressionType, ExpressionType.Parse);
+        get => this.Singular(BinderExpressionType, Mapping(ExpressionType.Parse), throwWhenMore: true);
 
-        set => SetOptional(BinderExpressionType, value);
+        set => this.OverwriteNullable(BinderExpressionType, value);
     }
 
     public ICollection<ArgumentInfo> Arguments => Collection(BinderArguments, ArgumentInfo.Parse);

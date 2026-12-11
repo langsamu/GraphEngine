@@ -6,16 +6,16 @@ public class Constant(NodeWithGraph node) : Expression(node)
 {
     public object? Value
     {
-        get => GetOptional(ConstantValue, AsObject);
+        get => this.Singular(ConstantValue, Mapping(AsObject), throwWhenMore: true);
 
-        set => SetOptional(ConstantValue, value);
+        set => this.OverwriteNullable(ConstantValue, value, (v, g) => v.AsNode(g).In(g));
     }
 
     public Type? Type
     {
-        get => GetOptional(ConstantType, Type.Parse);
+        get => this.Singular(ConstantType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(ConstantType, value);
+        set => this.OverwriteNullable(ConstantType, value);
     }
 
     public override Linq.Expression LinqExpression => Type switch

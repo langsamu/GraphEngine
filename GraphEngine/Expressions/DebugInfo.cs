@@ -6,37 +6,37 @@ public class DebugInfo(NodeWithGraph node, INode? type = default) : Expression(n
 {
     public SymbolDocument Document
     {
-        get => GetRequired(DebugInfoDocument, n => new SymbolDocument(n));
+        get => this.Singular(DebugInfoDocument, Mapping(n => new SymbolDocument(n)), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(DebugInfoDocument, value);
+        set => this.Overwrite(DebugInfoDocument, value);
     }
 
     public int StartLine
     {
-        get => GetRequiredS(DebugInfoStartLine, AsInt);
+        get => this.Singular(DebugInfoStartLine, Mapping(AsInt), throwWhenMissing: true, throwWhenMore: true);
 
-        set => SetRequired(DebugInfoStartLine, value);
+        set => this.Overwrite(DebugInfoStartLine, value);
     }
 
     public int StartColumn
     {
-        get => GetRequiredS(DebugInfoStartColumn, AsInt);
+        get => this.Singular(DebugInfoStartColumn, Mapping(AsInt), throwWhenMissing: true, throwWhenMore: true);
 
-        set => SetRequired(DebugInfoStartColumn, value);
+        set => this.Overwrite(DebugInfoStartColumn, value);
     }
 
     public int EndLine
     {
-        get => GetRequiredS(DebugInfoEndLine, AsInt);
+        get => this.Singular(DebugInfoEndLine, Mapping(AsInt), throwWhenMissing: true, throwWhenMore: true);
 
-        set => SetRequired(DebugInfoEndLine, value);
+        set => this.Overwrite(DebugInfoEndLine, value);
     }
 
     public int EndColumn
     {
-        get => GetRequiredS(DebugInfoEndColumn, AsInt);
+        get => this.Singular(DebugInfoEndColumn, Mapping(AsInt), throwWhenMissing: true, throwWhenMore: true);
 
-        set => SetRequired(DebugInfoEndColumn, value);
+        set => this.Overwrite(DebugInfoEndColumn, value);
     }
 
     public override Linq.Expression LinqExpression => Linq.Expression.DebugInfo(Document.LinqDocument, StartLine, StartColumn, EndLine, EndColumn);

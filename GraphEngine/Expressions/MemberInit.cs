@@ -6,9 +6,9 @@ public class MemberInit(NodeWithGraph node) : Expression(node)
 {
     public New NewExpression
     {
-        get => GetRequired(MemberInitNewExpression, New.Parse);
+        get => this.Singular(MemberInitNewExpression, Mapping(New.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(MemberInitNewExpression, value);
+        set => this.Overwrite(MemberInitNewExpression, value);
     }
 
     public ICollection<BaseBind> Bindings => Collection(MemberInitBindings, BaseBind.Parse);

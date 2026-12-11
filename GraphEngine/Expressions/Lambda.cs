@@ -6,9 +6,9 @@ public class Lambda(NodeWithGraph node) : Expression(node)
 {
     public Expression Body
     {
-        get => GetRequired(LambdaBody, Expression.Parse);
+        get => this.Singular(LambdaBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(LambdaBody, value);
+        set => this.Overwrite(LambdaBody, value);
     }
 
     public ICollection<Parameter> Parameters => Collection(LambdaParameters, Parameter.Parse);

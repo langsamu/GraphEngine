@@ -6,16 +6,16 @@ public class Member(NodeWithGraph node) : Node(node)
 {
     public Type Type
     {
-        get => GetRequired(MemberType, Type.Parse);
+        get => this.Singular(MemberType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(MemberType, value);
+        set => this.Overwrite(MemberType, value);
     }
 
     public string Name
     {
-        get => GetRequired(MemberName, AsString);
+        get => this.Singular(MemberName, ValueMappings.As<string>, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(MemberName, value);
+        set => this.Overwrite(MemberName, value);
     }
 
     public MemberInfo ReflectionMember => Type.SystemType.GetMember(Name).Single();

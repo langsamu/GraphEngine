@@ -8,16 +8,16 @@ public class Parameter(NodeWithGraph node) : Expression(node)
 
     public Type Type
     {
-        get => GetRequired(ParameterType, Type.Parse);
+        get => this.Singular(ParameterType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ParameterType, value);
+        set => this.Overwrite(ParameterType, value);
     }
 
     public string? Name
     {
-        get => GetOptional(ParameterName, AsString);
+        get => this.Singular(ParameterName, ValueMappings.As<string>, throwWhenMore: true);
 
-        set => SetOptional(ParameterName, value);
+        set => this.OverwriteNullable(ParameterName, value);
     }
 
     public override Linq.Expression LinqExpression => LinqParameter;

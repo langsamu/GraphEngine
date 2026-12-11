@@ -6,30 +6,30 @@ public class Try(NodeWithGraph node) : Expression(node)
 {
     public Type? Type
     {
-        get => GetOptional(TryType, Type.Parse);
+        get => this.Singular(TryType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(TryType, value);
+        set => this.OverwriteNullable(TryType, value);
     }
 
     public Expression Body
     {
-        get => GetRequired(TryBody, Expression.Parse);
+        get => this.Singular(TryBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(TryBody, value);
+        set => this.Overwrite(TryBody, value);
     }
 
     public Expression? Finally
     {
-        get => GetOptional(TryFinally, Expression.Parse);
+        get => this.Singular(TryFinally, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(TryFinally, value);
+        set => this.OverwriteNullable(TryFinally, value);
     }
 
     public Expression? Fault
     {
-        get => GetOptional(TryFault, Expression.Parse);
+        get => this.Singular(TryFault, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(TryFault, value);
+        set => this.OverwriteNullable(TryFault, value);
     }
 
     public ICollection<Catch> Handlers => Collection(TryHandlers, Catch.Parse);

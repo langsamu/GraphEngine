@@ -6,30 +6,30 @@ public class Switch(NodeWithGraph node) : Expression(node)
 {
     public Type? Type
     {
-        get => GetOptional(SwitchType, Type.Parse);
+        get => this.Singular(SwitchType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(SwitchType, value);
+        set => this.OverwriteNullable(SwitchType, value);
     }
 
     public Expression SwitchValue
     {
-        get => GetRequired(SwitchSwitchValue, Expression.Parse);
+        get => this.Singular(SwitchSwitchValue, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(SwitchSwitchValue, value);
+        set => this.Overwrite(SwitchSwitchValue, value);
     }
 
     public Expression? DeafultBody
     {
-        get => GetOptional(SwitchDefaultBody, Expression.Parse);
+        get => this.Singular(SwitchDefaultBody, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(SwitchDefaultBody, value);
+        set => this.OverwriteNullable(SwitchDefaultBody, value);
     }
 
     public Method? Comparison
     {
-        get => GetOptional(SwitchComparison, Method.Parse);
+        get => this.Singular(SwitchComparison, Mapping(Method.Parse), throwWhenMore: true);
 
-        set => SetOptional(SwitchComparison, value);
+        set => this.OverwriteNullable(SwitchComparison, value);
     }
 
     public ICollection<Case> Cases => Collection(SwitchCases, Case.Parse);

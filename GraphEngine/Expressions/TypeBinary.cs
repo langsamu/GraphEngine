@@ -6,23 +6,23 @@ public class TypeBinary(NodeWithGraph node) : Expression(node)
 {
     public ExpressionType ExpressionType
     {
-        get => GetRequired(TypeBinaryExpressionType, ExpressionType.Parse);
+        get => this.Singular(TypeBinaryExpressionType, Mapping(ExpressionType.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(TypeBinaryExpressionType, value);
+        set => this.Overwrite(TypeBinaryExpressionType, value);
     }
 
     public Expression Expression
     {
-        get => GetRequired(TypeBinaryExpression, Expression.Parse);
+        get => this.Singular(TypeBinaryExpression, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(TypeBinaryExpression, value);
+        set => this.Overwrite(TypeBinaryExpression, value);
     }
 
     public Type Type
     {
-        get => GetRequired(TypeBinaryType, Type.Parse);
+        get => this.Singular(TypeBinaryType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(TypeBinaryType, value);
+        set => this.Overwrite(TypeBinaryType, value);
     }
 
     public override Linq.Expression LinqExpression => ExpressionType.LinqExpressionType switch

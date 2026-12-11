@@ -6,9 +6,9 @@ public class Invoke(NodeWithGraph node) : Expression(node)
 {
     public Expression Expression
     {
-        get => GetRequired(InvokeExpression, Expression.Parse);
+        get => this.Singular(InvokeExpression, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(InvokeExpression, value);
+        set => this.Overwrite(InvokeExpression, value);
     }
 
     public ICollection<Expression> Arguments => Collection(InvokeArguments, Expression.Parse);

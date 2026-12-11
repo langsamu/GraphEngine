@@ -6,9 +6,9 @@ public class Default(NodeWithGraph node) : Expression(node)
 {
     public Type Type
     {
-        get => GetRequired(DefaultType, Type.Parse);
+        get => this.Singular(DefaultType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(DefaultType, value);
+        set => this.Overwrite(DefaultType, value);
     }
 
     public override Linq.Expression LinqExpression => Linq.Expression.Default(Type.SystemType);

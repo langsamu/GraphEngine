@@ -6,44 +6,44 @@ public class Binary(NodeWithGraph node, INode? type = default) : Expression(node
 {
     public Expression Left
     {
-        get => GetRequired(BinaryLeft, Expression.Parse);
+        get => this.Singular(BinaryLeft, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(BinaryLeft, value);
+        set => this.Overwrite(BinaryLeft, value);
     }
 
     public Expression Right
     {
-        get => GetRequired(BinaryRight, Expression.Parse);
+        get => this.Singular(BinaryRight, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(BinaryRight, value);
+        set => this.Overwrite(BinaryRight, value);
     }
 
     public ExpressionType ExpressionType
     {
-        get => GetRequired(BinaryExpressionType, ExpressionType.Parse);
+        get => this.Singular(BinaryExpressionType, Mapping(ExpressionType.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(BinaryExpressionType, value);
+        set => this.Overwrite(BinaryExpressionType, value);
     }
 
     public Method? Method
     {
-        get => GetOptional(BinaryMethod, Method.Parse);
+        get => this.Singular(BinaryMethod, Mapping(Method.Parse), throwWhenMore: true);
 
-        set => SetOptional(BinaryMethod, value);
+        set => this.OverwriteNullable(BinaryMethod, value);
     }
 
     public bool? LiftToNull
     {
-        get => GetOptionalS(BinaryLiftToNull, AsBool);
+        get => this.Singular(BinaryLiftToNull, ValueMappings.As<bool?>, throwWhenMore: true);
 
-        set => SetOptional(BinaryLiftToNull, value);
+        set => this.OverwriteNullable(BinaryLiftToNull, value);
     }
 
     public Lambda? Conversion
     {
-        get => GetOptional(BinaryConversion, Lambda.Parse);
+        get => this.Singular(BinaryConversion, Mapping(Lambda.Parse), throwWhenMore: true);
 
-        set => SetOptional(BinaryConversion, value);
+        set => this.OverwriteNullable(BinaryConversion, value);
     }
 
     public override Linq.Expression LinqExpression =>

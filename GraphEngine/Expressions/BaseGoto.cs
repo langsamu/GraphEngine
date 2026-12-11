@@ -6,23 +6,23 @@ public abstract class BaseGoto(NodeWithGraph node, INode type) : Expression(node
 {
     public Target Target
     {
-        get => GetRequired(GotoTarget, Target.Parse);
+        get => this.Singular(GotoTarget, Mapping(Target.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(GotoTarget, value);
+        set => this.Overwrite(GotoTarget, value);
     }
 
     public Type? Type
     {
-        get => GetOptional(GotoType, Type.Parse);
+        get => this.Singular(GotoType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(GotoType, value);
+        set => this.OverwriteNullable(GotoType, value);
     }
 
     public Expression? Value
     {
-        get => GetOptional(GotoValue, Expression.Parse);
+        get => this.Singular(GotoValue, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(GotoValue, value);
+        set => this.OverwriteNullable(GotoValue, value);
     }
 
     public override Linq.Expression LinqExpression => Linq.Expression.MakeGoto(Kind, Target.LinqTarget, Value?.LinqExpression, Type?.SystemType ?? typeof(void));

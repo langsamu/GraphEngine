@@ -8,16 +8,16 @@ public class Target(NodeWithGraph node) : Node(node)
 
     public Type? Type
     {
-        get => GetOptional(TargetType, Type.Parse);
+        get => this.Singular(TargetType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(TargetType, value);
+        set => this.OverwriteNullable(TargetType, value);
     }
 
     public string? Name
     {
-        get => GetOptional(TargetName, AsString);
+        get => this.Singular(TargetName, ValueMappings.As<string>, throwWhenMore: true);
 
-        set => SetOptional(TargetName, value);
+        set => this.OverwriteNullable(TargetName, value);
     }
 
     public Linq.LabelTarget LinqTarget

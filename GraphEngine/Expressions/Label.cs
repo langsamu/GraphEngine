@@ -6,16 +6,16 @@ public class Label(NodeWithGraph node) : Expression(node)
 {
     public Target Target
     {
-        get => GetRequired(LabelTarget, Target.Parse);
+        get => this.Singular(LabelTarget, Mapping(Target.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(LabelTarget, value);
+        set => this.Overwrite(LabelTarget, value);
     }
 
     public Expression? DefaultValue
     {
-        get => GetOptional(LabelDefaultValue, Expression.Parse);
+        get => this.Singular(LabelDefaultValue, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(LabelDefaultValue, value);
+        set => this.OverwriteNullable(LabelDefaultValue, value);
     }
 
     public override Linq.Expression LinqExpression => Linq.Expression.Label(Target.LinqTarget, DefaultValue?.LinqExpression);

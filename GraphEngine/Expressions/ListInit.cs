@@ -7,9 +7,9 @@ public class ListInit(NodeWithGraph node) : Expression(node)
 {
     public New NewExpression
     {
-        get => GetRequired(ListInitNewExpression, New.Parse);
+        get => this.Singular(ListInitNewExpression, Mapping(New.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ListInitNewExpression, value);
+        set => this.Overwrite(ListInitNewExpression, value);
     }
 
     public ICollection<ElementInit> Initializers => Collection(ListInitInitializers, ElementInit.Parse);

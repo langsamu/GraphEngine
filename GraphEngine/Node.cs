@@ -18,7 +18,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
     {
         get => Vocabulary.RdfType.ObjectOf(this);
 
-        set => SetOptional(Vocabulary.RdfType, value);
+        set => this.OverwriteNullable(Vocabulary.RdfType, value);
     }
 
     protected static int AsInt(NodeWithGraph node)
@@ -44,19 +44,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
         _ => node.AsObject()
     };
 
-    protected static string AsString(NodeWithGraph node)
-    {
-        ArgumentNullException.ThrowIfNull(node);
-
-        if (!(node.NodeType == NodeType.Literal && node is ILiteralNode literalNode))
-        {
-            throw new InvalidOperationException($"{node} is not literal node");
-        }
-
-        return literalNode.Value;
-    }
-
-    protected static Guid AsGuid(NodeWithGraph node)
+    protected static Guid? AsGuid(NodeWithGraph node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -87,68 +75,16 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
         return g;
     }
 
-    protected static bool AsBool(NodeWithGraph node)
-    {
-        ArgumentNullException.ThrowIfNull(node);
-
-        if (!(node.NodeType == NodeType.Literal && node is ILiteralNode literalNode))
-        {
-            throw new InvalidOperationException($"{node} is not literal node");
-        }
-
-        if (!bool.TryParse(literalNode.Value, out var b))
-        {
-            throw new InvalidOperationException($"{node} is not valid bool");
-        }
-
-        return b;
-    }
-
     protected ICollection<T> Collection<T>(INode predicate, Func<NodeWithGraph, T> parser)
         where T : NodeWithGraph =>
         new Collection<T>(this, predicate, parser);
 
-    protected void SetRequired(INode predicate, object @object) => SetOptional(
-        predicate,
-        @object ?? throw new ArgumentNullException(nameof(@object)));
-
-    protected void SetOptional(INode predicate, object? @object)
+    protected static ValueMapping<T> Mapping<T>(Func<NodeWithGraph, T> parse) => node => node switch
     {
-        Graph.Retract(
-            [.. Graph.GetTriplesWithSubjectPredicate(
-                this,
-                predicate)]);
+        null => default,
+        _ => parse(node.In(node.Graph))
+    };
 
-        if (@object is not null)
-        {
-            Graph.Assert(this, predicate, @object.AsNode(Graph));
-        }
-    }
-
-    protected T? GetOptional<T>(INode predicate, Func<NodeWithGraph, T> parser)
-        where T : class =>
-        predicate.ObjectsOf(this).Select(parser).SingleOrDefault();
-
-    protected T? GetOptionalS<T>(INode predicate, Func<NodeWithGraph, T> parser)
-        where T : struct
-    {
-        var list = predicate.ObjectsOf(this).Select(parser).ToList();
-
-        if (list.Count == 0)
-        {
-            return null;
-        }
-
-        return list.Single();
-    }
-
-    protected T GetRequired<T>(INode predicate, Func<NodeWithGraph, T> parser)
-        where T : class =>
-        GetOptional<T>(predicate, parser)
-        ?? throw new GraphEngineException($"Single {predicate} not found on {this}");
-
-    protected T GetRequiredS<T>(INode predicate, Func<NodeWithGraph, T> parser)
-        where T : struct =>
-        GetOptionalS<T>(predicate, parser)
-        ?? throw new GraphEngineException($"Single {predicate} not found on {this}");
+    protected static GraphWrapperNode NodeFromGuid(Guid? guid, IGraph graph) =>
+        NodeMappings.From(new Uri($"urn:uuid:{guid}"), graph);
 }

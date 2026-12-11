@@ -6,30 +6,30 @@ public class Unary(NodeWithGraph node) : Expression(node)
 {
     public Expression Operand
     {
-        get => GetRequired(UnaryOperand, Expression.Parse);
+        get => this.Singular(UnaryOperand, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(UnaryOperand, value);
+        set => this.Overwrite(UnaryOperand, value);
     }
 
     public Type? Type
     {
-        get => GetOptional(UnaryType, Type.Parse);
+        get => this.Singular(UnaryType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(UnaryType, value);
+        set => this.OverwriteNullable(UnaryType, value);
     }
 
     public ExpressionType ExpressionType
     {
-        get => GetRequired(UnaryExpressionType, ExpressionType.Parse);
+        get => this.Singular(UnaryExpressionType, Mapping(ExpressionType.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(UnaryExpressionType, value);
+        set => this.Overwrite(UnaryExpressionType, value);
     }
 
     public Method? Method
     {
-        get => GetOptional(UnaryMethod, Method.Parse);
+        get => this.Singular(UnaryMethod, Mapping(Method.Parse), throwWhenMore: true);
 
-        set => SetOptional(UnaryMethod, value);
+        set => this.OverwriteNullable(UnaryMethod, value);
     }
 
     public override Linq.Expression LinqExpression => Linq.Expression.MakeUnary(

@@ -6,30 +6,30 @@ public class Catch(NodeWithGraph node) : Node(node)
 {
     public Type? Type
     {
-        get => GetOptional(CatchType, Type.Parse);
+        get => this.Singular(CatchType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(CatchType, value);
+        set => this.OverwriteNullable(CatchType, value);
     }
 
     public Expression Body
     {
-        get => GetRequired(CatchBody, Expression.Parse);
+        get => this.Singular(CatchBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(CatchBody, value);
+        set => this.Overwrite(CatchBody, value);
     }
 
     public Parameter? Variable
     {
-        get => GetOptional(CatchVariable, Parameter.Parse);
+        get => this.Singular(CatchVariable, Mapping(Parameter.Parse), throwWhenMore: true);
 
-        set => SetOptional(CatchVariable, value);
+        set => this.OverwriteNullable(CatchVariable, value);
     }
 
     public Expression? Filter
     {
-        get => GetOptional(CatchFilter, Expression.Parse);
+        get => this.Singular(CatchFilter, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(CatchFilter, value);
+        set => this.OverwriteNullable(CatchFilter, value);
     }
 
     public Linq.CatchBlock LinqCatchBlock => this switch

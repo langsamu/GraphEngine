@@ -6,9 +6,9 @@ public class Bind(NodeWithGraph node) : BaseBind(node, Vocabulary.Bind)
 {
     public Expression Expression
     {
-        get => GetRequired(BindExpression, Expression.Parse);
+        get => this.Singular(BindExpression, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(BindExpression, value);
+        set => this.Overwrite(BindExpression, value);
     }
 
     public override Linq.MemberBinding LinqMemberBinding => Linq.Expression.Bind(Member.ReflectionMember, Expression.LinqExpression);

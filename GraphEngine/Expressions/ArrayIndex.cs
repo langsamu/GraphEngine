@@ -6,16 +6,16 @@ public class ArrayIndex(NodeWithGraph node) : Expression(node)
 {
     public Expression Array
     {
-        get => GetRequired(ArrayIndexArray, Expression.Parse);
+        get => this.Singular(ArrayIndexArray, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ArrayIndexArray, value);
+        set => this.Overwrite(ArrayIndexArray, value);
     }
 
     public Expression? Index
     {
-        get => GetOptional(ArrayIndexIndex, Expression.Parse);
+        get => this.Singular(ArrayIndexIndex, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(ArrayIndexIndex, value);
+        set => this.OverwriteNullable(ArrayIndexIndex, value);
     }
 
     public ICollection<Expression> Indexes => Collection(ArrayIndexIndexes, Expression.Parse);

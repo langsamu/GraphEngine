@@ -6,9 +6,9 @@ public class Case(NodeWithGraph node) : Node(node)
 {
     public Expression Body
     {
-        get => GetRequired(CaseBody, Expression.Parse);
+        get => this.Singular(CaseBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(CaseBody, value);
+        set => this.Overwrite(CaseBody, value);
     }
 
     public ICollection<Expression> TestValues => Collection(CaseTestValues, Expression.Parse);

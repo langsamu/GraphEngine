@@ -6,9 +6,9 @@ public class ElementInit(NodeWithGraph node) : Node(node)
 {
     public Method AddMethod
     {
-        get => GetRequired(ElementInitAddMethod, Method.Parse);
+        get => this.Singular(ElementInitAddMethod, Mapping(Method.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ElementInitAddMethod, value);
+        set => this.Overwrite(ElementInitAddMethod, value);
     }
 
     public ICollection<Expression> Arguments => Collection(ElementInitArguments, Expression.Parse);

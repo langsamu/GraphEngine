@@ -6,30 +6,30 @@ public class Condition(NodeWithGraph node, INode? type = default) : Expression(n
 {
     public Expression Test
     {
-        get => GetRequired(ConditionTest, Expression.Parse);
+        get => this.Singular(ConditionTest, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ConditionTest, value);
+        set => this.Overwrite(ConditionTest, value);
     }
 
     public Expression IfTrue
     {
-        get => GetRequired(ConditionIfTrue, Expression.Parse);
+        get => this.Singular(ConditionIfTrue, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ConditionIfTrue, value);
+        set => this.Overwrite(ConditionIfTrue, value);
     }
 
     public Expression IfFalse
     {
-        get => GetRequired(ConditionIfFalse, Expression.Parse);
+        get => this.Singular(ConditionIfFalse, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(ConditionIfFalse, value);
+        set => this.Overwrite(ConditionIfFalse, value);
     }
 
     public Type? Type
     {
-        get => GetOptional(ConditionType, Type.Parse);
+        get => this.Singular(ConditionType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(ConditionType, value);
+        set => this.OverwriteNullable(ConditionType, value);
     }
 
     public override Linq.Expression LinqExpression => Type switch

@@ -6,30 +6,30 @@ public class Call(NodeWithGraph node) : Expression(node)
 {
     public Expression? Instance
     {
-        get => GetOptional(CallInstance, Parse);
+        get => this.Singular(CallInstance, Mapping(Parse), throwWhenMore: true);
 
-        set => SetOptional(CallInstance, value);
+        set => this.OverwriteNullable(CallInstance, value);
     }
 
     public Type? Type
     {
-        get => GetOptional(CallType, Type.Parse);
+        get => this.Singular(CallType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(CallType, value);
+        set => this.OverwriteNullable(CallType, value);
     }
 
     public Method? Method
     {
-        get => GetOptional(CallMethod, Method.Parse);
+        get => this.Singular(CallMethod, Mapping(Method.Parse), throwWhenMore: true);
 
-        set => SetOptional(CallMethod, value);
+        set => this.OverwriteNullable(CallMethod, value);
     }
 
     public string? MethodName
     {
-        get => GetOptional(CallMethodName, AsString);
+        get => this.Singular(CallMethodName, ValueMappings.As<string>, throwWhenMore: true);
 
-        set => SetOptional(CallMethodName, value);
+        set => this.OverwriteNullable(CallMethodName, value);
     }
 
     public ICollection<Expression> Arguments => Collection(CallArguments, Parse);

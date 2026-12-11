@@ -6,9 +6,9 @@ public class Block(NodeWithGraph node) : Expression(node)
 {
     public Type? Type
     {
-        get => GetOptional(BlockType, Type.Parse);
+        get => this.Singular(BlockType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(BlockType, value);
+        set => this.OverwriteNullable(BlockType, value);
     }
 
     public ICollection<Expression> Expressions => Collection(BlockExpressions, Expression.Parse);

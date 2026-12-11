@@ -6,22 +6,22 @@ public abstract class MemberAccess(NodeWithGraph node, INode type) : Expression(
 {
     public Expression? Expression
     {
-        get => GetOptional(MemberAccessExpression, Expression.Parse);
+        get => this.Singular(MemberAccessExpression, Mapping(Expression.Parse), throwWhenMore: true);
 
-        set => SetOptional(MemberAccessExpression, value);
+        set => this.OverwriteNullable(MemberAccessExpression, value);
     }
 
     public string Name
     {
-        get => GetRequired(MemberAccessName, AsString);
+        get => this.Singular(MemberAccessName, ValueMappings.As<string>, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(MemberAccessName, value);
+        set => this.Overwrite(MemberAccessName, value);
     }
 
     public Type? Type
     {
-        get => GetOptional(MemberAccessType, Type.Parse);
+        get => this.Singular(MemberAccessType, Mapping(Type.Parse), throwWhenMore: true);
 
-        set => SetOptional(MemberAccessType, value);
+        set => this.OverwriteNullable(MemberAccessType, value);
     }
 }

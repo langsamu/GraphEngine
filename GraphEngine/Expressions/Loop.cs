@@ -6,23 +6,23 @@ internal sealed class Loop(NodeWithGraph node) : Expression(node)
 {
     public Expression Body
     {
-        get => GetRequired(LoopBody, Expression.Parse);
+        get => this.Singular(LoopBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(LoopBody, value);
+        set => this.Overwrite(LoopBody, value);
     }
 
     public Target? Break
     {
-        get => GetOptional(LoopBreak, Target.Parse);
+        get => this.Singular(LoopBreak, Mapping(Target.Parse), throwWhenMore: true);
 
-        set => SetOptional(LoopBreak, value);
+        set => this.OverwriteNullable(LoopBreak, value);
     }
 
     public Target? Continue
     {
-        get => GetOptional(LoopContinue, Target.Parse);
+        get => this.Singular(LoopContinue, Mapping(Target.Parse), throwWhenMore: true);
 
-        set => SetOptional(LoopContinue, value);
+        set => this.OverwriteNullable(LoopContinue, value);
     }
 
     public override Linq.Expression LinqExpression => this switch

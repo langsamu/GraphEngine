@@ -6,9 +6,9 @@ public abstract class BaseBind(NodeWithGraph node, INode type) : Node(node, type
 {
     public Member Member
     {
-        get => GetRequired(BindMember, Member.Parse);
+        get => this.Singular(BindMember, Mapping(Member.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(BindMember, value);
+        set => this.Overwrite(BindMember, value);
     }
 
     public abstract Linq.MemberBinding LinqMemberBinding { get; }

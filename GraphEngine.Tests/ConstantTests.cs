@@ -67,7 +67,7 @@ public class ConstantTests : TestBase
     {
         var expected =
             LinqExpression.Constant(
-                new NodeFactory(new NodeFactoryOptions()).CreateLiteralNode(string.Empty, "en"));
+                new GraphWrapperNode(new NodeFactory(new NodeFactoryOptions()).CreateLiteralNode(string.Empty, "en"), new VDS.RDF.Graph()));
 
         const string actual = @"
 @prefix : <http://example.com/> .

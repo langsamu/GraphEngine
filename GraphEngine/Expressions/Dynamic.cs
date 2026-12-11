@@ -6,16 +6,16 @@ public class Dynamic(NodeWithGraph node) : Expression(node)
 {
     public Binder Binder
     {
-        get => GetRequired(DynamicBinder, Binder.Parse);
+        get => this.Singular(DynamicBinder, Mapping(Binder.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(DynamicBinder, value);
+        set => this.Overwrite(DynamicBinder, value);
     }
 
     public Type ReturnType
     {
-        get => GetRequired(DynamicReturnType, Type.Parse);
+        get => this.Singular(DynamicReturnType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(DynamicReturnType, value);
+        set => this.Overwrite(DynamicReturnType, value);
     }
 
     public ICollection<Expression> Arguments => Collection(DynamicArguments, Expression.Parse);

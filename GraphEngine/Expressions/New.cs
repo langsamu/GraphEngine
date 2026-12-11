@@ -10,9 +10,9 @@ public class New(NodeWithGraph node) : Expression(node)
 
     public Type Type
     {
-        get => GetRequired(NewType, Type.Parse);
+        get => this.Singular(NewType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => SetRequired(NewType, value);
+        set => this.Overwrite(NewType, value);
     }
 
     public override Linq.Expression LinqExpression => LinqNewExpression;
