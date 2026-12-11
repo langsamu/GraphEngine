@@ -29,14 +29,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Expressions\Expression.generated.cs">
-      <DependentUpon>Expression.tt</DependentUpon>
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
     <None Update="Expressions\Expression.tt">
       <DependentUpon>Expression.cs</DependentUpon>
       <LastGenOutput>Expression.generated.cs</LastGenOutput>
