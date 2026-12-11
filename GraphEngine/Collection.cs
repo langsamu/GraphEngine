@@ -18,11 +18,11 @@ public class Collection(NodeWithGraph subject, INode predicate) : ICollection<No
     {
         if (!IsValid(out var listRoot))
         {
-            subject.Graph.Assert(subject, predicate, subject.Graph.AssertList(item.AsEnumerable()));
+            subject.Graph.Assert(subject, predicate, subject.Graph.AssertList([item]));
             return;
         }
 
-        subject.Graph.AddToList(listRoot, item.AsEnumerable());
+        subject.Graph.AddToList(listRoot, [item]);
     }
 
     public void Clear()
@@ -62,7 +62,7 @@ public class Collection(NodeWithGraph subject, INode predicate) : ICollection<No
 
         var contains = subject.Graph.GetListItems(listRoot).Contains(item);
 
-        subject.Graph.RemoveFromList(listRoot, item.AsEnumerable());
+        subject.Graph.RemoveFromList(listRoot, [item]);
 
         return contains;
     }
