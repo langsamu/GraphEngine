@@ -32,7 +32,7 @@ public class Switch(NodeWithGraph node) : Expression(node)
         set => this.OverwriteNullable(SwitchComparison, value);
     }
 
-    public ICollection<Case> Cases => Collection(SwitchCases, Case.Parse);
+    public IList<Case> Cases => this.List(SwitchCases, Identity, Mapping(Case.Parse))!;
 
     public override Linq.Expression LinqExpression => Linq.Expression.Switch(Type?.SystemType, SwitchValue.LinqExpression, DeafultBody?.LinqExpression, Comparison?.ReflectionMethod, Cases.Select(@case => @case.LinqSwitchCase));
 }

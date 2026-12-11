@@ -18,7 +18,7 @@ public abstract class Binder(NodeWithGraph node, INode type) : Node(node, type)
         set => this.OverwriteNullable(BinderExpressionType, value);
     }
 
-    public ICollection<ArgumentInfo> Arguments => Collection(BinderArguments, ArgumentInfo.Parse);
+    public IList<ArgumentInfo> Arguments => this.List(BinderArguments, Identity, Mapping(ArgumentInfo.Parse))!;
 
     internal abstract CallSiteBinder SystemBinder { get; }
 

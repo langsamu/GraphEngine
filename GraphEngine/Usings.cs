@@ -1,7 +1,6 @@
 // MIT License, Copyright 2020 Samu Lang
 
 global using Microsoft.CSharp.RuntimeBinder;
-global using System.Collections;
 global using System.Dynamic;
 global using System.Globalization;
 global using System.Reflection;

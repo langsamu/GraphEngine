@@ -75,15 +75,13 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
         return g;
     }
 
-    protected ICollection<T> Collection<T>(INode predicate, Func<NodeWithGraph, T> parser)
-        where T : NodeWithGraph =>
-        new Collection<T>(this, predicate, parser);
-
     protected static ValueMapping<T> Mapping<T>(Func<NodeWithGraph, T> parse) => node => node switch
     {
         null => default,
         _ => parse(node.In(node.Graph))
     };
+
+    protected static GraphWrapperNode Identity(NodeWithGraph node, IGraph graph) => node;
 
     protected static GraphWrapperNode NodeFromGuid(Guid? guid, IGraph graph) =>
         NodeMappings.From(new Uri($"urn:uuid:{guid}"), graph);

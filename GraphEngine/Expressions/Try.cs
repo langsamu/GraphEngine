@@ -32,7 +32,7 @@ public class Try(NodeWithGraph node) : Expression(node)
         set => this.OverwriteNullable(TryFault, value);
     }
 
-    public ICollection<Catch> Handlers => Collection(TryHandlers, Catch.Parse);
+    public IList<Catch> Handlers => this.List(TryHandlers, Identity, Mapping(Catch.Parse))!;
 
     public override Linq.Expression LinqExpression => Linq.Expression.MakeTry(
         Type?.SystemType,

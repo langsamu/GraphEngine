@@ -11,7 +11,7 @@ public class Case(NodeWithGraph node) : Node(node)
         set => this.Overwrite(CaseBody, value);
     }
 
-    public ICollection<Expression> TestValues => Collection(CaseTestValues, Expression.Parse);
+    public IList<Expression> TestValues => this.List(CaseTestValues, Identity, Mapping(Expression.Parse))!;
 
     public Linq.SwitchCase LinqSwitchCase => Linq.Expression.SwitchCase(Body.LinqExpression, TestValues.LinqExpressions());
 

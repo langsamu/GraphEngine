@@ -11,9 +11,9 @@ public class Block(NodeWithGraph node) : Expression(node)
         set => this.OverwriteNullable(BlockType, value);
     }
 
-    public ICollection<Expression> Expressions => Collection(BlockExpressions, Expression.Parse);
+    public IList<Expression> Expressions => this.List(BlockExpressions, Identity, Mapping(Expression.Parse))!;
 
-    public ICollection<Parameter> Variables => Collection(BlockVariables, Parameter.Parse);
+    public IList<Parameter> Variables => this.List(BlockVariables, Identity, Mapping(Parameter.Parse))!;
 
     public override Linq.Expression LinqExpression => (type: Type, empty: Variables.Count == 0) switch
     {

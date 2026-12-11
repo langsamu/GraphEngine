@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public class Property(NodeWithGraph node) : MemberAccess(node, Vocabulary.Property)
 {
-    public ICollection<Expression> Arguments => Collection(PropertyArguments, Expression.Parse);
+    public IList<Expression> Arguments => this.List(PropertyArguments, Identity, Mapping(Expression.Parse))!;
 
     public override Linq.Expression LinqExpression => this switch
     {

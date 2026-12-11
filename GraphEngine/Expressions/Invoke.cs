@@ -11,7 +11,7 @@ public class Invoke(NodeWithGraph node) : Expression(node)
         set => this.Overwrite(InvokeExpression, value);
     }
 
-    public ICollection<Expression> Arguments => Collection(InvokeArguments, Expression.Parse);
+    public IList<Expression> Arguments => this.List(InvokeArguments, Identity, Mapping(Expression.Parse))!;
 
     public override Linq.Expression LinqExpression => Linq.Expression.Invoke(Expression.LinqExpression, Arguments.LinqExpressions());
 }

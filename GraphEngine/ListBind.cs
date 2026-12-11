@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public class ListBind(NodeWithGraph node) : BaseBind(node, Vocabulary.ListBind)
 {
-    public ICollection<ElementInit> Initializers => Collection(ListBindInitializers, ElementInit.Parse);
+    public IList<ElementInit> Initializers => this.List(ListBindInitializers, Identity, Mapping(ElementInit.Parse))!;
 
     public override Linq.MemberBinding LinqMemberBinding => Linq.Expression.ListBind(
         Member.ReflectionMember,

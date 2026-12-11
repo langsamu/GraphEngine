@@ -11,7 +11,7 @@ public class MemberInit(NodeWithGraph node) : Expression(node)
         set => this.Overwrite(MemberInitNewExpression, value);
     }
 
-    public ICollection<BaseBind> Bindings => Collection(MemberInitBindings, BaseBind.Parse);
+    public IList<BaseBind> Bindings => this.List(MemberInitBindings, Identity, Mapping(BaseBind.Parse))!;
 
     public override Linq.Expression LinqExpression => Linq.Expression.MemberInit(
         NewExpression.LinqNewExpression,

@@ -18,7 +18,7 @@ public class ArrayIndex(NodeWithGraph node) : Expression(node)
         set => this.OverwriteNullable(ArrayIndexIndex, value);
     }
 
-    public ICollection<Expression> Indexes => Collection(ArrayIndexIndexes, Expression.Parse);
+    public IList<Expression> Indexes => this.List(ArrayIndexIndexes, Identity, Mapping(Expression.Parse))!;
 
     public override Linq.Expression LinqExpression => Index switch
     {

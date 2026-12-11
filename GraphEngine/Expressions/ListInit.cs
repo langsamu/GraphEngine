@@ -12,7 +12,7 @@ public class ListInit(NodeWithGraph node) : Expression(node)
         set => this.Overwrite(ListInitNewExpression, value);
     }
 
-    public ICollection<ElementInit> Initializers => Collection(ListInitInitializers, ElementInit.Parse);
+    public IList<ElementInit> Initializers => this.List(ListInitInitializers, Identity, Mapping(ElementInit.Parse))!;
 
     public override Linq.Expression LinqExpression =>
         Linq.Expression.ListInit(

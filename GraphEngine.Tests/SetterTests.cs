@@ -1,5 +1,7 @@
 // MIT License, Copyright 2020 Samu Lang
 
+using VDS.RDF.Wrapping;
+
 namespace GraphEngine.Tests;
 
 [TestClass]
@@ -35,7 +37,7 @@ public class SetterTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var aa = new Collection<Expression>(s, Vocabulary.ArrayIndexIndexes, Expression.Parse);
+        var aa = s.List(Vocabulary.ArrayIndexIndexes, (Expression e, IGraph _) => e, node => node is null ? null : Expression.Parse(node.In(g)))!;
         foreach (Parameter index in aa.Cast<Parameter>())
         {
             Console.WriteLine(index.Type.Name);

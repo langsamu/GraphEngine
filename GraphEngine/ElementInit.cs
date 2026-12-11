@@ -11,7 +11,7 @@ public class ElementInit(NodeWithGraph node) : Node(node)
         set => this.Overwrite(ElementInitAddMethod, value);
     }
 
-    public ICollection<Expression> Arguments => Collection(ElementInitArguments, Expression.Parse);
+    public IList<Expression> Arguments => this.List(ElementInitArguments, Identity, Mapping(Expression.Parse))!;
 
     public Linq.ElementInit LinqElementInit => this switch
     {

@@ -6,7 +6,7 @@ namespace GraphEngine;
 // TODO: Create ConstructorInfo node
 public class New(NodeWithGraph node) : Expression(node)
 {
-    public ICollection<Expression> Arguments => Collection(NewArguments, Expression.Parse);
+    public IList<Expression> Arguments => this.List(NewArguments, Identity, Mapping(Expression.Parse))!;
 
     public Type Type
     {

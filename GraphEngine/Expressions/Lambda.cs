@@ -11,7 +11,7 @@ public class Lambda(NodeWithGraph node) : Expression(node)
         set => this.Overwrite(LambdaBody, value);
     }
 
-    public ICollection<Parameter> Parameters => Collection(LambdaParameters, Parameter.Parse);
+    public IList<Parameter> Parameters => this.List(LambdaParameters, Identity, Mapping(Parameter.Parse))!;
 
     public override Linq.Expression LinqExpression => LinqLambda;
 

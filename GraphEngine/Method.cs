@@ -5,7 +5,7 @@ namespace GraphEngine;
 // TODO: Improve derivation
 public class Method(NodeWithGraph node) : Member(node)
 {
-    public ICollection<Type> TypeArguments => Collection(MethodTypeArguments, Type.Parse);
+    public IList<Type> TypeArguments => this.List(MethodTypeArguments, Identity, Mapping(Type.Parse))!;
 
     public MethodInfo? ReflectionMethod => (Type.SystemType.GetMethod(Name), TypeArguments.Select(ta => ta.SystemType).ToArray()) switch
     {

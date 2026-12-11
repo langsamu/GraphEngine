@@ -18,7 +18,7 @@ public class Dynamic(NodeWithGraph node) : Expression(node)
         set => this.Overwrite(DynamicReturnType, value);
     }
 
-    public ICollection<Expression> Arguments => Collection(DynamicArguments, Expression.Parse);
+    public IList<Expression> Arguments => this.List(DynamicArguments, Identity, Mapping(Expression.Parse))!;
 
     public override Linq.Expression LinqExpression =>
         Linq.Expression.Dynamic(

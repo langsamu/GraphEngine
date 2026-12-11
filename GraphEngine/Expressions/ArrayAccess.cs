@@ -11,7 +11,7 @@ public class ArrayAccess(NodeWithGraph node) : Expression(node)
         set => this.Overwrite(ArrayAccessArray, value);
     }
 
-    public ICollection<Expression> Indexes => Collection(ArrayAccessIndexes, Expression.Parse);
+    public IList<Expression> Indexes => this.List(ArrayAccessIndexes, Identity, Mapping(Expression.Parse))!;
 
     public override Linq.Expression LinqExpression => Linq.Expression.ArrayAccess(Array.LinqExpression, Indexes.LinqExpressions());
 }

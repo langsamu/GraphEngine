@@ -32,9 +32,9 @@ public class Call(NodeWithGraph node) : Expression(node)
         set => this.OverwriteNullable(CallMethodName, value);
     }
 
-    public ICollection<Expression> Arguments => Collection(CallArguments, Parse);
+    public IList<Expression> Arguments => this.List(CallArguments, Identity, Mapping(Parse))!;
 
-    public ICollection<Type> TypeArguments => Collection(CallTypeArguments, Type.Parse);
+    public IList<Type> TypeArguments => this.List(CallTypeArguments, Identity, Mapping(Type.Parse))!;
 
     public override Linq.Expression LinqExpression => this switch
     {

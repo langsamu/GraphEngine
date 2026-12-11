@@ -11,7 +11,7 @@ public class Type(NodeWithGraph node) : Node(node)
         set => this.Overwrite(TypeName, value);
     }
 
-    public ICollection<Type> Arguments => Collection(TypeArguments, Parse);
+    public IList<Type> Arguments => this.List(TypeArguments, Identity, Mapping(Parse))!;
 
     public System.Type SystemType
     {

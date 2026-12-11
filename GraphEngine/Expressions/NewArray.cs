@@ -13,7 +13,7 @@ public abstract class NewArray(NodeWithGraph node, INode type) : Expression(node
         set => this.Overwrite(NewArrayType, value);
     }
 
-    public ICollection<Expression> Expressions => Collection(NewArrayExpressions, Expression.Parse);
+    public IList<Expression> Expressions => this.List(NewArrayExpressions, Identity, Mapping(Expression.Parse))!;
 
     public override Linq.Expression LinqExpression => FactoryMethod(Type.SystemType, Expressions.LinqExpressions());
 
