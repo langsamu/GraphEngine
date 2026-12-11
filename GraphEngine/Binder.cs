@@ -26,7 +26,7 @@ public abstract class Binder(NodeWithGraph node, INode type) : Node(node, type)
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        return Vocabulary.RdfType.ObjectOf(node) switch
+        return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
         {
             INode t when t.Equals(Vocabulary.InvokeMember) => new InvokeMember(node),
             INode t when t.Equals(Vocabulary.BinaryOperation) => new BinaryOperation(node),

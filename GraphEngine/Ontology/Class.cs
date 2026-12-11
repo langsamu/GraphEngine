@@ -2,7 +2,13 @@
 
 namespace GraphEngine.Ontology;
 
-public class Class(NodeWithGraph node) : Resource(node)
+public class Class(GraphWrapperNode node) : Resource(node)
 {
-    public IEnumerable<Resource> SubClassOf => from o in Vocabulary.SubClassOf.ObjectsOf(this) select new Class(o);
+    public ISet<Class> SubClassOf => this.Objects(Vocabulary.SubClassOf, NodeMappings.From, Wrap);
+
+    internal static new Class? Wrap(GraphWrapperNode? node) => node switch
+    {
+        null => null,
+        _ => new Class(node)
+    };
 }

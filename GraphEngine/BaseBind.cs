@@ -26,7 +26,7 @@ public abstract class BaseBind(NodeWithGraph node, INode type) : Node(node, type
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        return Vocabulary.RdfType.ObjectOf(node) switch
+        return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
         {
             INode t when t.Equals(Vocabulary.Bind) => new Bind(node),
             INode t when t.Equals(Vocabulary.ListBind) => new ListBind(node),

@@ -2,15 +2,21 @@
 
 namespace GraphEngine.Ontology;
 
-public class Resource(NodeWithGraph node) : NodeWithGraph(node, node.Graph)
+public class Resource(GraphWrapperNode node) : NodeWithGraph(node, node.Graph)
 {
     public Uri? Uri => (Original as IUriNode)?.Uri;
 
-    public IEnumerable<INode> Types => Vocabulary.RdfType.ObjectsOf(this);
+    public ISet<GraphWrapperNode> Types => this.Objects<GraphWrapperNode>(Vocabulary.RdfType, NodeMappings.From, ValueMappings.AsIs);
 
-    public IEnumerable<Resource> IsDefinedBy => from o in Vocabulary.RdfsIsDefinedBy.ObjectsOf(this) select new Resource(o);
+    public ISet<Resource> IsDefinedBy => this.Objects(Vocabulary.RdfsIsDefinedBy, NodeMappings.From, Wrap);
 
-    public IEnumerable<INode> Labels => Vocabulary.RdfsLabel.ObjectsOf(this);
+    public ISet<GraphWrapperNode> Labels => this.Objects<GraphWrapperNode>(Vocabulary.RdfsLabel, NodeMappings.From, ValueMappings.AsIs);
 
-    public IEnumerable<INode> Comments => Vocabulary.RdfsComment.ObjectsOf(this);
+    public ISet<GraphWrapperNode> Comments => this.Objects<GraphWrapperNode>(Vocabulary.RdfsComment, NodeMappings.From, ValueMappings.AsIs);
+
+    internal static Resource? Wrap(GraphWrapperNode? node) => node switch
+    {
+        null => null,
+        _ => new Resource(node)
+    };
 }

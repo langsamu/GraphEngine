@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public abstract partial class Expression
 {
-    private static Expression ParseResource(NodeWithGraph node) => Vocabulary.RdfType.ObjectOf(node) switch
+    private static Expression ParseResource(NodeWithGraph node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
     {
         INode t when t.Equals(Vocabulary.ArrayAccess) => new ArrayAccess(node),
         INode t when t.Equals(Vocabulary.ArrayIndex) => new ArrayIndex(node),
@@ -48,6 +48,6 @@ public abstract partial class Expression
         INode t when t.Equals(Vocabulary.Unary) => new Unary(node),
         INode t when t.Equals(Vocabulary.Variable) => new Variable(node),
 
-        _ => throw new GraphEngineException($"unknown type {Vocabulary.RdfType.ObjectOf(node)} on node {node}")
+        _ => throw new GraphEngineException($"unknown type {node.Singular(Vocabulary.RdfType, ValueMappings.AsIs)} on node {node}")
     };
 }

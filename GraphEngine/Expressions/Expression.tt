@@ -15,13 +15,13 @@ namespace GraphEngine;
 
 public abstract partial class Expression
 {
-    private static Expression ParseResource(NodeWithGraph node) => Vocabulary.RdfType.ObjectOf(node) switch
+    private static Expression ParseResource(NodeWithGraph node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
     {
 <#+
     GenerateProperties();
 #>
 
-        _ => throw new GraphEngineException($"unknown type {Vocabulary.RdfType.ObjectOf(node)} on node {node}")
+        _ => throw new GraphEngineException($"unknown type {node.Singular(Vocabulary.RdfType, ValueMappings.AsIs)} on node {node}")
     };
 }<#+}
 

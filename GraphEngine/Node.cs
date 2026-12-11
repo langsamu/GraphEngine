@@ -16,7 +16,7 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
 
     public INode? RdfType
     {
-        get => Vocabulary.RdfType.ObjectOf(this);
+        get => this.Singular(Vocabulary.RdfType, ValueMappings.AsIs);
 
         set => this.OverwriteNullable(Vocabulary.RdfType, value);
     }

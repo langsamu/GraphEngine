@@ -6,16 +6,6 @@ public static class Extensions
 {
     public static NodeWithGraph In(this INode node, IGraph graph) => new(node, graph);
 
-    internal static IEnumerable<NodeWithGraph> ObjectsOf(this INode predicate, NodeWithGraph subject) =>
-        from t in subject.Graph.GetTriplesWithSubjectPredicate(subject, predicate)
-        select t.Object.In(subject.Graph);
-
-    internal static NodeWithGraph? ObjectOf(this INode predicate, NodeWithGraph subject) => predicate.ObjectsOf(subject).FirstOrDefault();
-
-    internal static IEnumerable<NodeWithGraph> InstancesOf(this IGraph graph, INode @class) =>
-        from t in graph.GetTriplesWithPredicateObject(Vocabulary.RdfType, @class)
-        select t.Subject.In(graph);
-
     internal static INode AsNode(this object value, IGraph graph) =>
         value switch
         {
