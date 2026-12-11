@@ -132,14 +132,14 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
     protected T? GetOptionalS<T>(INode predicate, Func<NodeWithGraph, T> parser)
         where T : struct
     {
-        var enumerable = predicate.ObjectsOf(this).Select(parser);
+        var list = predicate.ObjectsOf(this).Select(parser).ToList();
 
-        if (!enumerable.Any())
+        if (list.Count == 0)
         {
             return null;
         }
 
-        return enumerable.Single();
+        return list.Single();
     }
 
     protected T GetRequired<T>(INode predicate, Func<NodeWithGraph, T> parser)
