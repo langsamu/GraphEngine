@@ -2,7 +2,6 @@
 
 global using Microsoft.CSharp.RuntimeBinder;
 global using System.Collections;
-global using System.Diagnostics.CodeAnalysis;
 global using System.Dynamic;
 global using System.Globalization;
 global using System.Reflection;
