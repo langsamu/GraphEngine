@@ -2,25 +2,27 @@
 
 namespace GraphEngine;
 
-public partial class Call(GraphWrapperNode node) : Expression(node)
+public partial class Call : Expression
 {
+    protected Call(INode node, IGraph graph) : base(node, graph) { }
+
     public Expression? Instance
     {
-        get => this.Singular(CallInstance, Parse, throwWhenMore: true);
+        get => this.Singular(CallInstance, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(CallInstance, value);
     }
 
     public Type? Type
     {
-        get => this.Singular(CallType, Type.Parse, throwWhenMore: true);
+        get => this.Singular(CallType, Type.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(CallType, value);
     }
 
     public Method? Method
     {
-        get => this.Singular(CallMethod, Method.Parse, throwWhenMore: true);
+        get => this.Singular(CallMethod, Method.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(CallMethod, value);
     }
@@ -32,7 +34,13 @@ public partial class Call(GraphWrapperNode node) : Expression(node)
         set => this.OverwriteNullable(CallMethodName, value);
     }
 
-    public IList<Expression> Arguments => this.List(CallArguments, NodeMappings.From, Parse)!;
+    public IList<Expression> Arguments => this.List(CallArguments, NodeMappings.From, Choose)!;
 
-    public IList<Type> TypeArguments => this.List(CallTypeArguments, NodeMappings.From, Type.Parse)!;
+    public IList<Type> TypeArguments => this.List(CallTypeArguments, NodeMappings.From, Type.Wrap)!;
+
+    public static Call Wrap(INode node, IGraph graph) => node switch
+    {
+        Call { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }

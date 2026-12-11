@@ -2,11 +2,19 @@
 
 namespace GraphEngine;
 
-public partial class ExpressionType(GraphWrapperNode node) : Node(node)
+public partial class ExpressionType : Node
 {
-    internal static ExpressionType? Parse(GraphWrapperNode? node) => node switch
+    protected ExpressionType(INode node, IGraph graph) : base(node, graph) { }
+
+    internal static ExpressionType Wrap(INode node, IGraph graph) => node switch
+    {
+        ExpressionType { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static ExpressionType? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new(node)
+        _ => Wrap(node, node.Graph)
     };
 }

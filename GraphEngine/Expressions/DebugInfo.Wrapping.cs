@@ -2,11 +2,13 @@
 
 namespace GraphEngine;
 
-public partial class DebugInfo(GraphWrapperNode node, INode? type = default) : Expression(node, type)
+public partial class DebugInfo : Expression
 {
+    protected DebugInfo(INode node, IGraph graph, INode? type = default) : base(node, graph, type) { }
+
     public SymbolDocument Document
     {
-        get => this.Singular(DebugInfoDocument, n => n is null ? null : new SymbolDocument(n), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(DebugInfoDocument, SymbolDocument.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(DebugInfoDocument, value);
     }
@@ -38,4 +40,10 @@ public partial class DebugInfo(GraphWrapperNode node, INode? type = default) : E
 
         set => this.Overwrite(DebugInfoEndColumn, value);
     }
+
+    public static DebugInfo Wrap(INode node, IGraph graph) => node switch
+    {
+        DebugInfo { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }

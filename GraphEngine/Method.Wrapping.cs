@@ -2,13 +2,21 @@
 
 namespace GraphEngine;
 
-public partial class Method(GraphWrapperNode node) : Member(node)
+public partial class Method : Member
 {
-    public IList<Type> TypeArguments => this.List(MethodTypeArguments, NodeMappings.From, Type.Parse)!;
+    protected Method(INode node, IGraph graph) : base(node, graph) { }
 
-    internal static new Method? Parse(GraphWrapperNode? node) => node switch
+    public IList<Type> TypeArguments => this.List(MethodTypeArguments, NodeMappings.From, Type.Wrap)!;
+
+    internal static new Method Wrap(INode node, IGraph graph) => node switch
+    {
+        Method { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static new Method? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Method(node)
+        _ => Wrap(node, node.Graph)
     };
 }

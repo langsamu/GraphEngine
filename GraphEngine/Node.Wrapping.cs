@@ -2,8 +2,10 @@
 
 namespace GraphEngine;
 
-public abstract partial class Node(GraphWrapperNode node) : GraphWrapperNode(node, node?.Graph ?? throw new ArgumentNullException(nameof(node)))
+public abstract partial class Node : GraphWrapperNode
 {
+    protected Node(INode node, IGraph graph) : base(node, graph) { }
+
     public INode? RdfType
     {
         get => this.Singular(Vocabulary.RdfType, ValueMappings.AsIs);

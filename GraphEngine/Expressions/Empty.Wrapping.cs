@@ -2,4 +2,13 @@
 
 namespace GraphEngine;
 
-public partial class Empty(GraphWrapperNode node) : Expression(node, Vocabulary.Empty);
+public partial class Empty : Expression
+{
+    protected Empty(INode node, IGraph graph) : base(node, graph, Vocabulary.Empty) { }
+
+    public static Empty Wrap(INode node, IGraph graph) => node switch
+    {
+        Empty { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+}

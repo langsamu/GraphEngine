@@ -70,7 +70,7 @@ public partial class ExpressionType
         var unknown => throw new InvalidOperationException($"Unknown expression type node {unknown}"),
     };
 
-    internal static ExpressionType Create(Linq.ExpressionType expressionType, IGraph graph) => Parse(new GraphWrapperNode(
+    internal static ExpressionType Create(Linq.ExpressionType expressionType, IGraph graph) => Wrap(new GraphWrapperNode(
         expressionType switch
         {
             Linq.ExpressionType.Add => Vocabulary.ExpressionTypes.Add,

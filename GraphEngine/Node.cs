@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public abstract partial class Node
 {
-    protected Node(GraphWrapperNode node, INode? type = default) : this(node)
+    protected Node(INode node, IGraph graph, INode? type) : this(node, graph)
     {
         if (type is null)
         {

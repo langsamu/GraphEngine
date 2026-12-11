@@ -2,7 +2,15 @@
 
 namespace GraphEngine;
 
-public partial class ListBind(GraphWrapperNode node) : BaseBind(node, Vocabulary.ListBind)
+public partial class ListBind : BaseBind
 {
-    public IList<ElementInit> Initializers => this.List(ListBindInitializers, NodeMappings.From, ElementInit.Parse)!;
+    protected ListBind(INode node, IGraph graph) : base(node, graph, Vocabulary.ListBind) { }
+
+    public IList<ElementInit> Initializers => this.List(ListBindInitializers, NodeMappings.From, ElementInit.Wrap)!;
+
+    public static ListBind Wrap(INode node, IGraph graph) => node switch
+    {
+        ListBind { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }

@@ -2,8 +2,10 @@
 
 namespace GraphEngine;
 
-public partial class Constant(GraphWrapperNode node) : Expression(node)
+public partial class Constant : Expression
 {
+    protected Constant(INode node, IGraph graph) : base(node, graph) { }
+
     public object? Value
     {
         get => this.Singular(ConstantValue, AsObject, throwWhenMore: true);
@@ -13,8 +15,14 @@ public partial class Constant(GraphWrapperNode node) : Expression(node)
 
     public Type? Type
     {
-        get => this.Singular(ConstantType, Type.Parse, throwWhenMore: true);
+        get => this.Singular(ConstantType, Type.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(ConstantType, value);
     }
+
+    public static Constant Wrap(INode node, IGraph graph) => node switch
+    {
+        Constant { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }

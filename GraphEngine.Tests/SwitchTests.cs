@@ -59,7 +59,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s)!.LinqExpression;
+        var actual = Expression.Choose(s)!.LinqExpression;
 
         actual.Should().Be(expected);
 

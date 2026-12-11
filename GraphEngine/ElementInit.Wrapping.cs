@@ -2,20 +2,28 @@
 
 namespace GraphEngine;
 
-public partial class ElementInit(GraphWrapperNode node) : Node(node)
+public partial class ElementInit : Node
 {
+    protected ElementInit(INode node, IGraph graph) : base(node, graph) { }
+
     public Method AddMethod
     {
-        get => this.Singular(ElementInitAddMethod, Method.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ElementInitAddMethod, Method.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ElementInitAddMethod, value);
     }
 
-    public IList<Expression> Arguments => this.List(ElementInitArguments, NodeMappings.From, Expression.Parse)!;
+    public IList<Expression> Arguments => this.List(ElementInitArguments, NodeMappings.From, Expression.Choose)!;
 
-    internal static ElementInit? Parse(GraphWrapperNode? node) => node switch
+    internal static ElementInit Wrap(INode node, IGraph graph) => node switch
+    {
+        ElementInit { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static ElementInit? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new ElementInit(node)
+        _ => Wrap(node, node.Graph)
     };
 }

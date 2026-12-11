@@ -2,12 +2,20 @@
 
 namespace GraphEngine;
 
-public partial class Bind(GraphWrapperNode node) : BaseBind(node, Vocabulary.Bind)
+public partial class Bind : BaseBind
 {
+    protected Bind(INode node, IGraph graph) : base(node, graph, Vocabulary.Bind) { }
+
     public Expression Expression
     {
-        get => this.Singular(BindExpression, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BindExpression, Expression.Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BindExpression, value);
     }
+
+    public static Bind Wrap(INode node, IGraph graph) => node switch
+    {
+        Bind { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }

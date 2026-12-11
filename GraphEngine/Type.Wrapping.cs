@@ -2,8 +2,10 @@
 
 namespace GraphEngine;
 
-public partial class Type(GraphWrapperNode node) : Node(node)
+public partial class Type : Node
 {
+    protected Type(INode node, IGraph graph) : base(node, graph) { }
+
     public string Name
     {
         get => this.Singular(TypeName, ValueMappings.As<string>, throwWhenMissing: true, throwWhenMore: true)!;
@@ -11,11 +13,17 @@ public partial class Type(GraphWrapperNode node) : Node(node)
         set => this.Overwrite(TypeName, value);
     }
 
-    public IList<Type> Arguments => this.List(TypeArguments, NodeMappings.From, Parse)!;
+    public IList<Type> Arguments => this.List(TypeArguments, NodeMappings.From, Wrap)!;
 
-    internal static Type? Parse(GraphWrapperNode? node) => node switch
+    public static Type Wrap(INode node, IGraph graph) => node switch
+    {
+        Type { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static Type? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Type(node)
+        _ => Wrap(node, node.Graph)
     };
 }

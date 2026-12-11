@@ -14,7 +14,7 @@ public partial class Unary
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        return type switch
+        var unary = type switch
         {
             Linq.ExpressionType.ArrayLength or
             Linq.ExpressionType.Convert or
@@ -34,12 +34,13 @@ public partial class Unary
             Linq.ExpressionType.Quote or
             Linq.ExpressionType.TypeAs or
             Linq.ExpressionType.UnaryPlus or
-            Linq.ExpressionType.Unbox => new Unary(node)
-            {
-                ExpressionType = ExpressionType.Create(type, node.Graph),
-            },
+            Linq.ExpressionType.Unbox => Wrap(node, node.Graph),
 
             _ => throw new GraphEngineException($"{type} is not unary"),
         };
+
+        unary.ExpressionType = ExpressionType.Create(type, node.Graph);
+
+        return unary;
     }
 }

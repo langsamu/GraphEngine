@@ -2,11 +2,13 @@
 
 namespace GraphEngine;
 
-public partial class Member(GraphWrapperNode node) : Node(node)
+public partial class Member : Node
 {
+    protected Member(INode node, IGraph graph) : base(node, graph) { }
+
     public Type Type
     {
-        get => this.Singular(MemberType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(MemberType, Type.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(MemberType, value);
     }
@@ -18,9 +20,15 @@ public partial class Member(GraphWrapperNode node) : Node(node)
         set => this.Overwrite(MemberName, value);
     }
 
-    internal static Member? Parse(GraphWrapperNode? node) => node switch
+    internal static Member Wrap(INode node, IGraph graph) => node switch
+    {
+        Member { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static Member? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Member(node)
+        _ => Wrap(node, node.Graph)
     };
 }

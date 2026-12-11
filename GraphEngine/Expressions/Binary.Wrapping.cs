@@ -2,32 +2,34 @@
 
 namespace GraphEngine;
 
-public partial class Binary(GraphWrapperNode node, INode? type = default) : Expression(node, type)
+public partial class Binary : Expression
 {
+    protected Binary(INode node, IGraph graph, INode? type = default) : base(node, graph, type) { }
+
     public Expression Left
     {
-        get => this.Singular(BinaryLeft, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryLeft, Expression.Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryLeft, value);
     }
 
     public Expression Right
     {
-        get => this.Singular(BinaryRight, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryRight, Expression.Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryRight, value);
     }
 
     public ExpressionType ExpressionType
     {
-        get => this.Singular(BinaryExpressionType, ExpressionType.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryExpressionType, ExpressionType.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryExpressionType, value);
     }
 
     public Method? Method
     {
-        get => this.Singular(BinaryMethod, Method.Parse, throwWhenMore: true);
+        get => this.Singular(BinaryMethod, Method.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(BinaryMethod, value);
     }
@@ -41,8 +43,14 @@ public partial class Binary(GraphWrapperNode node, INode? type = default) : Expr
 
     public Lambda? Conversion
     {
-        get => this.Singular(BinaryConversion, Lambda.Parse, throwWhenMore: true);
+        get => this.Singular(BinaryConversion, Lambda.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(BinaryConversion, value);
     }
+
+    public static Binary Wrap(INode node, IGraph graph) => node switch
+    {
+        Binary { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }

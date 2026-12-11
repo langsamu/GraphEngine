@@ -2,11 +2,19 @@
 
 namespace GraphEngine;
 
-public partial class ArgumentInfo(GraphWrapperNode node) : Node(node)
+public partial class ArgumentInfo : Node
 {
-    internal static ArgumentInfo? Parse(GraphWrapperNode? node) => node switch
+    protected ArgumentInfo(INode node, IGraph graph) : base(node, graph) { }
+
+    internal static ArgumentInfo Wrap(INode node, IGraph graph) => node switch
+    {
+        ArgumentInfo { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static ArgumentInfo? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new ArgumentInfo(node)
+        _ => Wrap(node, node.Graph)
     };
 }

@@ -20,9 +20,17 @@ private void GenerateClasses()
     foreach(var item in Enum.GetValues(typeof(GotoExpressionKind)))
     {#>
 
-public class <#= item #>(GraphWrapperNode node) : BaseGoto(node, Vocabulary.<#= item #>)
+public class <#= item #> : BaseGoto
 {
+    protected <#= item #>(INode node, IGraph graph) : base(node, graph, Vocabulary.<#= item #>) { }
+
     protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.<#= item #>;
+
+    public static <#= item #> Wrap(INode node, IGraph graph) => node switch
+    {
+        <#= item #> { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
 }
 <#+}
 }

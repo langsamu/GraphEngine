@@ -2,11 +2,13 @@
 
 namespace GraphEngine;
 
-public partial class Parameter(GraphWrapperNode node) : Expression(node)
+public partial class Parameter : Expression
 {
+    protected Parameter(INode node, IGraph graph) : base(node, graph) { }
+
     public Type Type
     {
-        get => this.Singular(ParameterType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ParameterType, Type.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ParameterType, value);
     }
@@ -18,9 +20,15 @@ public partial class Parameter(GraphWrapperNode node) : Expression(node)
         set => this.OverwriteNullable(ParameterName, value);
     }
 
-    internal static new Parameter? Parse(GraphWrapperNode? node) => node switch
+    public static Parameter Wrap(INode node, IGraph graph) => node switch
+    {
+        Parameter { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static Parameter? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Parameter(node)
+        _ => Wrap(node, node.Graph)
     };
 }

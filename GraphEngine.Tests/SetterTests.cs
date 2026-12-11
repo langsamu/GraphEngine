@@ -37,21 +37,17 @@ public class SetterTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var aa = s.List(Vocabulary.ArrayIndexIndexes, (Expression e, IGraph _) => e, Expression.Parse)!;
+        var aa = s.List(Vocabulary.ArrayIndexIndexes, (Expression e, IGraph _) => e, Expression.Choose)!;
         foreach (Parameter index in aa.Cast<Parameter>())
         {
             Console.WriteLine(index.Type.Name);
         }
 
-        var item = new Parameter(s.Graph.CreateBlankNode().In(g));
-        var type = new Type(s.Graph.CreateBlankNode().In(g))
-        {
-            Name = "X"
-        };
-        var typeA = new Type(s.Graph.CreateBlankNode().In(g))
-        {
-            Name = "Y"
-        };
+        var item = Parameter.Wrap(s.Graph.CreateBlankNode(), g);
+        var type = Type.Wrap(s.Graph.CreateBlankNode(), g);
+        type.Name = "X";
+        var typeA = Type.Wrap(s.Graph.CreateBlankNode(), g);
+        typeA.Name = "Y";
         type.Arguments.Add(typeA);
         item.Type = type;
 

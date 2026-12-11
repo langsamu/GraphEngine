@@ -2,20 +2,28 @@
 
 namespace GraphEngine;
 
-public partial class Case(GraphWrapperNode node) : Node(node)
+public partial class Case : Node
 {
+    protected Case(INode node, IGraph graph) : base(node, graph) { }
+
     public Expression Body
     {
-        get => this.Singular(CaseBody, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(CaseBody, Expression.Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(CaseBody, value);
     }
 
-    public IList<Expression> TestValues => this.List(CaseTestValues, NodeMappings.From, Expression.Parse)!;
+    public IList<Expression> TestValues => this.List(CaseTestValues, NodeMappings.From, Expression.Choose)!;
 
-    internal static Case? Parse(GraphWrapperNode? node) => node switch
+    internal static Case Wrap(INode node, IGraph graph) => node switch
+    {
+        Case { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static Case? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Case(node)
+        _ => Wrap(node, node.Graph)
     };
 }

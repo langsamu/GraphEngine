@@ -2,20 +2,28 @@
 
 namespace GraphEngine;
 
-public partial class Lambda(GraphWrapperNode node) : Expression(node)
+public partial class Lambda : Expression
 {
+    protected Lambda(INode node, IGraph graph) : base(node, graph) { }
+
     public Expression Body
     {
-        get => this.Singular(LambdaBody, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(LambdaBody, Expression.Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(LambdaBody, value);
     }
 
-    public IList<Parameter> Parameters => this.List(LambdaParameters, NodeMappings.From, Parameter.Parse)!;
+    public IList<Parameter> Parameters => this.List(LambdaParameters, NodeMappings.From, Parameter.Wrap)!;
 
-    internal static new Lambda? Parse(GraphWrapperNode? node) => node switch
+    internal static Lambda Wrap(INode node, IGraph graph) => node switch
+    {
+        Lambda { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static Lambda? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Lambda(node)
+        _ => Wrap(node, node.Graph)
     };
 }

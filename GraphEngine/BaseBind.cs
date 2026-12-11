@@ -6,12 +6,17 @@ public abstract partial class BaseBind
 {
     public abstract Linq.MemberBinding LinqMemberBinding { get; }
 
-    public static BaseBind Create(GraphWrapperNode node, Linq.MemberBindingType kind) => kind switch
+    public static BaseBind Create(GraphWrapperNode node, Linq.MemberBindingType kind)
     {
-        Linq.MemberBindingType.Assignment => new Bind(node),
-        Linq.MemberBindingType.MemberBinding => new MemberBind(node),
-        Linq.MemberBindingType.ListBinding => new ListBind(node),
+        ArgumentNullException.ThrowIfNull(node);
 
-        _ => throw new GraphEngineException("{type} is not memberbind")
-    };
+        return kind switch
+        {
+            Linq.MemberBindingType.Assignment => Bind.Wrap(node, node.Graph),
+            Linq.MemberBindingType.MemberBinding => MemberBind.Wrap(node, node.Graph),
+            Linq.MemberBindingType.ListBinding => ListBind.Wrap(node, node.Graph),
+
+            _ => throw new GraphEngineException("{type} is not memberbind")
+        };
+    }
 }

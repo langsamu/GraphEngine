@@ -8,13 +8,18 @@ public abstract partial class BaseGoto
 
     protected abstract Linq.GotoExpressionKind Kind { get; }
 
-    public static BaseGoto Create(GraphWrapperNode node, Linq.GotoExpressionKind kind) => kind switch
+    public static BaseGoto Create(GraphWrapperNode node, Linq.GotoExpressionKind kind)
     {
-        Linq.GotoExpressionKind.Goto => new Goto(node),
-        Linq.GotoExpressionKind.Return => new Return(node),
-        Linq.GotoExpressionKind.Break => new Break(node),
-        Linq.GotoExpressionKind.Continue => new Continue(node),
+        ArgumentNullException.ThrowIfNull(node);
 
-        _ => throw new GraphEngineException("{type} is not goto")
-    };
+        return kind switch
+        {
+            Linq.GotoExpressionKind.Goto => Goto.Wrap(node, node.Graph),
+            Linq.GotoExpressionKind.Return => Return.Wrap(node, node.Graph),
+            Linq.GotoExpressionKind.Break => Break.Wrap(node, node.Graph),
+            Linq.GotoExpressionKind.Continue => Continue.Wrap(node, node.Graph),
+
+            _ => throw new GraphEngineException("{type} is not goto")
+        };
+    }
 }

@@ -2,11 +2,13 @@
 
 namespace GraphEngine;
 
-public abstract partial class MemberAccess(GraphWrapperNode node, INode type) : Expression(node, type)
+public abstract partial class MemberAccess : Expression
 {
+    protected MemberAccess(INode node, IGraph graph, INode type) : base(node, graph, type) { }
+
     public Expression? Expression
     {
-        get => this.Singular(MemberAccessExpression, Expression.Parse, throwWhenMore: true);
+        get => this.Singular(MemberAccessExpression, Expression.Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(MemberAccessExpression, value);
     }
@@ -20,7 +22,7 @@ public abstract partial class MemberAccess(GraphWrapperNode node, INode type) : 
 
     public Type? Type
     {
-        get => this.Singular(MemberAccessType, Type.Parse, throwWhenMore: true);
+        get => this.Singular(MemberAccessType, Type.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(MemberAccessType, value);
     }

@@ -15,7 +15,7 @@ namespace GraphEngine;
 
 public abstract partial class Expression
 {
-    private static Expression ParseResource(GraphWrapperNode node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
+    private static Expression ChooseResource(GraphWrapperNode node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
     {
 <#+
     GenerateProperties();
@@ -29,7 +29,7 @@ private void GenerateProperties()
 {
     foreach(var item in Data)
     {#>
-        INode t when t.Equals(Vocabulary.<#= item #>) => new <#= item #>(node),
+        INode t when t.Equals(Vocabulary.<#= item #>) => <#= item #>.Wrap(node, node.Graph),
 <#+}
 }
 

@@ -2,11 +2,13 @@
 
 namespace GraphEngine;
 
-public partial class Target(GraphWrapperNode node) : Node(node)
+public partial class Target : Node
 {
+    protected Target(INode node, IGraph graph) : base(node, graph) { }
+
     public Type? Type
     {
-        get => this.Singular(TargetType, Type.Parse, throwWhenMore: true);
+        get => this.Singular(TargetType, Type.Wrap, throwWhenMore: true);
 
         set => this.OverwriteNullable(TargetType, value);
     }
@@ -18,9 +20,15 @@ public partial class Target(GraphWrapperNode node) : Node(node)
         set => this.OverwriteNullable(TargetName, value);
     }
 
-    internal static Target? Parse(GraphWrapperNode? node) => node switch
+    internal static Target Wrap(INode node, IGraph graph) => node switch
+    {
+        Target { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
+        _ => new(node, graph)
+    };
+
+    internal static Target? Wrap(GraphWrapperNode? node) => node switch
     {
         null => null,
-        _ => new Target(node)
+        _ => Wrap(node, node.Graph)
     };
 }
