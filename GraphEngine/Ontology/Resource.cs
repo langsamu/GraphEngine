@@ -4,7 +4,7 @@ namespace GraphEngine.Ontology;
 
 public class Resource(NodeWithGraph node) : NodeWithGraph(node, node.Graph)
 {
-    public Uri? Uri => (this as IUriNode)?.Uri;
+    public Uri? Uri => (Original as IUriNode)?.Uri;
 
     public IEnumerable<INode> Types => Vocabulary.RdfType.ObjectsOf(this);
 
