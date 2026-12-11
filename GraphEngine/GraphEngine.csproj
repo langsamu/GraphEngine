@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <PackageReference Include="dotNetRDF" />
+    <PackageReference Include="langsamu.dotNetRdf.Wrapping" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" />
   </ItemGroup>
 
