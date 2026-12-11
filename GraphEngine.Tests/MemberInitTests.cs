@@ -37,7 +37,7 @@ public class MemberInitTests : TestBase
                 LinqExpression.New(
                     typeof(SampleClass)),
                 LinqExpression.Bind(
-                    typeof(SampleClass).GetField(nameof(SampleClass.InstanceField)),
+                    typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
                     LinqExpression.Constant(string.Empty)));
 
         var actual = @"
@@ -77,9 +77,9 @@ _:C3
                 LinqExpression.New(
                     typeof(SampleClass)),
                 LinqExpression.ListBind(
-                    typeof(SampleClass).GetProperty(nameof(SampleClass.ListProperty)),
+                    typeof(SampleClass).GetProperty(nameof(SampleClass.ListProperty))!,
                     LinqExpression.ElementInit(
-                        typeof(List<long>).GetMethod("Add"),
+                        typeof(List<long>).GetMethod("Add")!,
                         LinqExpression.Constant(0L))));
 
         var actual = @"
@@ -131,9 +131,9 @@ _:C3
                 LinqExpression.New(
                     typeof(SampleClass)),
                 LinqExpression.MemberBind(
-                    typeof(SampleClass).GetField(nameof(SampleClass.ComplexField)),
+                    typeof(SampleClass).GetField(nameof(SampleClass.ComplexField))!,
                     LinqExpression.Bind(
-                        typeof(SampleClass).GetField(nameof(SampleClass.InstanceField)),
+                        typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
                         LinqExpression.Constant(
                             string.Empty))));
 

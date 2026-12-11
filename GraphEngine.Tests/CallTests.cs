@@ -10,7 +10,7 @@ public class CallTests : TestBase
     {
         var expected =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod))!);
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -34,7 +34,7 @@ public class CallTests : TestBase
     {
         var expected =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument))!,
                 LinqExpression.Constant(0L));
 
         var actual = @"
@@ -64,7 +64,7 @@ public class CallTests : TestBase
     {
         var expected =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod)).MakeGenericMethod(typeof(object)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod))!.MakeGenericMethod(typeof(object)));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -93,7 +93,7 @@ public class CallTests : TestBase
     {
         var expected =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument)).MakeGenericMethod(typeof(object)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument))!.MakeGenericMethod(typeof(object)),
                 LinqExpression.Constant(0L));
 
         var actual = @"
@@ -130,7 +130,7 @@ public class CallTests : TestBase
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod))!);
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -161,7 +161,7 @@ public class CallTests : TestBase
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument))!,
                 LinqExpression.Constant(0L));
 
         var actual = @"
@@ -198,7 +198,7 @@ public class CallTests : TestBase
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod)).MakeGenericMethod(typeof(object)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod))!.MakeGenericMethod(typeof(object)));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -234,7 +234,7 @@ public class CallTests : TestBase
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument)).MakeGenericMethod(typeof(object)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument))!.MakeGenericMethod(typeof(object)),
                 LinqExpression.Constant(0L));
 
         var actual = @"

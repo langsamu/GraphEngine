@@ -4,7 +4,7 @@ namespace GraphEngine.Tests;
 
 internal static class TestExtensions
 {
-    internal static string GetDebugView(this Linq.Expression exp) => (string)typeof(Linq.Expression).GetProperty("DebugView", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(exp);
+    internal static string GetDebugView(this Linq.Expression exp) => (string)typeof(Linq.Expression).GetProperty("DebugView", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(exp)!;
 
     /*
      * TODO: Replcae invocations
@@ -15,23 +15,5 @@ internal static class TestExtensions
      */
     internal static ExpressionAssertions Should(this Linq.Expression expression) => new(expression, AssertionChain.GetOrCreate());
 
-    internal static IEnumerable<T[]> Pairwise<T>(this IEnumerable<T> enumerable)
-    {
-        var previous = default(T);
-
-        using var e = enumerable.GetEnumerator();
-        if (e.MoveNext())
-        {
-            previous = e.Current;
-        }
-
-        while (e.MoveNext())
-        {
-            yield return new[]
-            {
-                previous,
-                previous = e.Current,
-            };
-        }
-    }
+    internal static IEnumerable<T[]> Pairwise<T>(this IEnumerable<T> enumerable) => enumerable.Zip(enumerable.Skip(1), (previous, current) => new[] { previous, current });
 }

@@ -23,9 +23,15 @@ public class New(NodeWithGraph node) : Expression(node)
         {
             var argumentExpressions = Arguments.LinqExpressions();
             var types = (from expression in argumentExpressions select expression.Type).ToArray();
-            var constructor = Type.SystemType.GetConstructor(types);
 
-            return Linq.Expression.New(constructor, argumentExpressions);
+            return Type.SystemType.GetConstructor(types) switch
+            {
+                { } constructor => Linq.Expression.New(
+                    constructor,
+                    argumentExpressions),
+
+                null => throw new InvalidOperationException($"Constructor not found on {this}.")
+            };
         }
     }
 

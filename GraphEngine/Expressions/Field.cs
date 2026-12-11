@@ -4,9 +4,17 @@ namespace GraphEngine;
 
 public class Field(NodeWithGraph node) : MemberAccess(node, Vocabulary.Field)
 {
-    public override Linq.Expression LinqExpression => Type switch
+    public override Linq.Expression LinqExpression => this switch
     {
-        Type type => Linq.Expression.Field(Expression?.LinqExpression, type.SystemType, Name),
-        _ => Linq.Expression.Field(Expression?.LinqExpression, Name)
+        Field { Type: { } type } => Linq.Expression.Field(
+            Expression?.LinqExpression,
+            type.SystemType,
+            Name),
+
+        Field { Expression.LinqExpression: { } expression } => Linq.Expression.Field(
+            expression,
+            Name),
+
+        _ => throw new InvalidOperationException($"{this} needs a {nameof(Type)} or an {nameof(Expression)}.")
     };
 }

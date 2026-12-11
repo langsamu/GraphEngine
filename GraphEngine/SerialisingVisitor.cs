@@ -32,8 +32,13 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
         }
     }
 
-    public override Linq.Expression Visit(Linq.Expression? node)
+    public override Linq.Expression? Visit(Linq.Expression? node)
     {
+        if (node is null)
+        {
+            return null;
+        }
+
         using (Wrap(node))
         {
             return base.Visit(node);
@@ -158,6 +163,11 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
             Value = node.Value,
         };
 
+        if (node.Value is null)
+        {
+            throw new NotSupportedException("Null constants are not supported.");
+        }
+
         if (node.Type != node.Value.GetType())
         {
             constant.Type = VisitType(node.Type);
@@ -248,7 +258,7 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
     {
         var @goto = BaseGoto.Create(Current, node.Kind);
 
-        @goto.Target = new Target(this[VisitLabelTarget(node.Target)]);
+        @goto.Target = new Target(this[VisitLabelTarget(node.Target)!]);
 
         if (node.Value is not null)
         {
@@ -269,7 +279,7 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
         {
             var property = new Property(Current)
             {
-                Expression = VisitCacheParse(node.Object),
+                Expression = node.Object is null ? null : VisitCacheParse(node.Object),
                 Name = node.Indexer.Name,
             };
 
@@ -280,6 +290,11 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
         }
         else
         {
+            if (node.Object is null)
+            {
+                throw new NotSupportedException("Array access without an array is not supported.");
+            }
+
             var arrayAccess = new ArrayAccess(Current)
             {
                 Array = VisitCacheParse(node.Object),
@@ -294,8 +309,13 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
         return node;
     }
 
-    protected override Linq.LabelTarget VisitLabelTarget(Linq.LabelTarget? node)
+    protected override Linq.LabelTarget? VisitLabelTarget(Linq.LabelTarget? node)
     {
+        if (node is null)
+        {
+            return null;
+        }
+
         using (Wrap(node))
         {
             var target = new Target(Current);
@@ -353,12 +373,12 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
 
         if (node.ContinueLabel is not null)
         {
-            loop.Continue = new Target(this[VisitLabelTarget(node.ContinueLabel)]);
+            loop.Continue = new Target(this[VisitLabelTarget(node.ContinueLabel)!]);
         }
 
         if (node.BreakLabel is not null)
         {
-            loop.Break = new Target(this[VisitLabelTarget(node.BreakLabel)]);
+            loop.Break = new Target(this[VisitLabelTarget(node.BreakLabel)!]);
         }
 
         return node;
@@ -382,6 +402,11 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
 
         if (node.Expression is null || node.Expression.Type != node.Member.DeclaringType)
         {
+            if (node.Member.DeclaringType is null)
+            {
+                throw new NotSupportedException("Global members are not supported.");
+            }
+
             memberAccess.Type = VisitType(node.Member.DeclaringType);
         }
 
@@ -500,7 +525,13 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
             newArray = new NewArrayInit(Current);
         }
 
-        newArray.Type = VisitType(node.Type.GetElementType());
+        var elementType = node.Type.GetElementType();
+        if (elementType is null)
+        {
+            throw new NotSupportedException("Arrays without an element type are not supported.");
+        }
+
+        newArray.Type = VisitType(elementType);
 
         foreach (var expression in node.Expressions)
         {
@@ -589,7 +620,7 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
 
     private Expression VisitCacheParse(Linq.Expression node) => Expression.Parse(VisitCache(node));
 
-    private NodeWithGraph VisitCache(Linq.Expression node) => this[Visit(node)];
+    private NodeWithGraph VisitCache(Linq.Expression node) => this[Visit(node)!];
 
     private ArgumentInfo VisitArgumentInfo(string argument)
     {
@@ -651,6 +682,11 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
 
     private Member VisitMember(MemberInfo member)
     {
+        if (member.DeclaringType is null)
+        {
+            throw new NotSupportedException("Global members are not supported.");
+        }
+
         using (Wrap(member))
         {
             return new Member(Current)
@@ -663,6 +699,11 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
 
     private Method VisitMethod(MethodInfo method)
     {
+        if (method.DeclaringType is null)
+        {
+            throw new NotSupportedException("Global methods are not supported.");
+        }
+
         using (Wrap(method))
         {
             var methodNode = new Method(Current)

@@ -35,7 +35,7 @@ public class Unary(NodeWithGraph node) : Expression(node)
     public override Linq.Expression LinqExpression => Linq.Expression.MakeUnary(
         ExpressionType.LinqExpressionType,
         Operand.LinqExpression,
-        Type?.SystemType,
+        Type?.SystemType!,
         Method?.ReflectionMethod);
 
     public static Unary Create(NodeWithGraph node, Linq.ExpressionType type) => type switch

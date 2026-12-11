@@ -13,7 +13,7 @@ public class ListInitTests : TestBase
                 LinqExpression.New(
                     typeof(List<long>)),
                 LinqExpression.ElementInit(
-                    typeof(List<long>).GetMethod("Add"),
+                    typeof(List<long>).GetMethod("Add")!,
                     LinqExpression.Constant(0L)));
 
         var actual = @"

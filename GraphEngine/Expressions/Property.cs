@@ -6,22 +6,22 @@ public class Property(NodeWithGraph node) : MemberAccess(node, Vocabulary.Proper
 {
     public ICollection<Expression> Arguments => Collection(PropertyArguments, Expression.Parse);
 
-    public override Linq.Expression LinqExpression
+    public override Linq.Expression LinqExpression => this switch
     {
-        get
-        {
-            var arguments = Arguments;
-            if (arguments.Count != 0)
-            {
-                return Linq.Expression.Property(Expression?.LinqExpression, Name, [.. arguments.LinqExpressions()]);
-            }
+        Property { Arguments: { Count: > 0 } arguments, Expression.LinqExpression: { } expression } => Linq.Expression.Property(
+            expression,
+            Name,
+            [.. arguments.LinqExpressions()]),
 
-            if (Type is Type type)
-            {
-                return Linq.Expression.Property(Expression?.LinqExpression, type.SystemType, Name);
-            }
+        Property { Arguments.Count: 0, Type: { } type } => Linq.Expression.Property(
+            Expression?.LinqExpression,
+            type.SystemType,
+            Name),
 
-            return Linq.Expression.Property(Expression?.LinqExpression, Name);
-        }
-    }
+        Property { Arguments.Count: 0, Expression.LinqExpression: { } expression } => Linq.Expression.Property(
+            expression,
+            Name),
+
+        _ => throw new InvalidOperationException($"{this} needs an {nameof(Expression)}, or a {nameof(Type)} when it has no {nameof(Arguments)}.")
+    };
 }

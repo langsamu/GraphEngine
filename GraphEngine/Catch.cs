@@ -32,14 +32,22 @@ public class Catch(NodeWithGraph node) : Node(node)
         set => SetOptional(CatchFilter, value);
     }
 
-    public Linq.CatchBlock LinqCatchBlock
+    public Linq.CatchBlock LinqCatchBlock => this switch
     {
-        get
-        {
-            var variable = Variable?.LinqParameter;
-            return Linq.Expression.MakeCatchBlock(Type?.SystemType ?? variable?.Type, variable, Body.LinqExpression, Filter?.LinqExpression);
-        }
-    }
+        Catch { Type.SystemType: { } type } => Linq.Expression.MakeCatchBlock(
+            type,
+            Variable?.LinqParameter,
+            Body.LinqExpression,
+            Filter?.LinqExpression),
+
+        Catch { Variable.LinqParameter: { } variable } => Linq.Expression.MakeCatchBlock(
+            variable.Type,
+            variable,
+            Body.LinqExpression,
+            Filter?.LinqExpression),
+
+        _ => throw new InvalidOperationException($"{this} needs a {nameof(Type)} or a {nameof(Variable)}.")
+    };
 
     internal static Catch Parse(NodeWithGraph node) => node switch
     {

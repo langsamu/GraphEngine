@@ -7,21 +7,14 @@ public class Method(NodeWithGraph node) : Member(node)
 {
     public ICollection<Type> TypeArguments => Collection(MethodTypeArguments, Type.Parse);
 
-    public MethodInfo? ReflectionMethod
+    public MethodInfo? ReflectionMethod => (Type.SystemType.GetMethod(Name), TypeArguments.Select(ta => ta.SystemType).ToArray()) switch
     {
-        get
-        {
-            var methodInfo = Type.SystemType.GetMethod(Name);
+        (var method, []) => method,
 
-            var typeArguments = TypeArguments.Select(ta => ta.SystemType).ToArray();
-            if (typeArguments.Length != 0)
-            {
-                methodInfo = methodInfo.MakeGenericMethod(typeArguments);
-            }
+        ({ } method, var typeArguments) => method.MakeGenericMethod(typeArguments),
 
-            return methodInfo;
-        }
-    }
+        _ => throw new InvalidOperationException($"Method {Name} not found on {Type.SystemType}.")
+    };
 
     internal static new Method Parse(NodeWithGraph node) => node switch
     {

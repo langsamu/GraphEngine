@@ -13,7 +13,14 @@ public class ElementInit(NodeWithGraph node) : Node(node)
 
     public ICollection<Expression> Arguments => Collection(ElementInitArguments, Expression.Parse);
 
-    public Linq.ElementInit LinqElementInit => Linq.Expression.ElementInit(AddMethod.ReflectionMethod, Arguments.LinqExpressions());
+    public Linq.ElementInit LinqElementInit => this switch
+    {
+        ElementInit { AddMethod.ReflectionMethod: { } addMethod } => Linq.Expression.ElementInit(
+            addMethod,
+            Arguments.LinqExpressions()),
+
+        _ => throw new InvalidOperationException($"{nameof(AddMethod)} of {this} not found.")
+    };
 
     internal static ElementInit Parse(NodeWithGraph node) => node switch
     {

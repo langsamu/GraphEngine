@@ -43,7 +43,7 @@ public class UnaryTests : TestBase
     {
         operandType ??= typeof(int);
 
-        var expected = LinqExpression.MakeUnary(expression, LinqExpression.Parameter(operandType), null);
+        var expected = LinqExpression.MakeUnary(expression, LinqExpression.Parameter(operandType), null!);
 
         var actual = $@"
 @prefix : <http://example.com/> .
@@ -94,7 +94,7 @@ public class UnaryTests : TestBase
     [TestMethod]
     public void Quote()
     {
-        var expected = LinqExpression.MakeUnary(Linq.ExpressionType.Quote, LinqExpression.Lambda(LinqExpression.Constant(0L)), null);
+        var expected = LinqExpression.MakeUnary(Linq.ExpressionType.Quote, LinqExpression.Lambda(LinqExpression.Constant(0L)), null!);
 
         var actual = $@"
 @prefix : <http://example.com/> .

@@ -38,21 +38,27 @@ public class Call(NodeWithGraph node) : Expression(node)
 
     public override Linq.Expression LinqExpression => this switch
     {
-        Call { Method.ReflectionMethod: not null } => Linq.Expression.Call(
-           Instance?.LinqExpression,
-           Method.ReflectionMethod,
-           Arguments.LinqExpressions()),
+        Call { Instance: null, Method.ReflectionMethod: { } method } => Linq.Expression.Call(
+            method,
+            Arguments.LinqExpressions()),
 
-        Call { Type: not null } => Linq.Expression.Call(
-            Type.SystemType,
-            MethodName,
+        Call { Instance.LinqExpression: { } instance, Method.ReflectionMethod: { } method } => Linq.Expression.Call(
+            instance,
+            method,
+            Arguments.LinqExpressions()),
+
+        Call { Type.SystemType: { } type, MethodName: { } name } => Linq.Expression.Call(
+            type,
+            name,
             [.. (from typeArg in TypeArguments select typeArg.SystemType)],
             [.. Arguments.LinqExpressions()]),
 
-        _ => Linq.Expression.Call(
-            Instance.LinqExpression,
-            MethodName,
+        Call { Instance.LinqExpression: { } instance, MethodName: { } name } => Linq.Expression.Call(
+            instance,
+            name,
             [.. (from typeArg in TypeArguments select typeArg.SystemType)],
-            [.. Arguments.LinqExpressions()])
+            [.. Arguments.LinqExpressions()]),
+
+        _ => throw new InvalidOperationException($"{this} needs a {nameof(Method)}, or a {nameof(MethodName)} with a {nameof(Type)} or an {nameof(Instance)}.")
     };
 }

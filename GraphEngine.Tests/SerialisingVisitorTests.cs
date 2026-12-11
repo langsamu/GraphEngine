@@ -226,7 +226,7 @@ public class SerialisingVisitorTests
     {
         var expression =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod))!);
 
         ShouldRoundrip(expression);
     }
@@ -236,7 +236,7 @@ public class SerialisingVisitorTests
     {
         var expression =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument))!,
                 LinqExpression.Constant(0L));
 
         ShouldRoundrip(expression);
@@ -247,7 +247,7 @@ public class SerialisingVisitorTests
     {
         var expression =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod)).MakeGenericMethod(typeof(object)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod))!.MakeGenericMethod(typeof(object)));
 
         ShouldRoundrip(expression);
     }
@@ -257,7 +257,7 @@ public class SerialisingVisitorTests
     {
         var expression =
             LinqExpression.Call(
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument)).MakeGenericMethod(typeof(object)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument))!.MakeGenericMethod(typeof(object)),
                 LinqExpression.Constant(0L));
 
         ShouldRoundrip(expression);
@@ -270,7 +270,7 @@ public class SerialisingVisitorTests
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod))!);
 
         ShouldRoundrip(expression);
     }
@@ -282,7 +282,7 @@ public class SerialisingVisitorTests
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument))!,
                 LinqExpression.Constant(0L));
 
         ShouldRoundrip(expression);
@@ -295,7 +295,7 @@ public class SerialisingVisitorTests
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod)).MakeGenericMethod(typeof(object)));
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod))!.MakeGenericMethod(typeof(object)));
 
         ShouldRoundrip(expression);
     }
@@ -307,7 +307,7 @@ public class SerialisingVisitorTests
             LinqExpression.Call(
                 LinqExpression.New(
                     typeof(SampleClass)),
-                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument)).MakeGenericMethod(typeof(object)),
+                typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument))!.MakeGenericMethod(typeof(object)),
                 LinqExpression.Constant(0L));
 
         ShouldRoundrip(expression);
@@ -600,7 +600,7 @@ public class SerialisingVisitorTests
                 LinqExpression.New(
                     typeof(List<long>)),
                 LinqExpression.ElementInit(
-                    typeof(List<long>).GetMethod("Add"),
+                    typeof(List<long>).GetMethod("Add")!,
                     LinqExpression.Constant(0L)));
 
         ShouldRoundrip(expression);
@@ -707,7 +707,7 @@ public class SerialisingVisitorTests
                 LinqExpression.New(
                     typeof(SampleClass)),
                 LinqExpression.Bind(
-                    typeof(SampleClass).GetField(nameof(SampleClass.InstanceField)),
+                    typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
                     LinqExpression.Constant(string.Empty)));
 
         ShouldRoundrip(expression);
@@ -721,9 +721,9 @@ public class SerialisingVisitorTests
                 LinqExpression.New(
                     typeof(SampleClass)),
                 LinqExpression.ListBind(
-                    typeof(SampleClass).GetProperty(nameof(SampleClass.ListProperty)),
+                    typeof(SampleClass).GetProperty(nameof(SampleClass.ListProperty))!,
                     LinqExpression.ElementInit(
-                        typeof(List<long>).GetMethod("Add"),
+                        typeof(List<long>).GetMethod("Add")!,
                         LinqExpression.Constant(0L))));
 
         ShouldRoundrip(expression);
@@ -737,9 +737,9 @@ public class SerialisingVisitorTests
                 LinqExpression.New(
                     typeof(SampleClass)),
                 LinqExpression.MemberBind(
-                    typeof(SampleClass).GetField(nameof(SampleClass.ComplexField)),
+                    typeof(SampleClass).GetField(nameof(SampleClass.ComplexField))!,
                     LinqExpression.Bind(
-                        typeof(SampleClass).GetField(nameof(SampleClass.InstanceField)),
+                        typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
                         LinqExpression.Constant(
                             string.Empty))));
 

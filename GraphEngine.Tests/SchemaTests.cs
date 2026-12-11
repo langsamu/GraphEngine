@@ -6,7 +6,7 @@ namespace GraphEngine.Tests;
 public partial class SchemaTests
 {
     private static readonly Ontology.Graph OntologyGraph = new();
-    private static string ontologyString;
+    private static string ontologyString = null!;
 
     [GeneratedRegex(@"^:\p{Lu}\w*", RegexOptions.Multiline)]
     private static partial Regex ClassNameExtractor { get; }
@@ -39,7 +39,7 @@ public partial class SchemaTests
     {
         OntologyGraph.LoadFromEmbeddedResource("GraphEngine.Resources.Schema.ttl, GraphEngine");
 
-        using var reader = new StreamReader(typeof(Graph).Assembly.GetManifestResourceStream("GraphEngine.Resources.Schema.ttl"));
+        using var reader = new StreamReader(typeof(Graph).Assembly.GetManifestResourceStream("GraphEngine.Resources.Schema.ttl") ?? throw new InvalidOperationException("Schema resource not found."));
         ontologyString = reader.ReadToEnd();
     }
 
@@ -47,7 +47,7 @@ public partial class SchemaTests
     [DynamicData(nameof(Classes))]
     public void Class_name_is_in_pascal_case(Class @class)
     {
-        Vocabulary.BaseUri.MakeRelativeUri(@class.Uri).ToString().Should().MatchRegex(@"^[A-Z]([a-z]|[A-Z]|[0-9])*$", "classes must be PascalCased");
+        Vocabulary.BaseUri.MakeRelativeUri(@class.Uri!).ToString().Should().MatchRegex(@"^[A-Z]([a-z]|[A-Z]|[0-9])*$", "classes must be PascalCased");
     }
 
     [TestMethod]
@@ -186,7 +186,7 @@ public partial class SchemaTests
     [DynamicData(nameof(Properties))]
     public void Property_name_is_in_camel_case(Ontology.Property property)
     {
-        Vocabulary.BaseUri.MakeRelativeUri(property.Uri).ToString().Should().MatchRegex(@"^[a-z]([a-z]|[A-Z]|[0-9])*$", "properties must be camelCased");
+        Vocabulary.BaseUri.MakeRelativeUri(property.Uri!).ToString().Should().MatchRegex(@"^[a-z]([a-z]|[A-Z]|[0-9])*$", "properties must be camelCased");
     }
 
     [TestMethod]
@@ -233,6 +233,6 @@ public partial class SchemaTests
 
     private static bool Is_from_namespace(Resource resource)
     {
-        return Vocabulary.BaseUri.IsBaseOf(resource.Uri) && !Vocabulary.BaseUri.MakeRelativeUri(resource.Uri).ToString().Contains('/', StringComparison.Ordinal);
+        return Vocabulary.BaseUri.IsBaseOf(resource.Uri!) && !Vocabulary.BaseUri.MakeRelativeUri(resource.Uri!).ToString().Contains('/', StringComparison.Ordinal);
     }
 }
