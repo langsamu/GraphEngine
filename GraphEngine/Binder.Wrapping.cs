@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public abstract partial class Binder : Node
+public abstract partial class Binder : Typed
 {
     protected Binder(INode node, IGraph graph, INode type) : base(node, graph, type) { }
 

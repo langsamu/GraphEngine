@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class SymbolDocument : Node
+public partial class SymbolDocument : GraphWrapperNode
 {
     protected SymbolDocument(INode node, IGraph graph) : base(node, graph) { }
 
@@ -15,23 +15,23 @@ public partial class SymbolDocument : Node
 
     public Guid? Language
     {
-        get => this.Singular(SymbolDocumentLanguage, AsGuid, throwWhenMore: true);
+        get => this.Singular(SymbolDocumentLanguage, LocalValueMappings.AsGuid, throwWhenMore: true);
 
-        set => this.OverwriteNullable(SymbolDocumentLanguage, value, NodeFromGuid);
+        set => this.OverwriteNullable(SymbolDocumentLanguage, value, LocalNodeMappings.FromGuid);
     }
 
     public Guid? LanguageVendor
     {
-        get => this.Singular(SymbolDocumentLanguageVendor, AsGuid, throwWhenMore: true);
+        get => this.Singular(SymbolDocumentLanguageVendor, LocalValueMappings.AsGuid, throwWhenMore: true);
 
-        set => this.OverwriteNullable(SymbolDocumentLanguageVendor, value, NodeFromGuid);
+        set => this.OverwriteNullable(SymbolDocumentLanguageVendor, value, LocalNodeMappings.FromGuid);
     }
 
     public Guid? DocumentType
     {
-        get => this.Singular(SymbolDocumentDocumentType, AsGuid, throwWhenMore: true);
+        get => this.Singular(SymbolDocumentDocumentType, LocalValueMappings.AsGuid, throwWhenMore: true);
 
-        set => this.OverwriteNullable(SymbolDocumentDocumentType, value, NodeFromGuid);
+        set => this.OverwriteNullable(SymbolDocumentDocumentType, value, LocalNodeMappings.FromGuid);
     }
 
     public static SymbolDocument Wrap(INode node, IGraph graph) => node switch

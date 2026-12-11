@@ -15,28 +15,28 @@ public partial class DebugInfo : Expression
 
     public int StartLine
     {
-        get => this.Singular(DebugInfoStartLine, AsInt, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoStartLine, LocalValueMappings.AsInt, throwWhenMissing: true, throwWhenMore: true);
 
         set => this.Overwrite(DebugInfoStartLine, value);
     }
 
     public int StartColumn
     {
-        get => this.Singular(DebugInfoStartColumn, AsInt, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoStartColumn, LocalValueMappings.AsInt, throwWhenMissing: true, throwWhenMore: true);
 
         set => this.Overwrite(DebugInfoStartColumn, value);
     }
 
     public int EndLine
     {
-        get => this.Singular(DebugInfoEndLine, AsInt, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoEndLine, LocalValueMappings.AsInt, throwWhenMissing: true, throwWhenMore: true);
 
         set => this.Overwrite(DebugInfoEndLine, value);
     }
 
     public int EndColumn
     {
-        get => this.Singular(DebugInfoEndColumn, AsInt, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoEndColumn, LocalValueMappings.AsInt, throwWhenMissing: true, throwWhenMore: true);
 
         set => this.Overwrite(DebugInfoEndColumn, value);
     }

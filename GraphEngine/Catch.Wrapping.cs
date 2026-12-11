@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class Catch : Node
+public partial class Catch : GraphWrapperNode
 {
     protected Catch(INode node, IGraph graph) : base(node, graph) { }
 

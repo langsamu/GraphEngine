@@ -2,19 +2,9 @@
 
 namespace GraphEngine;
 
-public abstract partial class Node
+internal static class LocalValueMappings
 {
-    protected Node(INode node, IGraph graph, INode? type) : this(node, graph)
-    {
-        if (type is null)
-        {
-            return;
-        }
-
-        RdfType = type;
-    }
-
-    protected static int AsInt(GraphWrapperNode? node)
+    internal static int AsInt(GraphWrapperNode? node)
     {
         if (node is null)
         {
@@ -34,13 +24,13 @@ public abstract partial class Node
         return i;
     }
 
-    protected static object? AsObject(GraphWrapperNode? node) => node switch
+    internal static object? AsObject(GraphWrapperNode? node) => node switch
     {
         null => null,
         _ => node.AsObject()
     };
 
-    protected static Guid? AsGuid(GraphWrapperNode? node)
+    internal static Guid? AsGuid(GraphWrapperNode? node)
     {
         if (node is null)
         {
@@ -73,7 +63,4 @@ public abstract partial class Node
 
         return g;
     }
-
-    protected static GraphWrapperNode NodeFromGuid(Guid? guid, IGraph graph) =>
-        NodeMappings.From(new Uri($"urn:uuid:{guid}"), graph);
 }

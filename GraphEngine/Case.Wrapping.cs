@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class Case : Node
+public partial class Case : GraphWrapperNode
 {
     protected Case(INode node, IGraph graph) : base(node, graph) { }
 

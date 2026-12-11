@@ -8,7 +8,7 @@ public partial class Constant : Expression
 
     public object? Value
     {
-        get => this.Singular(ConstantValue, AsObject, throwWhenMore: true);
+        get => this.Singular(ConstantValue, LocalValueMappings.AsObject, throwWhenMore: true);
 
         set => this.OverwriteNullable(ConstantValue, value, (v, g) => v.AsNode(g).In(g));
     }

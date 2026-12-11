@@ -2,9 +2,9 @@
 
 namespace GraphEngine;
 
-public abstract partial class Node : GraphWrapperNode
+public partial class Typed : GraphWrapperNode
 {
-    protected Node(INode node, IGraph graph) : base(node, graph) { }
+    protected Typed(INode node, IGraph graph) : base(node, graph) { }
 
     public INode? RdfType
     {

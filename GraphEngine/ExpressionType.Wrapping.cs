@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class ExpressionType : Node
+public partial class ExpressionType : GraphWrapperNode
 {
     protected ExpressionType(INode node, IGraph graph) : base(node, graph) { }
 

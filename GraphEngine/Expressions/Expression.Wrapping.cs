@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public abstract partial class Expression : Node
+public abstract partial class Expression : Typed
 {
     protected Expression(INode node, IGraph graph, INode? type = default) : base(node, graph, type) { }
 

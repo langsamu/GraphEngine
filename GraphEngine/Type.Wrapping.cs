@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class Type : Node
+public partial class Type : GraphWrapperNode
 {
     protected Type(INode node, IGraph graph) : base(node, graph) { }
 

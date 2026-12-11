@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class ElementInit : Node
+public partial class ElementInit : GraphWrapperNode
 {
     protected ElementInit(INode node, IGraph graph) : base(node, graph) { }
 

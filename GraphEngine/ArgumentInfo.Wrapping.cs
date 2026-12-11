@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public partial class ArgumentInfo : Node
+public partial class ArgumentInfo : GraphWrapperNode
 {
     protected ArgumentInfo(INode node, IGraph graph) : base(node, graph) { }
 
