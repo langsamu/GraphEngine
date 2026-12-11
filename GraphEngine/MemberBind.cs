@@ -3,9 +3,9 @@
 namespace GraphEngine;
 
 // TODO: Add overloads
-public class MemberBind(NodeWithGraph node) : BaseBind(node, Vocabulary.MemberBind)
+public class MemberBind(GraphWrapperNode node) : BaseBind(node, Vocabulary.MemberBind)
 {
-    public IList<BaseBind> Bindings => this.List(MemberBindBindings, Identity, Mapping(BaseBind.Parse))!;
+    public IList<BaseBind> Bindings => this.List(MemberBindBindings, NodeMappings.From, BaseBind.Parse)!;
 
     public override Linq.MemberBinding LinqMemberBinding => Linq.Expression.MemberBind(
         Member.ReflectionMember,

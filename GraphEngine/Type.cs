@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class Type(NodeWithGraph node) : Node(node)
+public class Type(GraphWrapperNode node) : Node(node)
 {
     public string Name
     {
@@ -11,7 +11,7 @@ public class Type(NodeWithGraph node) : Node(node)
         set => this.Overwrite(TypeName, value);
     }
 
-    public IList<Type> Arguments => this.List(TypeArguments, Identity, Mapping(Parse))!;
+    public IList<Type> Arguments => this.List(TypeArguments, NodeMappings.From, Parse)!;
 
     public System.Type SystemType
     {
@@ -28,9 +28,9 @@ public class Type(NodeWithGraph node) : Node(node)
         }
     }
 
-    internal static Type Parse(NodeWithGraph node) => node switch
+    internal static Type? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new Type(node)
     };
 }

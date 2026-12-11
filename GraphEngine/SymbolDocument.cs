@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class SymbolDocument(NodeWithGraph node) : Node(node)
+public class SymbolDocument(GraphWrapperNode node) : Node(node)
 {
     public string FileName
     {
@@ -13,21 +13,21 @@ public class SymbolDocument(NodeWithGraph node) : Node(node)
 
     public Guid? Language
     {
-        get => this.Singular(SymbolDocumentLanguage, Mapping(AsGuid), throwWhenMore: true);
+        get => this.Singular(SymbolDocumentLanguage, AsGuid, throwWhenMore: true);
 
         set => this.OverwriteNullable(SymbolDocumentLanguage, value, NodeFromGuid);
     }
 
     public Guid? LanguageVendor
     {
-        get => this.Singular(SymbolDocumentLanguageVendor, Mapping(AsGuid), throwWhenMore: true);
+        get => this.Singular(SymbolDocumentLanguageVendor, AsGuid, throwWhenMore: true);
 
         set => this.OverwriteNullable(SymbolDocumentLanguageVendor, value, NodeFromGuid);
     }
 
     public Guid? DocumentType
     {
-        get => this.Singular(SymbolDocumentDocumentType, Mapping(AsGuid), throwWhenMore: true);
+        get => this.Singular(SymbolDocumentDocumentType, AsGuid, throwWhenMore: true);
 
         set => this.OverwriteNullable(SymbolDocumentDocumentType, value, NodeFromGuid);
     }

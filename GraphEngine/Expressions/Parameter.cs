@@ -2,13 +2,13 @@
 
 namespace GraphEngine;
 
-public class Parameter(NodeWithGraph node) : Expression(node)
+public class Parameter(GraphWrapperNode node) : Expression(node)
 {
     private static readonly Dictionary<INode, Linq.ParameterExpression> Cache = [];
 
     public Type Type
     {
-        get => this.Singular(ParameterType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ParameterType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ParameterType, value);
     }
@@ -35,9 +35,9 @@ public class Parameter(NodeWithGraph node) : Expression(node)
         }
     }
 
-    internal static new Parameter Parse(NodeWithGraph node) => node switch
+    internal static new Parameter? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new Parameter(node)
     };
 }

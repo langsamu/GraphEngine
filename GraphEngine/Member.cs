@@ -2,11 +2,11 @@
 
 namespace GraphEngine;
 
-public class Member(NodeWithGraph node) : Node(node)
+public class Member(GraphWrapperNode node) : Node(node)
 {
     public Type Type
     {
-        get => this.Singular(MemberType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(MemberType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(MemberType, value);
     }
@@ -20,9 +20,9 @@ public class Member(NodeWithGraph node) : Node(node)
 
     public MemberInfo ReflectionMember => Type.SystemType.GetMember(Name).Single();
 
-    internal static Member Parse(NodeWithGraph node) => node switch
+    internal static Member? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new Member(node)
     };
 }

@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public abstract class Binder(NodeWithGraph node, INode type) : Node(node, type)
+public abstract class Binder(GraphWrapperNode node, INode type) : Node(node, type)
 {
     public string Name
     {
@@ -13,18 +13,21 @@ public abstract class Binder(NodeWithGraph node, INode type) : Node(node, type)
 
     public ExpressionType? ExpressionType
     {
-        get => this.Singular(BinderExpressionType, Mapping(ExpressionType.Parse), throwWhenMore: true);
+        get => this.Singular(BinderExpressionType, ExpressionType.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(BinderExpressionType, value);
     }
 
-    public IList<ArgumentInfo> Arguments => this.List(BinderArguments, Identity, Mapping(ArgumentInfo.Parse))!;
+    public IList<ArgumentInfo> Arguments => this.List(BinderArguments, NodeMappings.From, ArgumentInfo.Parse)!;
 
     internal abstract CallSiteBinder SystemBinder { get; }
 
-    internal static Binder Parse(NodeWithGraph node)
+    internal static Binder? Parse(GraphWrapperNode? node)
     {
-        ArgumentNullException.ThrowIfNull(node);
+        if (node is null)
+        {
+            return null;
+        }
 
         return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
         {

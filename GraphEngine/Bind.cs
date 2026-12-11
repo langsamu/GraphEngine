@@ -2,11 +2,11 @@
 
 namespace GraphEngine;
 
-public class Bind(NodeWithGraph node) : BaseBind(node, Vocabulary.Bind)
+public class Bind(GraphWrapperNode node) : BaseBind(node, Vocabulary.Bind)
 {
     public Expression Expression
     {
-        get => this.Singular(BindExpression, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BindExpression, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BindExpression, value);
     }

@@ -2,11 +2,11 @@
 
 namespace GraphEngine;
 
-public class Default(NodeWithGraph node) : Expression(node)
+public class Default(GraphWrapperNode node) : Expression(node)
 {
     public Type Type
     {
-        get => this.Singular(DefaultType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(DefaultType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(DefaultType, value);
     }

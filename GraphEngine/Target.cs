@@ -2,13 +2,13 @@
 
 namespace GraphEngine;
 
-public class Target(NodeWithGraph node) : Node(node)
+public class Target(GraphWrapperNode node) : Node(node)
 {
     private static readonly Dictionary<INode, Linq.LabelTarget> Cache = [];
 
     public Type? Type
     {
-        get => this.Singular(TargetType, Mapping(Type.Parse), throwWhenMore: true);
+        get => this.Singular(TargetType, Type.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(TargetType, value);
     }
@@ -39,9 +39,9 @@ public class Target(NodeWithGraph node) : Node(node)
         }
     }
 
-    internal static Target Parse(NodeWithGraph node) => node switch
+    internal static Target? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new Target(node)
     };
 }

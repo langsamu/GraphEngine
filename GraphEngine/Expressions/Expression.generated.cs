@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public abstract partial class Expression
 {
-    private static Expression ParseResource(NodeWithGraph node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
+    private static Expression ParseResource(GraphWrapperNode node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
     {
         INode t when t.Equals(Vocabulary.ArrayAccess) => new ArrayAccess(node),
         INode t when t.Equals(Vocabulary.ArrayIndex) => new ArrayIndex(node),

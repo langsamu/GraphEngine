@@ -37,7 +37,7 @@ public class SetterTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var aa = s.List(Vocabulary.ArrayIndexIndexes, (Expression e, IGraph _) => e, node => node is null ? null : Expression.Parse(node.In(g)))!;
+        var aa = s.List(Vocabulary.ArrayIndexIndexes, (Expression e, IGraph _) => e, Expression.Parse)!;
         foreach (Parameter index in aa.Cast<Parameter>())
         {
             Console.WriteLine(index.Type.Name);

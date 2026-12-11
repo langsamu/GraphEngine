@@ -2,16 +2,16 @@
 
 namespace GraphEngine;
 
-public class ElementInit(NodeWithGraph node) : Node(node)
+public class ElementInit(GraphWrapperNode node) : Node(node)
 {
     public Method AddMethod
     {
-        get => this.Singular(ElementInitAddMethod, Mapping(Method.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ElementInitAddMethod, Method.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ElementInitAddMethod, value);
     }
 
-    public IList<Expression> Arguments => this.List(ElementInitArguments, Identity, Mapping(Expression.Parse))!;
+    public IList<Expression> Arguments => this.List(ElementInitArguments, NodeMappings.From, Expression.Parse)!;
 
     public Linq.ElementInit LinqElementInit => this switch
     {
@@ -22,9 +22,9 @@ public class ElementInit(NodeWithGraph node) : Node(node)
         _ => throw new InvalidOperationException($"{nameof(AddMethod)} of {this} not found.")
     };
 
-    internal static ElementInit Parse(NodeWithGraph node) => node switch
+    internal static ElementInit? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new ElementInit(node)
     };
 }

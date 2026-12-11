@@ -2,22 +2,22 @@
 
 namespace GraphEngine;
 
-public class Goto(NodeWithGraph node) : BaseGoto(node, Vocabulary.Goto)
+public class Goto(GraphWrapperNode node) : BaseGoto(node, Vocabulary.Goto)
 {
     protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Goto;
 }
 
-public class Return(NodeWithGraph node) : BaseGoto(node, Vocabulary.Return)
+public class Return(GraphWrapperNode node) : BaseGoto(node, Vocabulary.Return)
 {
     protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Return;
 }
 
-public class Break(NodeWithGraph node) : BaseGoto(node, Vocabulary.Break)
+public class Break(GraphWrapperNode node) : BaseGoto(node, Vocabulary.Break)
 {
     protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Break;
 }
 
-public class Continue(NodeWithGraph node) : BaseGoto(node, Vocabulary.Continue)
+public class Continue(GraphWrapperNode node) : BaseGoto(node, Vocabulary.Continue)
 {
     protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Continue;
 }

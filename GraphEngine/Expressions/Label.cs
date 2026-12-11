@@ -2,18 +2,18 @@
 
 namespace GraphEngine;
 
-public class Label(NodeWithGraph node) : Expression(node)
+public class Label(GraphWrapperNode node) : Expression(node)
 {
     public Target Target
     {
-        get => this.Singular(LabelTarget, Mapping(Target.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(LabelTarget, Target.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(LabelTarget, value);
     }
 
     public Expression? DefaultValue
     {
-        get => this.Singular(LabelDefaultValue, Mapping(Expression.Parse), throwWhenMore: true);
+        get => this.Singular(LabelDefaultValue, Expression.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(LabelDefaultValue, value);
     }

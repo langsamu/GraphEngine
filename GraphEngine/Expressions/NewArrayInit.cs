@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class NewArrayInit(NodeWithGraph node) : NewArray(node, Vocabulary.NewArrayInit)
+public class NewArrayInit(GraphWrapperNode node) : NewArray(node, Vocabulary.NewArrayInit)
 {
     protected override NewArrayExpressionFactory FactoryMethod => Linq.Expression.NewArrayInit;
 }

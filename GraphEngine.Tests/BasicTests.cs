@@ -36,7 +36,7 @@ public class BasicTests
 
         var s = g.GetUriNode(":s").In(g);
 
-        var result = Expression.Parse(s).LinqExpression;
+        var result = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(result.GetDebugView());
     }
@@ -63,7 +63,7 @@ public class BasicTests
 ");
 
         var s = g.GetUriNode(":s").In(g);
-        var result = (Linq.LambdaExpression)Expression.Parse(s).LinqExpression;
+        var result = (Linq.LambdaExpression)Expression.Parse(s)!.LinqExpression;
 
         var a = result.Compile().DynamicInvoke();
 
@@ -91,7 +91,7 @@ public class BasicTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var result = Expression.Parse(s).LinqExpression;
+        var result = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(result.GetDebugView());
     }
@@ -112,7 +112,7 @@ public class BasicTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var result = Expression.Parse(s).LinqExpression;
+        var result = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(result.GetDebugView());
     }
@@ -140,7 +140,7 @@ public class BasicTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var result = Expression.Parse(s).LinqExpression;
+        var result = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(result.GetDebugView());
     }
@@ -240,7 +240,7 @@ _:one
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -264,7 +264,7 @@ _:one
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -297,7 +297,7 @@ _:one
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -327,7 +327,7 @@ _:one
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -355,7 +355,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -383,7 +383,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -420,7 +420,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -460,7 +460,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -506,7 +506,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -555,7 +555,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -592,7 +592,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -614,7 +614,7 @@ _:zero
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -651,7 +651,7 @@ _:int
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -686,7 +686,7 @@ _:int
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -725,7 +725,7 @@ _:int
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -756,7 +756,7 @@ _:param
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -787,7 +787,7 @@ _:C1 :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" .
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -818,7 +818,7 @@ _:param
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -850,7 +850,7 @@ _:param
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 
@@ -883,7 +883,7 @@ _:g
 
         var s = g.GetUriNode(":s").In(g);
 
-        var parsed = Expression.Parse(s).LinqExpression;
+        var parsed = Expression.Parse(s)!.LinqExpression;
         var lambdaExpression = (Linq.LambdaExpression)parsed;
         var lambda = lambdaExpression.Compile();
 
@@ -900,7 +900,7 @@ _:g
 
         var s = g.GetUriNode(new Uri("http://example.com/s")).In(g);
 
-        var expression = Expression.Parse(s).LinqExpression;
+        var expression = Expression.Parse(s)!.LinqExpression;
         Console.WriteLine(expression.GetDebugView());
 
         var lambda = LinqExpression.Lambda(expression);

@@ -2,32 +2,32 @@
 
 namespace GraphEngine;
 
-public class Binary(NodeWithGraph node, INode? type = default) : Expression(node, type)
+public class Binary(GraphWrapperNode node, INode? type = default) : Expression(node, type)
 {
     public Expression Left
     {
-        get => this.Singular(BinaryLeft, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryLeft, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryLeft, value);
     }
 
     public Expression Right
     {
-        get => this.Singular(BinaryRight, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryRight, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryRight, value);
     }
 
     public ExpressionType ExpressionType
     {
-        get => this.Singular(BinaryExpressionType, Mapping(ExpressionType.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryExpressionType, ExpressionType.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryExpressionType, value);
     }
 
     public Method? Method
     {
-        get => this.Singular(BinaryMethod, Mapping(Method.Parse), throwWhenMore: true);
+        get => this.Singular(BinaryMethod, Method.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(BinaryMethod, value);
     }
@@ -41,7 +41,7 @@ public class Binary(NodeWithGraph node, INode? type = default) : Expression(node
 
     public Lambda? Conversion
     {
-        get => this.Singular(BinaryConversion, Mapping(Lambda.Parse), throwWhenMore: true);
+        get => this.Singular(BinaryConversion, Lambda.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(BinaryConversion, value);
     }
@@ -55,9 +55,9 @@ public class Binary(NodeWithGraph node, INode? type = default) : Expression(node
             Method?.ReflectionMethod,
             Conversion?.LinqLambda);
 
-    public static Binary Create(NodeWithGraph node, Linq.ExpressionType type) => (node, type) switch
+    public static Binary Create(GraphWrapperNode node, Linq.ExpressionType type) => (node, type) switch
     {
-        (node: NodeWithGraph n, type:
+        (node: GraphWrapperNode n, type:
             Linq.ExpressionType.Add or
             Linq.ExpressionType.AddAssign or
             Linq.ExpressionType.AddAssignChecked or

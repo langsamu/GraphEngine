@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class Field(NodeWithGraph node) : MemberAccess(node, Vocabulary.Field)
+public class Field(GraphWrapperNode node) : MemberAccess(node, Vocabulary.Field)
 {
     public override Linq.Expression LinqExpression => this switch
     {

@@ -2,14 +2,14 @@
 
 namespace GraphEngine;
 
-public class ArgumentInfo(NodeWithGraph node) : Node(node)
+public class ArgumentInfo(GraphWrapperNode node) : Node(node)
 {
     internal CSharpArgumentInfo Info =>
         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null);
 
-    internal static ArgumentInfo Parse(NodeWithGraph node) => node switch
+    internal static ArgumentInfo? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new ArgumentInfo(node)
     };
 }

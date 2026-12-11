@@ -2,32 +2,32 @@
 
 namespace GraphEngine;
 
-public class Catch(NodeWithGraph node) : Node(node)
+public class Catch(GraphWrapperNode node) : Node(node)
 {
     public Type? Type
     {
-        get => this.Singular(CatchType, Mapping(Type.Parse), throwWhenMore: true);
+        get => this.Singular(CatchType, Type.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(CatchType, value);
     }
 
     public Expression Body
     {
-        get => this.Singular(CatchBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(CatchBody, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(CatchBody, value);
     }
 
     public Parameter? Variable
     {
-        get => this.Singular(CatchVariable, Mapping(Parameter.Parse), throwWhenMore: true);
+        get => this.Singular(CatchVariable, Parameter.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(CatchVariable, value);
     }
 
     public Expression? Filter
     {
-        get => this.Singular(CatchFilter, Mapping(Expression.Parse), throwWhenMore: true);
+        get => this.Singular(CatchFilter, Expression.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(CatchFilter, value);
     }
@@ -49,9 +49,9 @@ public class Catch(NodeWithGraph node) : Node(node)
         _ => throw new InvalidOperationException($"{this} needs a {nameof(Type)} or a {nameof(Variable)}.")
     };
 
-    internal static Catch Parse(NodeWithGraph node) => node switch
+    internal static Catch? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new Catch(node)
     };
 }

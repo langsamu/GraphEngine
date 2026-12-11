@@ -2,4 +2,4 @@
 
 namespace GraphEngine;
 
-public class Variable(NodeWithGraph node) : Parameter(node);
+public class Variable(GraphWrapperNode node) : Parameter(node);

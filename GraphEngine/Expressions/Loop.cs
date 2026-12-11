@@ -2,25 +2,25 @@
 
 namespace GraphEngine;
 
-internal sealed class Loop(NodeWithGraph node) : Expression(node)
+internal sealed class Loop(GraphWrapperNode node) : Expression(node)
 {
     public Expression Body
     {
-        get => this.Singular(LoopBody, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(LoopBody, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(LoopBody, value);
     }
 
     public Target? Break
     {
-        get => this.Singular(LoopBreak, Mapping(Target.Parse), throwWhenMore: true);
+        get => this.Singular(LoopBreak, Target.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(LoopBreak, value);
     }
 
     public Target? Continue
     {
-        get => this.Singular(LoopContinue, Mapping(Target.Parse), throwWhenMore: true);
+        get => this.Singular(LoopContinue, Target.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(LoopContinue, value);
     }

@@ -2,4 +2,4 @@
 
 namespace GraphEngine;
 
-public class Rethrow(NodeWithGraph node) : Throw(node, Vocabulary.Rethrow);
+public class Rethrow(GraphWrapperNode node) : Throw(node, Vocabulary.Rethrow);

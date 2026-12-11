@@ -2,18 +2,18 @@
 
 namespace GraphEngine;
 
-public class Constant(NodeWithGraph node) : Expression(node)
+public class Constant(GraphWrapperNode node) : Expression(node)
 {
     public object? Value
     {
-        get => this.Singular(ConstantValue, Mapping(AsObject), throwWhenMore: true);
+        get => this.Singular(ConstantValue, AsObject, throwWhenMore: true);
 
         set => this.OverwriteNullable(ConstantValue, value, (v, g) => v.AsNode(g).In(g));
     }
 
     public Type? Type
     {
-        get => this.Singular(ConstantType, Mapping(Type.Parse), throwWhenMore: true);
+        get => this.Singular(ConstantType, Type.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(ConstantType, value);
     }

@@ -10,7 +10,7 @@ public class TestBase
         g.LoadFromString(rdf);
         var s = g.GetUriNode(":s").In(g);
 
-        var actual = Expression.Parse(s).LinqExpression;
+        var actual = Expression.Parse(s)!.LinqExpression;
 
         Console.WriteLine(actual.GetDebugView());
 

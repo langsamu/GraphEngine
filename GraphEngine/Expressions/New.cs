@@ -4,13 +4,13 @@ namespace GraphEngine;
 
 // TODO: Add overloads
 // TODO: Create ConstructorInfo node
-public class New(NodeWithGraph node) : Expression(node)
+public class New(GraphWrapperNode node) : Expression(node)
 {
-    public IList<Expression> Arguments => this.List(NewArguments, Identity, Mapping(Expression.Parse))!;
+    public IList<Expression> Arguments => this.List(NewArguments, NodeMappings.From, Expression.Parse)!;
 
     public Type Type
     {
-        get => this.Singular(NewType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(NewType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(NewType, value);
     }
@@ -35,9 +35,9 @@ public class New(NodeWithGraph node) : Expression(node)
         }
     }
 
-    internal static new New Parse(NodeWithGraph node) => node switch
+    internal static new New? Parse(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => new New(node)
     };
 }

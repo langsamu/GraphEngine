@@ -2,9 +2,9 @@
 
 namespace GraphEngine;
 
-public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, node?.Graph ?? throw new ArgumentNullException(nameof(node)))
+public abstract partial class Node(GraphWrapperNode node) : GraphWrapperNode(node, node?.Graph ?? throw new ArgumentNullException(nameof(node)))
 {
-    protected Node(NodeWithGraph node, INode? type = default) : this(node)
+    protected Node(GraphWrapperNode node, INode? type = default) : this(node)
     {
         if (type is null)
         {
@@ -21,16 +21,19 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
         set => this.OverwriteNullable(Vocabulary.RdfType, value);
     }
 
-    protected static int AsInt(NodeWithGraph node)
+    protected static int AsInt(GraphWrapperNode? node)
     {
-        ArgumentNullException.ThrowIfNull(node);
+        if (node is null)
+        {
+            return default;
+        }
 
-        if (!(node.NodeType == NodeType.Literal && node is ILiteralNode literalNode))
+        if (node.NodeType != NodeType.Literal)
         {
             throw new InvalidOperationException($"{node} is not literal node");
         }
 
-        if (!int.TryParse(literalNode.Value, out var i))
+        if (!int.TryParse(((ILiteralNode)node).Value, out var i))
         {
             throw new InvalidOperationException($"{node} is not valid int");
         }
@@ -38,22 +41,25 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
         return i;
     }
 
-    protected static object AsObject(NodeWithGraph node) => node switch
+    protected static object? AsObject(GraphWrapperNode? node) => node switch
     {
-        null => throw new ArgumentNullException(nameof(node)),
+        null => null,
         _ => node.AsObject()
     };
 
-    protected static Guid? AsGuid(NodeWithGraph node)
+    protected static Guid? AsGuid(GraphWrapperNode? node)
     {
-        ArgumentNullException.ThrowIfNull(node);
+        if (node is null)
+        {
+            return null;
+        }
 
-        if (!(node.NodeType == NodeType.Uri && node is IUriNode uriNode))
+        if (node.NodeType != NodeType.Uri)
         {
             throw new InvalidOperationException($"{node} is not uri node");
         }
 
-        var uri = uriNode.Uri;
+        var uri = ((IUriNode)node).Uri;
 
         if (uri.Scheme != "urn")
         {
@@ -74,14 +80,6 @@ public abstract partial class Node(NodeWithGraph node) : NodeWithGraph(node, nod
 
         return g;
     }
-
-    protected static ValueMapping<T> Mapping<T>(Func<NodeWithGraph, T> parse) => node => node switch
-    {
-        null => default,
-        _ => parse(node.In(node.Graph))
-    };
-
-    protected static GraphWrapperNode Identity(NodeWithGraph node, IGraph graph) => node;
 
     protected static GraphWrapperNode NodeFromGuid(Guid? guid, IGraph graph) =>
         NodeMappings.From(new Uri($"urn:uuid:{guid}"), graph);

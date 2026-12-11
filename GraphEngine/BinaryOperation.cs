@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class BinaryOperation(NodeWithGraph node) : Binder(node, Vocabulary.BinaryOperation)
+public class BinaryOperation(GraphWrapperNode node) : Binder(node, Vocabulary.BinaryOperation)
 {
     internal override CallSiteBinder SystemBinder => this switch
     {

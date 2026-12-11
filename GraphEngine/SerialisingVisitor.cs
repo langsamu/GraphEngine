@@ -2,16 +2,16 @@
 
 namespace GraphEngine;
 
-public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
+public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor()
 {
-    private readonly Dictionary<object, NodeWithGraph> mapping = [];
-    private readonly NodeWithGraph node = node ?? throw new ArgumentNullException(nameof(node));
-    private readonly Stack<NodeWithGraph> path = new();
+    private readonly Dictionary<object, GraphWrapperNode> mapping = [];
+    private readonly GraphWrapperNode node = node ?? throw new ArgumentNullException(nameof(node));
+    private readonly Stack<GraphWrapperNode> path = new();
     private bool initialised;
 
-    private NodeWithGraph Current => path.Peek();
+    private GraphWrapperNode Current => path.Peek();
 
-    private NodeWithGraph this[object index]
+    private GraphWrapperNode this[object index]
     {
         get
         {
@@ -668,9 +668,9 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
         return node;
     }
 
-    private Expression VisitCacheParse(Linq.Expression node) => Expression.Parse(VisitCache(node));
+    private Expression VisitCacheParse(Linq.Expression node) => Expression.Parse(VisitCache(node))!;
 
-    private NodeWithGraph VisitCache(Linq.Expression node) => this[Visit(node)!];
+    private GraphWrapperNode VisitCache(Linq.Expression node) => this[Visit(node)!];
 
     private ArgumentInfo VisitArgumentInfo(string argument)
     {
@@ -811,7 +811,7 @@ public class SerialisingVisitor(NodeWithGraph node) : Linq.ExpressionVisitor()
     {
         private readonly SerialisingVisitor visitor;
 
-        internal Wrapper(SerialisingVisitor visitor, NodeWithGraph node)
+        internal Wrapper(SerialisingVisitor visitor, GraphWrapperNode node)
         {
             this.visitor = visitor;
             this.visitor.path.Push(node);

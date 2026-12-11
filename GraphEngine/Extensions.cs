@@ -4,7 +4,7 @@ namespace GraphEngine;
 
 public static class Extensions
 {
-    public static NodeWithGraph In(this INode node, IGraph graph) => new(node, graph);
+    public static GraphWrapperNode In(this INode node, IGraph graph) => new(node, graph);
 
     internal static INode AsNode(this object value, IGraph graph) =>
         value switch
@@ -22,13 +22,13 @@ public static class Extensions
         from e in expressions
         select e.LinqExpression;
 
-    internal static object AsObject(this NodeWithGraph wrapper) => wrapper switch
+    internal static object AsObject(this GraphWrapperNode wrapper) => wrapper switch
     {
         IUriNode { NodeType: NodeType.Uri } uriNode => uriNode.Uri,
         ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeString } literalNode => literalNode.Value,
         ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeInteger } literalNode => long.Parse(literalNode.Value, CultureInfo.InvariantCulture),
         ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeInt } literalNode => int.Parse(literalNode.Value, CultureInfo.InvariantCulture),
-        _ => wrapper.Original,
+        _ => wrapper,
     };
 
     // See https://referencesource.microsoft.com/#System.Core/Microsoft/Scripting/Ast/BinaryExpression.cs,374

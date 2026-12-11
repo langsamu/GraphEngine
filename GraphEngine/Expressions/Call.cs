@@ -2,25 +2,25 @@
 
 namespace GraphEngine;
 
-public class Call(NodeWithGraph node) : Expression(node)
+public class Call(GraphWrapperNode node) : Expression(node)
 {
     public Expression? Instance
     {
-        get => this.Singular(CallInstance, Mapping(Parse), throwWhenMore: true);
+        get => this.Singular(CallInstance, Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(CallInstance, value);
     }
 
     public Type? Type
     {
-        get => this.Singular(CallType, Mapping(Type.Parse), throwWhenMore: true);
+        get => this.Singular(CallType, Type.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(CallType, value);
     }
 
     public Method? Method
     {
-        get => this.Singular(CallMethod, Mapping(Method.Parse), throwWhenMore: true);
+        get => this.Singular(CallMethod, Method.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(CallMethod, value);
     }
@@ -32,9 +32,9 @@ public class Call(NodeWithGraph node) : Expression(node)
         set => this.OverwriteNullable(CallMethodName, value);
     }
 
-    public IList<Expression> Arguments => this.List(CallArguments, Identity, Mapping(Parse))!;
+    public IList<Expression> Arguments => this.List(CallArguments, NodeMappings.From, Parse)!;
 
-    public IList<Type> TypeArguments => this.List(CallTypeArguments, Identity, Mapping(Type.Parse))!;
+    public IList<Type> TypeArguments => this.List(CallTypeArguments, NodeMappings.From, Type.Parse)!;
 
     public override Linq.Expression LinqExpression => this switch
     {

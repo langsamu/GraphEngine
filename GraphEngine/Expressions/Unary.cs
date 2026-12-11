@@ -2,32 +2,32 @@
 
 namespace GraphEngine;
 
-public class Unary(NodeWithGraph node) : Expression(node)
+public class Unary(GraphWrapperNode node) : Expression(node)
 {
     public Expression Operand
     {
-        get => this.Singular(UnaryOperand, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(UnaryOperand, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(UnaryOperand, value);
     }
 
     public Type? Type
     {
-        get => this.Singular(UnaryType, Mapping(Type.Parse), throwWhenMore: true);
+        get => this.Singular(UnaryType, Type.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(UnaryType, value);
     }
 
     public ExpressionType ExpressionType
     {
-        get => this.Singular(UnaryExpressionType, Mapping(ExpressionType.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(UnaryExpressionType, ExpressionType.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(UnaryExpressionType, value);
     }
 
     public Method? Method
     {
-        get => this.Singular(UnaryMethod, Mapping(Method.Parse), throwWhenMore: true);
+        get => this.Singular(UnaryMethod, Method.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(UnaryMethod, value);
     }
@@ -38,7 +38,7 @@ public class Unary(NodeWithGraph node) : Expression(node)
         Type?.SystemType!,
         Method?.ReflectionMethod);
 
-    public static Unary Create(NodeWithGraph node, Linq.ExpressionType type)
+    public static Unary Create(GraphWrapperNode node, Linq.ExpressionType type)
     {
         ArgumentNullException.ThrowIfNull(node);
 

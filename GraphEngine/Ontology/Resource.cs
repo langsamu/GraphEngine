@@ -2,9 +2,9 @@
 
 namespace GraphEngine.Ontology;
 
-public class Resource(GraphWrapperNode node) : NodeWithGraph(node, node.Graph)
+public class Resource(GraphWrapperNode node) : GraphWrapperNode(node, node.Graph)
 {
-    public Uri? Uri => (Original as IUriNode)?.Uri;
+    public Uri? Uri => NodeType == NodeType.Uri ? ((IUriNode)this).Uri : null;
 
     public ISet<GraphWrapperNode> Types => this.Objects<GraphWrapperNode>(Vocabulary.RdfType, NodeMappings.From, ValueMappings.AsIs);
 

@@ -20,7 +20,7 @@ private void GenerateClasses()
     foreach(var item in Enum.GetValues(typeof(GotoExpressionKind)))
     {#>
 
-public class <#= item #>(NodeWithGraph node) : BaseGoto(node, Vocabulary.<#= item #>)
+public class <#= item #>(GraphWrapperNode node) : BaseGoto(node, Vocabulary.<#= item #>)
 {
     protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.<#= item #>;
 }

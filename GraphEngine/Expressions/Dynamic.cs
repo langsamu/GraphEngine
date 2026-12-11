@@ -2,23 +2,23 @@
 
 namespace GraphEngine;
 
-public class Dynamic(NodeWithGraph node) : Expression(node)
+public class Dynamic(GraphWrapperNode node) : Expression(node)
 {
     public Binder Binder
     {
-        get => this.Singular(DynamicBinder, Mapping(Binder.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(DynamicBinder, Binder.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(DynamicBinder, value);
     }
 
     public Type ReturnType
     {
-        get => this.Singular(DynamicReturnType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(DynamicReturnType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(DynamicReturnType, value);
     }
 
-    public IList<Expression> Arguments => this.List(DynamicArguments, Identity, Mapping(Expression.Parse))!;
+    public IList<Expression> Arguments => this.List(DynamicArguments, NodeMappings.From, Expression.Parse)!;
 
     public override Linq.Expression LinqExpression =>
         Linq.Expression.Dynamic(

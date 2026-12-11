@@ -2,25 +2,25 @@
 
 namespace GraphEngine;
 
-public class TypeBinary(NodeWithGraph node) : Expression(node)
+public class TypeBinary(GraphWrapperNode node) : Expression(node)
 {
     public ExpressionType ExpressionType
     {
-        get => this.Singular(TypeBinaryExpressionType, Mapping(ExpressionType.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(TypeBinaryExpressionType, ExpressionType.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(TypeBinaryExpressionType, value);
     }
 
     public Expression Expression
     {
-        get => this.Singular(TypeBinaryExpression, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(TypeBinaryExpression, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(TypeBinaryExpression, value);
     }
 
     public Type Type
     {
-        get => this.Singular(TypeBinaryType, Mapping(Type.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(TypeBinaryType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(TypeBinaryType, value);
     }

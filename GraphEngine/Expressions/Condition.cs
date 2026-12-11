@@ -2,32 +2,32 @@
 
 namespace GraphEngine;
 
-public class Condition(NodeWithGraph node, INode? type = default) : Expression(node, type)
+public class Condition(GraphWrapperNode node, INode? type = default) : Expression(node, type)
 {
     public Expression Test
     {
-        get => this.Singular(ConditionTest, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ConditionTest, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ConditionTest, value);
     }
 
     public Expression IfTrue
     {
-        get => this.Singular(ConditionIfTrue, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ConditionIfTrue, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ConditionIfTrue, value);
     }
 
     public Expression IfFalse
     {
-        get => this.Singular(ConditionIfFalse, Mapping(Expression.Parse), throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ConditionIfFalse, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ConditionIfFalse, value);
     }
 
     public Type? Type
     {
-        get => this.Singular(ConditionType, Mapping(Type.Parse), throwWhenMore: true);
+        get => this.Singular(ConditionType, Type.Parse, throwWhenMore: true);
 
         set => this.OverwriteNullable(ConditionType, value);
     }
