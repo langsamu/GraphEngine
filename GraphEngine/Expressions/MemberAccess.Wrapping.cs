@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public abstract class MemberAccess(GraphWrapperNode node, INode type) : Expression(node, type)
+public abstract partial class MemberAccess(GraphWrapperNode node, INode type) : Expression(node, type)
 {
     public Expression? Expression
     {

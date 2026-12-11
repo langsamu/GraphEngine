@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class ExpressionType(GraphWrapperNode node) : Node(node)
+public partial class ExpressionType
 {
     public Linq.ExpressionType LinqExpressionType => this switch
     {
@@ -136,10 +136,4 @@ public class ExpressionType(GraphWrapperNode node) : Node(node)
 
             var unknown => throw new InvalidOperationException($"Uknown expression type {unknown}")
         }, graph))!;
-
-    internal static ExpressionType? Parse(GraphWrapperNode? node) => node switch
-    {
-        null => null,
-        _ => new(node)
-    };
 }

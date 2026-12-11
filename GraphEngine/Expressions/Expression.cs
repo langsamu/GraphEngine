@@ -2,15 +2,7 @@
 
 namespace GraphEngine;
 
-public abstract partial class Expression(GraphWrapperNode node, INode? type = default) : Node(node, type)
+public abstract partial class Expression
 {
     public abstract Linq.Expression LinqExpression { get; }
-
-    // TODO: Handle non-expressions, e.g. uri node = System.Uri, blank node = new object()
-    public static Expression? Parse(GraphWrapperNode? node) => node switch
-    {
-        null => null,
-        { NodeType: NodeType.Blank or NodeType.Uri } => ParseResource(node),
-        _ => throw new GraphEngineException($"unknown node type {node.NodeType} on node {node}")
-    };
 }

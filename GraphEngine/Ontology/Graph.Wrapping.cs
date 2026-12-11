@@ -2,7 +2,7 @@
 
 namespace GraphEngine.Ontology;
 
-public class Graph : WrapperGraph
+public partial class Graph : WrapperGraph
 {
     public IEnumerable<Resource> Ontologies => this.InstancesOf(Vocabulary.OwlOntology, Resource.Wrap)!;
 

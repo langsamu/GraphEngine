@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class InvokeMember(GraphWrapperNode node) : Binder(node, Vocabulary.InvokeMember)
+public partial class InvokeMember
 {
     internal override CallSiteBinder SystemBinder => CSharp.Binder.InvokeMember(
         CSharp.CSharpBinderFlags.None,

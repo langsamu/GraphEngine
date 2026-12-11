@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class Graph : WrapperGraph
+public partial class Graph
 {
     private static readonly StaticRdfsReasoner Reasoner = new();
 
@@ -18,20 +18,6 @@ public class Graph : WrapperGraph
                 .Where(t => !ExcludedClasses.Contains(t.Object)));
 
         Reasoner.Initialise(schemaClean);
-    }
-
-    public Graph()
-        : base()
-    {
-        AttachEventHandlers();
-        TripleAsserted += Graph_TripleAsserted;
-    }
-
-    public Graph(IGraph g)
-        : base(g)
-    {
-        Reasoner.Apply(this);
-        TripleAsserted += Graph_TripleAsserted;
     }
 
     private static IEnumerable<INode> ExcludedClasses

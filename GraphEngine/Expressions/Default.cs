@@ -2,14 +2,7 @@
 
 namespace GraphEngine;
 
-public class Default(GraphWrapperNode node) : Expression(node)
+public partial class Default
 {
-    public Type Type
-    {
-        get => this.Singular(DefaultType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
-
-        set => this.Overwrite(DefaultType, value);
-    }
-
     public override Linq.Expression LinqExpression => Linq.Expression.Default(Type.SystemType);
 }

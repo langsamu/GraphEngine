@@ -4,17 +4,8 @@ namespace GraphEngine;
 
 // TODO: Add overloads
 // TODO: Create ConstructorInfo node
-public class New(GraphWrapperNode node) : Expression(node)
+public partial class New
 {
-    public IList<Expression> Arguments => this.List(NewArguments, NodeMappings.From, Expression.Parse)!;
-
-    public Type Type
-    {
-        get => this.Singular(NewType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
-
-        set => this.Overwrite(NewType, value);
-    }
-
     public override Linq.Expression LinqExpression => LinqNewExpression;
 
     internal Linq.NewExpression LinqNewExpression
@@ -34,10 +25,4 @@ public class New(GraphWrapperNode node) : Expression(node)
             };
         }
     }
-
-    internal static new New? Parse(GraphWrapperNode? node) => node switch
-    {
-        null => null,
-        _ => new New(node)
-    };
 }

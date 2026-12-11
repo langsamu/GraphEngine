@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public abstract partial class Node(GraphWrapperNode node) : GraphWrapperNode(node, node?.Graph ?? throw new ArgumentNullException(nameof(node)))
+public abstract partial class Node
 {
     protected Node(GraphWrapperNode node, INode? type = default) : this(node)
     {
@@ -12,13 +12,6 @@ public abstract partial class Node(GraphWrapperNode node) : GraphWrapperNode(nod
         }
 
         RdfType = type;
-    }
-
-    public INode? RdfType
-    {
-        get => this.Singular(Vocabulary.RdfType, ValueMappings.AsIs);
-
-        set => this.OverwriteNullable(Vocabulary.RdfType, value);
     }
 
     protected static int AsInt(GraphWrapperNode? node)

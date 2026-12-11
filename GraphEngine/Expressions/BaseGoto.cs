@@ -2,29 +2,8 @@
 
 namespace GraphEngine;
 
-public abstract class BaseGoto(GraphWrapperNode node, INode type) : Expression(node, type)
+public abstract partial class BaseGoto
 {
-    public Target Target
-    {
-        get => this.Singular(GotoTarget, Target.Parse, throwWhenMissing: true, throwWhenMore: true)!;
-
-        set => this.Overwrite(GotoTarget, value);
-    }
-
-    public Type? Type
-    {
-        get => this.Singular(GotoType, Type.Parse, throwWhenMore: true);
-
-        set => this.OverwriteNullable(GotoType, value);
-    }
-
-    public Expression? Value
-    {
-        get => this.Singular(GotoValue, Expression.Parse, throwWhenMore: true);
-
-        set => this.OverwriteNullable(GotoValue, value);
-    }
-
     public override Linq.Expression LinqExpression => Linq.Expression.MakeGoto(Kind, Target.LinqTarget, Value?.LinqExpression, Type?.SystemType ?? typeof(void));
 
     protected abstract Linq.GotoExpressionKind Kind { get; }

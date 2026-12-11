@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class IfThenElse(GraphWrapperNode node) : Condition(node, Vocabulary.IfThenElse)
+public partial class IfThenElse
 {
     public override Linq.Expression LinqExpression => Linq.Expression.IfThenElse(Test.LinqExpression, IfTrue.LinqExpression, IfFalse.LinqExpression);
 }

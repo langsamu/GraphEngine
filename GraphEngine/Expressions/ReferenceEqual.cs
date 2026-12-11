@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class ReferenceEqual(GraphWrapperNode node) : Binary(node, Vocabulary.ReferenceEqual)
+public partial class ReferenceEqual
 {
     public override Linq.Expression LinqExpression => Linq.Expression.ReferenceEqual(Left.LinqExpression, Right.LinqExpression);
 }

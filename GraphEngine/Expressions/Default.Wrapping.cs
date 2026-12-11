@@ -1,0 +1,13 @@
+// MIT License, Copyright 2020 Samu Lang
+
+namespace GraphEngine;
+
+public partial class Default(GraphWrapperNode node) : Expression(node)
+{
+    public Type Type
+    {
+        get => this.Singular(DefaultType, Type.Parse, throwWhenMissing: true, throwWhenMore: true)!;
+
+        set => this.Overwrite(DefaultType, value);
+    }
+}

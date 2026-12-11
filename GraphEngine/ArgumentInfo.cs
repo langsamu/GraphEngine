@@ -2,14 +2,8 @@
 
 namespace GraphEngine;
 
-public class ArgumentInfo(GraphWrapperNode node) : Node(node)
+public partial class ArgumentInfo
 {
     internal CSharpArgumentInfo Info =>
         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null);
-
-    internal static ArgumentInfo? Parse(GraphWrapperNode? node) => node switch
-    {
-        null => null,
-        _ => new ArgumentInfo(node)
-    };
 }

@@ -2,7 +2,7 @@
 
 namespace GraphEngine.Ontology;
 
-public class Property(GraphWrapperNode node) : Resource(node)
+public partial class Property(GraphWrapperNode node) : Resource(node)
 {
     public ISet<Class> Domains => this.Objects(Vocabulary.RdfsDomain, NodeMappings.From, Class.Wrap);
 

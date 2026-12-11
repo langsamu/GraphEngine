@@ -2,10 +2,8 @@
 
 namespace GraphEngine;
 
-public class Property(GraphWrapperNode node) : MemberAccess(node, Vocabulary.Property)
+public partial class Property
 {
-    public IList<Expression> Arguments => this.List(PropertyArguments, NodeMappings.From, Expression.Parse)!;
-
     public override Linq.Expression LinqExpression => this switch
     {
         Property { Arguments: { Count: > 0 } arguments, Expression.LinqExpression: { } expression } => Linq.Expression.Property(

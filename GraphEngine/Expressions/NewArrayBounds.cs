@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class NewArrayBounds(GraphWrapperNode node) : NewArray(node, Vocabulary.NewArrayBounds)
+public partial class NewArrayBounds
 {
     protected override NewArrayExpressionFactory FactoryMethod => Linq.Expression.NewArrayBounds;
 }

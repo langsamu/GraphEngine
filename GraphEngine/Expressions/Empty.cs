@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class Empty(GraphWrapperNode node) : Expression(node, Vocabulary.Empty)
+public partial class Empty
 {
     public override Linq.Expression LinqExpression => Linq.Expression.Empty();
 }

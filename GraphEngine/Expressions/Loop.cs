@@ -2,29 +2,8 @@
 
 namespace GraphEngine;
 
-internal sealed class Loop(GraphWrapperNode node) : Expression(node)
+internal sealed partial class Loop
 {
-    public Expression Body
-    {
-        get => this.Singular(LoopBody, Expression.Parse, throwWhenMissing: true, throwWhenMore: true)!;
-
-        set => this.Overwrite(LoopBody, value);
-    }
-
-    public Target? Break
-    {
-        get => this.Singular(LoopBreak, Target.Parse, throwWhenMore: true);
-
-        set => this.OverwriteNullable(LoopBreak, value);
-    }
-
-    public Target? Continue
-    {
-        get => this.Singular(LoopContinue, Target.Parse, throwWhenMore: true);
-
-        set => this.OverwriteNullable(LoopContinue, value);
-    }
-
     public override Linq.Expression LinqExpression => this switch
     {
         { Break: not null, Continue: not null } => Linq.Expression.Loop(Body.LinqExpression, Break.LinqTarget, Continue.LinqTarget),

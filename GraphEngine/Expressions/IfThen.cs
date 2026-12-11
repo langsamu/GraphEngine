@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class IfThen(GraphWrapperNode node) : Condition(node, Vocabulary.IfThen)
+public partial class IfThen
 {
     public override Linq.Expression LinqExpression => Linq.Expression.IfThen(Test.LinqExpression, IfTrue.LinqExpression);
 }

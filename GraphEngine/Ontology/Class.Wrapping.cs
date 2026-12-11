@@ -2,7 +2,7 @@
 
 namespace GraphEngine.Ontology;
 
-public class Class(GraphWrapperNode node) : Resource(node)
+public partial class Class(GraphWrapperNode node) : Resource(node)
 {
     public ISet<Class> SubClassOf => this.Objects(Vocabulary.SubClassOf, NodeMappings.From, Wrap);
 
