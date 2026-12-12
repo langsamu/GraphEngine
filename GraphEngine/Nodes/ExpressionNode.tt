@@ -21,62 +21,64 @@ public abstract partial class ExpressionNode
     GenerateProperties();
 #>
 
-        _ => throw new GraphEngineException($"unknown type {Wrap(node, node.Graph).RdfType} on node {node}")
+        _ => throw new GraphEngineException($"unknown type {string.Join(", ", Wrap(node, node.Graph).RdfType)} on node {node}")
     };
 }<#+}
 
 private void GenerateProperties()
 {
-    foreach(var item in Data)
-    {#>
-        INode t when t.Equals(<#= item #>) => <#= item #>Node.Wrap(node, node.Graph),
-<#+}
+    foreach(var group in Data)
+    {
+        if (group.Length > 1)
+        {#>
+
+        // Order matters: Last is superclass
+<#+     }
+        foreach(var item in group)
+        {#>
+        var t when t.Contains(<#= item #>) => <#= item #>Node.Wrap(node, node.Graph),
+<#+     }
+    }
 }
 
-private IEnumerable<string> Data {
+// Each group is one or more switch arms. In a group of more than one, the last is a superclass of the others. Its arm comes last, because a node also has the types of its superclasses.
+private IEnumerable<string[]> Data {
     get
     {
-        yield return "ArrayAccess";
-        yield return "ArrayIndex";
-        yield return "Block";
-        yield return "Binary";
-        yield return "Break";
-        yield return "Call";
-        yield return "ClearDebugInfo";
-        yield return "Condition";
-        yield return "Constant";
-        yield return "Continue";
-        yield return "DebugInfo";
-        yield return "Default";
-        yield return "Dynamic";
-        yield return "Empty";
-        yield return "Field";
-        yield return "Goto";
-        yield return "IfThen";
-        yield return "IfThenElse";
-        yield return "Invoke";
-        yield return "Label";
-        yield return "Lambda";
-        yield return "ListInit";
-        yield return "Loop";
-        yield return "MemberInit";
-        yield return "New";
-        yield return "NewArrayBounds";
-        yield return "NewArrayInit";
-        yield return "Parameter";
-        yield return "Property";
-        yield return "PropertyOrField";
-        yield return "ReferenceEqual";
-        yield return "ReferenceNotEqual";
-        yield return "Rethrow";
-        yield return "Return";
-        yield return "RuntimeVariables";
-        yield return "Switch";
-        yield return "Throw";
-        yield return "Try";
-        yield return "TypeBinary";
-        yield return "Unary";
-        yield return "Variable";
+        yield return new[] { "ArrayAccess" };
+        yield return new[] { "ArrayIndex" };
+        yield return new[] { "Block" };
+        yield return new[] { "Break" };
+        yield return new[] { "Call" };
+        yield return new[] { "Constant" };
+        yield return new[] { "Continue" };
+        yield return new[] { "Default" };
+        yield return new[] { "Dynamic" };
+        yield return new[] { "Empty" };
+        yield return new[] { "Field" };
+        yield return new[] { "Goto" };
+        yield return new[] { "Invoke" };
+        yield return new[] { "Label" };
+        yield return new[] { "Lambda" };
+        yield return new[] { "ListInit" };
+        yield return new[] { "Loop" };
+        yield return new[] { "MemberInit" };
+        yield return new[] { "New" };
+        yield return new[] { "NewArrayBounds" };
+        yield return new[] { "NewArrayInit" };
+        yield return new[] { "Property" };
+        yield return new[] { "PropertyOrField" };
+        yield return new[] { "Return" };
+        yield return new[] { "RuntimeVariables" };
+        yield return new[] { "Switch" };
+        yield return new[] { "Try" };
+        yield return new[] { "TypeBinary" };
+        yield return new[] { "Unary" };
+        yield return new[] { "IfThen", "IfThenElse", "Condition" };
+        yield return new[] { "ClearDebugInfo", "DebugInfo" };
+        yield return new[] { "ReferenceEqual", "ReferenceNotEqual", "Binary" };
+        yield return new[] { "Rethrow", "Throw" };
+        yield return new[] { "Variable", "Parameter" };
     }
 }
 #>

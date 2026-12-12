@@ -11,6 +11,6 @@ public partial class TypedNode
             return;
         }
 
-        RdfType = type;
+        RdfType.Add(type);
     }
 }

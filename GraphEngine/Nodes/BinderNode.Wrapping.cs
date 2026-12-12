@@ -31,11 +31,11 @@ public abstract partial class BinderNode : TypedNode
 
         return Wrap(node, node.Graph).RdfType switch
         {
-            INode t when t.Equals(InvokeMember) => InvokeMemberNode.Wrap(node, node.Graph),
-            INode t when t.Equals(BinaryOperation) => BinaryOperationNode.Wrap(node, node.Graph),
+            var t when t.Contains(InvokeMember) => InvokeMemberNode.Wrap(node, node.Graph),
+            var t when t.Contains(BinaryOperation) => BinaryOperationNode.Wrap(node, node.Graph),
 
-            null => throw new GraphEngineException($"type not found on node {node}"),
-            var t => throw new GraphEngineException($"unknown binder type {t} on node {node}"),
+            { Count: 0 } => throw new GraphEngineException($"type not found on node {node}"),
+            var t => throw new GraphEngineException($"unknown binder type {string.Join(", ", t)} on node {node}"),
         };
     }
 }

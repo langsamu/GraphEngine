@@ -12,10 +12,5 @@ public partial class TypedNode : GraphWrapperNode
         _ => new(node, graph)
     };
 
-    public INode? RdfType
-    {
-        get => this.Singular(Vocabulary.RdfType, ValueMappings.AsIs);
-
-        set => this.OverwriteNullable(Vocabulary.RdfType, value);
-    }
+    public ISet<INode> RdfType => this.Objects<INode>(Vocabulary.RdfType, NodeMappings.From, ValueMappings.AsIs);
 }
