@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class CaseNode
 {
-    public Linq.SwitchCase LinqSwitchCase => Linq.Expression.SwitchCase(Body.LinqExpression, TestValues.LinqExpressions());
+    public SwitchCase LinqSwitchCase => Expression.SwitchCase(Body.LinqExpression, TestValues.LinqExpressions());
 }

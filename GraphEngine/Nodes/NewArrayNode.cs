@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public abstract partial class NewArrayNode
 {
-    protected delegate Linq.NewArrayExpression NewArrayExpressionFactory(Type type, IEnumerable<Linq.Expression> expressions);
+    protected delegate NewArrayExpression NewArrayExpressionFactory(Type type, IEnumerable<Expression> expressions);
 
-    public override Linq.Expression LinqExpression => FactoryMethod(Type.SystemType, Expressions.LinqExpressions());
+    public override Expression LinqExpression => FactoryMethod(Type.SystemType, Expressions.LinqExpressions());
 
     protected abstract NewArrayExpressionFactory FactoryMethod { get; }
 }

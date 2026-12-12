@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class NewArrayBoundsNode
 {
-    protected override NewArrayExpressionFactory FactoryMethod => Linq.Expression.NewArrayBounds;
+    protected override NewArrayExpressionFactory FactoryMethod => Expression.NewArrayBounds;
 }

@@ -9,8 +9,8 @@ public class PropertyOrFieldTests : TestBase
     public void Name()
     {
         var expected =
-            LinqExpression.PropertyOrField(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.PropertyOrField(
+                Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
         const string actual = @"
@@ -29,8 +29,8 @@ public class PropertyOrFieldTests : TestBase
     public void ExpressionName()
     {
         var expected =
-            LinqExpression.PropertyOrField(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.PropertyOrField(
+                Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
         const string actual = @"

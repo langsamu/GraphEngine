@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public abstract partial class ExpressionNode
 {
-    public abstract Linq.Expression LinqExpression { get; }
+    public abstract Expression LinqExpression { get; }
 }

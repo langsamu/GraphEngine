@@ -63,7 +63,7 @@ public class BasicTests
 ");
 
         var s = g.GetUriNode(":s").In(g);
-        var result = (Linq.LambdaExpression)ExpressionNode.Choose(s)!.LinqExpression;
+        var result = (LambdaExpression)ExpressionNode.Choose(s)!.LinqExpression;
 
         var a = result.Compile().DynamicInvoke();
 
@@ -148,24 +148,24 @@ public class BasicTests
     [TestMethod]
     public void Factorial()
     {
-        var value = LinqExpression.Parameter(typeof(int));
-        var result = LinqExpression.Parameter(typeof(int));
-        var label = LinqExpression.Label(typeof(int));
-        var expected = LinqExpression.Block(
+        var value = Expression.Parameter(typeof(int));
+        var result = Expression.Parameter(typeof(int));
+        var label = Expression.Label(typeof(int));
+        var expected = Expression.Block(
             [result],
-            LinqExpression.Assign(
+            Expression.Assign(
                 result,
-                LinqExpression.Constant(1)),
-            LinqExpression.Loop(
-                LinqExpression.Condition(
-                    LinqExpression.GreaterThan(
+                Expression.Constant(1)),
+            Expression.Loop(
+                Expression.Condition(
+                    Expression.GreaterThan(
                         value,
-                        LinqExpression.Constant(1)),
-                    LinqExpression.MultiplyAssign(
+                        Expression.Constant(1)),
+                    Expression.MultiplyAssign(
                         result,
-                        LinqExpression.PostDecrementAssign(
+                        Expression.PostDecrementAssign(
                             value)),
-                    LinqExpression.Break(
+                    Expression.Break(
                         label,
                         result),
                     typeof(void)),
@@ -250,7 +250,7 @@ _:one
     [TestMethod]
     public void Default()
     {
-        var expected = LinqExpression.Default(typeof(byte));
+        var expected = Expression.Default(typeof(byte));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -275,9 +275,9 @@ _:one
     public void NewArrayBounds()
     {
         var expected =
-            LinqExpression.NewArrayBounds(
+            Expression.NewArrayBounds(
                 typeof(long),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -307,7 +307,7 @@ _:one
     [TestMethod]
     public void NewArrayInit()
     {
-        var expected = LinqExpression.NewArrayInit(typeof(long), LinqExpression.Constant(0L));
+        var expected = Expression.NewArrayInit(typeof(long), Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -337,9 +337,9 @@ _:one
     [TestMethod]
     public void TryFault()
     {
-        var expected = LinqExpression.TryFault(
-            LinqExpression.Constant(0L),
-            LinqExpression.Constant(0L));
+        var expected = Expression.TryFault(
+            Expression.Constant(0L),
+            Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -365,9 +365,9 @@ _:zero
     [TestMethod]
     public void TryFinally()
     {
-        var expected = LinqExpression.TryFinally(
-            LinqExpression.Constant(0L),
-            LinqExpression.Constant(0L));
+        var expected = Expression.TryFinally(
+            Expression.Constant(0L),
+            Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -393,11 +393,11 @@ _:zero
     [TestMethod]
     public void TryCatchTypeBody()
     {
-        var expected = LinqExpression.TryCatch(
-            LinqExpression.Constant(0L),
-            LinqExpression.Catch(
+        var expected = Expression.TryCatch(
+            Expression.Constant(0L),
+            Expression.Catch(
                 typeof(Exception),
-                LinqExpression.Constant(0L)));
+                Expression.Constant(0L)));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -430,12 +430,12 @@ _:zero
     [TestMethod]
     public void TryCatchVariableBody()
     {
-        var expected = LinqExpression.TryCatch(
-            LinqExpression.Constant(0L),
-            LinqExpression.Catch(
-                LinqExpression.Parameter(
+        var expected = Expression.TryCatch(
+            Expression.Constant(0L),
+            Expression.Catch(
+                Expression.Parameter(
                     typeof(Exception)),
-                LinqExpression.Constant(0L)));
+                Expression.Constant(0L)));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -470,14 +470,14 @@ _:zero
     [TestMethod]
     public void TryCatchTypeBodyFilter()
     {
-        var expected = LinqExpression.TryCatch(
-            LinqExpression.Constant(0L),
-            LinqExpression.Catch(
+        var expected = Expression.TryCatch(
+            Expression.Constant(0L),
+            Expression.Catch(
                 typeof(Exception),
-                LinqExpression.Constant(0L),
-                LinqExpression.Equal(
-                    LinqExpression.Constant(0L),
-                    LinqExpression.Constant(0L))));
+                Expression.Constant(0L),
+                Expression.Equal(
+                    Expression.Constant(0L),
+                    Expression.Constant(0L))));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -516,15 +516,15 @@ _:zero
     [TestMethod]
     public void TryCatchVariableBodyFilter()
     {
-        var expected = LinqExpression.TryCatch(
-            LinqExpression.Constant(0L),
-            LinqExpression.Catch(
-                LinqExpression.Parameter(
+        var expected = Expression.TryCatch(
+            Expression.Constant(0L),
+            Expression.Catch(
+                Expression.Parameter(
                     typeof(Exception)),
-                LinqExpression.Constant(0L),
-                LinqExpression.Equal(
-                    LinqExpression.Constant(0L),
-                    LinqExpression.Constant(0L))));
+                Expression.Constant(0L),
+                Expression.Equal(
+                    Expression.Constant(0L),
+                    Expression.Constant(0L))));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -565,10 +565,10 @@ _:zero
     [TestMethod]
     public void ArrayAccess()
     {
-        var expected = LinqExpression.ArrayAccess(
-            LinqExpression.Parameter(
+        var expected = Expression.ArrayAccess(
+            Expression.Parameter(
                 typeof(int[])),
-            LinqExpression.Parameter(
+            Expression.Parameter(
                 typeof(int)));
 
         using var g = new GraphEngine.Graph();
@@ -602,7 +602,7 @@ _:zero
     [TestMethod]
     public void Empty()
     {
-        var expected = LinqExpression.Empty();
+        var expected = Expression.Empty();
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -624,11 +624,11 @@ _:zero
     [TestMethod]
     public void Label()
     {
-        var expected = LinqExpression.Label(
-            LinqExpression.Label(
+        var expected = Expression.Label(
+            Expression.Label(
                 typeof(int),
                 "target"),
-            LinqExpression.Parameter(
+            Expression.Parameter(
                 typeof(int)));
 
         using var g = new GraphEngine.Graph();
@@ -661,10 +661,10 @@ _:int
     [TestMethod]
     public void ArrayIndex_index()
     {
-        var expected = LinqExpression.ArrayIndex(
-            LinqExpression.Parameter(
+        var expected = Expression.ArrayIndex(
+            Expression.Parameter(
                 typeof(int[])),
-            LinqExpression.Parameter(
+            Expression.Parameter(
                 typeof(int)));
 
         using var g = new GraphEngine.Graph();
@@ -696,11 +696,11 @@ _:int
     [TestMethod]
     public void ArrayIndex_indexes()
     {
-        var expected = LinqExpression.ArrayIndex(
-            LinqExpression.Parameter(
+        var expected = Expression.ArrayIndex(
+            Expression.Parameter(
                 typeof(int[])),
             [
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(int)),
             ]);
 
@@ -735,8 +735,8 @@ _:int
     [TestMethod]
     public void Condition()
     {
-        var param = LinqExpression.Parameter(typeof(bool));
-        var expected = LinqExpression.Condition(param, param, param);
+        var param = Expression.Parameter(typeof(bool));
+        var expected = Expression.Condition(param, param, param);
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -766,10 +766,10 @@ _:param
     [TestMethod]
     public void ConditionType()
     {
-        var expected = LinqExpression.Condition(
-            LinqExpression.Parameter(typeof(bool)),
-            LinqExpression.Parameter(typeof(SampleClass)),
-            LinqExpression.Parameter(typeof(SampleDerivedClass)),
+        var expected = Expression.Condition(
+            Expression.Parameter(typeof(bool)),
+            Expression.Parameter(typeof(SampleClass)),
+            Expression.Parameter(typeof(SampleDerivedClass)),
             typeof(SampleClass));
 
         using var g = new GraphEngine.Graph();
@@ -797,8 +797,8 @@ _:C1 :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" .
     [TestMethod]
     public void IfThen()
     {
-        var param = LinqExpression.Parameter(typeof(bool));
-        var expected = LinqExpression.IfThen(param, param);
+        var param = Expression.Parameter(typeof(bool));
+        var expected = Expression.IfThen(param, param);
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -828,8 +828,8 @@ _:param
     [TestMethod]
     public void IfThenElse()
     {
-        var param = LinqExpression.Parameter(typeof(bool));
-        var expected = LinqExpression.IfThenElse(param, param, param);
+        var param = Expression.Parameter(typeof(bool));
+        var expected = Expression.IfThenElse(param, param, param);
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -884,7 +884,7 @@ _:g
         var s = g.GetUriNode(":s").In(g);
 
         var parsed = ExpressionNode.Choose(s)!.LinqExpression;
-        var lambdaExpression = (Linq.LambdaExpression)parsed;
+        var lambdaExpression = (LambdaExpression)parsed;
         var lambda = lambdaExpression.Compile();
 
         Assert.AreEqual(12, g.Triples.Count); // 8 explicit, 4 implicit
@@ -903,7 +903,7 @@ _:g
         var expression = ExpressionNode.Choose(s)!.LinqExpression;
         Console.WriteLine(expression.GetDebugView());
 
-        var lambda = LinqExpression.Lambda(expression);
+        var lambda = Expression.Lambda(expression);
         var actual = lambda.Compile().DynamicInvoke();
 
         Assert.AreEqual(21L, actual);

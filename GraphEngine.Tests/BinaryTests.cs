@@ -9,60 +9,60 @@ public class BinaryTests : TestBase
     {
         get
         {
-            yield return [Linq.ExpressionType.Add];
-            yield return [Linq.ExpressionType.AddAssign];
-            yield return [Linq.ExpressionType.AddAssignChecked];
-            yield return [Linq.ExpressionType.AddChecked];
-            yield return [Linq.ExpressionType.And];
-            yield return [Linq.ExpressionType.AndAlso, typeof(bool)];
-            yield return [Linq.ExpressionType.AndAssign];
-            yield return [Linq.ExpressionType.ArrayIndex, typeof(int[]), typeof(int)];
-            yield return [Linq.ExpressionType.Assign];
-            yield return [Linq.ExpressionType.Coalesce, typeof(object)];
-            yield return [Linq.ExpressionType.Divide];
-            yield return [Linq.ExpressionType.DivideAssign];
-            yield return [Linq.ExpressionType.Equal];
-            yield return [Linq.ExpressionType.ExclusiveOr];
-            yield return [Linq.ExpressionType.ExclusiveOrAssign];
-            yield return [Linq.ExpressionType.GreaterThan];
-            yield return [Linq.ExpressionType.GreaterThanOrEqual];
-            yield return [Linq.ExpressionType.LeftShift];
-            yield return [Linq.ExpressionType.LeftShiftAssign];
-            yield return [Linq.ExpressionType.LessThan];
-            yield return [Linq.ExpressionType.LessThanOrEqual];
-            yield return [Linq.ExpressionType.Modulo];
-            yield return [Linq.ExpressionType.ModuloAssign];
-            yield return [Linq.ExpressionType.Multiply];
-            yield return [Linq.ExpressionType.MultiplyAssign];
-            yield return [Linq.ExpressionType.MultiplyAssignChecked];
-            yield return [Linq.ExpressionType.MultiplyChecked];
-            yield return [Linq.ExpressionType.NotEqual];
-            yield return [Linq.ExpressionType.Or];
-            yield return [Linq.ExpressionType.OrAssign];
-            yield return [Linq.ExpressionType.OrElse, typeof(bool)];
-            yield return [Linq.ExpressionType.Power, typeof(double)];
-            yield return [Linq.ExpressionType.PowerAssign, typeof(double)];
-            yield return [Linq.ExpressionType.RightShift];
-            yield return [Linq.ExpressionType.RightShiftAssign];
-            yield return [Linq.ExpressionType.Subtract];
-            yield return [Linq.ExpressionType.SubtractAssign];
-            yield return [Linq.ExpressionType.SubtractAssignChecked];
-            yield return [Linq.ExpressionType.SubtractChecked];
+            yield return [ExpressionType.Add];
+            yield return [ExpressionType.AddAssign];
+            yield return [ExpressionType.AddAssignChecked];
+            yield return [ExpressionType.AddChecked];
+            yield return [ExpressionType.And];
+            yield return [ExpressionType.AndAlso, typeof(bool)];
+            yield return [ExpressionType.AndAssign];
+            yield return [ExpressionType.ArrayIndex, typeof(int[]), typeof(int)];
+            yield return [ExpressionType.Assign];
+            yield return [ExpressionType.Coalesce, typeof(object)];
+            yield return [ExpressionType.Divide];
+            yield return [ExpressionType.DivideAssign];
+            yield return [ExpressionType.Equal];
+            yield return [ExpressionType.ExclusiveOr];
+            yield return [ExpressionType.ExclusiveOrAssign];
+            yield return [ExpressionType.GreaterThan];
+            yield return [ExpressionType.GreaterThanOrEqual];
+            yield return [ExpressionType.LeftShift];
+            yield return [ExpressionType.LeftShiftAssign];
+            yield return [ExpressionType.LessThan];
+            yield return [ExpressionType.LessThanOrEqual];
+            yield return [ExpressionType.Modulo];
+            yield return [ExpressionType.ModuloAssign];
+            yield return [ExpressionType.Multiply];
+            yield return [ExpressionType.MultiplyAssign];
+            yield return [ExpressionType.MultiplyAssignChecked];
+            yield return [ExpressionType.MultiplyChecked];
+            yield return [ExpressionType.NotEqual];
+            yield return [ExpressionType.Or];
+            yield return [ExpressionType.OrAssign];
+            yield return [ExpressionType.OrElse, typeof(bool)];
+            yield return [ExpressionType.Power, typeof(double)];
+            yield return [ExpressionType.PowerAssign, typeof(double)];
+            yield return [ExpressionType.RightShift];
+            yield return [ExpressionType.RightShiftAssign];
+            yield return [ExpressionType.Subtract];
+            yield return [ExpressionType.SubtractAssign];
+            yield return [ExpressionType.SubtractAssignChecked];
+            yield return [ExpressionType.SubtractChecked];
         }
     }
 
     [TestMethod]
     [DynamicData(nameof(Data))]
-    public void Regular(Linq.ExpressionType binaryType, Type? leftType = null, Type? rightType = null)
+    public void Regular(ExpressionType binaryType, Type? leftType = null, Type? rightType = null)
     {
         leftType ??= typeof(int);
         rightType ??= leftType;
 
-        var expected = LinqExpression.MakeBinary(
+        var expected = Expression.MakeBinary(
             binaryType,
-            LinqExpression.Parameter(
+            Expression.Parameter(
                 leftType),
-            LinqExpression.Parameter(
+            Expression.Parameter(
                 rightType));
 
         var actual = $@"
@@ -91,10 +91,10 @@ public class BinaryTests : TestBase
     public void ReferenceEquals()
     {
         var expected =
-            LinqExpression.ReferenceEqual(
-                LinqExpression.Parameter(
+            Expression.ReferenceEqual(
+                Expression.Parameter(
                     typeof(object)),
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(object)));
 
         var actual = $@"
@@ -122,10 +122,10 @@ public class BinaryTests : TestBase
     public void ReferenceNotEquals()
     {
         var expected =
-            LinqExpression.ReferenceNotEqual(
-                LinqExpression.Parameter(
+            Expression.ReferenceNotEqual(
+                Expression.Parameter(
                     typeof(object)),
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(object)));
 
         var actual = $@"
@@ -153,11 +153,11 @@ public class BinaryTests : TestBase
     public void Method()
     {
         var zero =
-            LinqExpression.Default(
+            Expression.Default(
                 typeof(long));
 
         var expected =
-            LinqExpression.Add(
+            Expression.Add(
                 zero,
                 zero,
                 typeof(SampleClass).GetMethod(nameof(SampleClass.Equal)));
@@ -193,16 +193,16 @@ _:zero
     {
         var @object = typeof(object);
         var @null =
-            LinqExpression.Default(
+            Expression.Default(
                 @object);
 
         var expected =
-            LinqExpression.Coalesce(
+            Expression.Coalesce(
                 @null,
                 @null,
-                LinqExpression.Lambda(
+                Expression.Lambda(
                     @null,
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         @object)));
 
         var actual = $@"
@@ -234,11 +234,11 @@ _:null :defaultType _:object .
     public void LiftToNull()
     {
         var zero =
-            LinqExpression.Default(
+            Expression.Default(
                 typeof(int?));
 
         var expected =
-            LinqExpression.LessThan(
+            Expression.LessThan(
                 zero,
                 zero,
                 true,

@@ -9,20 +9,20 @@ public class UnaryTests : TestBase
     {
         get
         {
-            yield return new object[] { Linq.ExpressionType.ArrayLength, typeof(object[]) };
-            yield return new object[] { Linq.ExpressionType.Decrement };
-            yield return new object[] { Linq.ExpressionType.Increment };
-            yield return new object[] { Linq.ExpressionType.IsFalse, typeof(bool) };
-            yield return new object[] { Linq.ExpressionType.IsTrue, typeof(bool) };
-            yield return new object[] { Linq.ExpressionType.Negate };
-            yield return new object[] { Linq.ExpressionType.NegateChecked };
-            yield return new object[] { Linq.ExpressionType.Not };
-            yield return new object[] { Linq.ExpressionType.OnesComplement };
-            yield return new object[] { Linq.ExpressionType.PostDecrementAssign };
-            yield return new object[] { Linq.ExpressionType.PostIncrementAssign };
-            yield return new object[] { Linq.ExpressionType.PreDecrementAssign };
-            yield return new object[] { Linq.ExpressionType.PreIncrementAssign };
-            yield return new object[] { Linq.ExpressionType.UnaryPlus };
+            yield return new object[] { ExpressionType.ArrayLength, typeof(object[]) };
+            yield return new object[] { ExpressionType.Decrement };
+            yield return new object[] { ExpressionType.Increment };
+            yield return new object[] { ExpressionType.IsFalse, typeof(bool) };
+            yield return new object[] { ExpressionType.IsTrue, typeof(bool) };
+            yield return new object[] { ExpressionType.Negate };
+            yield return new object[] { ExpressionType.NegateChecked };
+            yield return new object[] { ExpressionType.Not };
+            yield return new object[] { ExpressionType.OnesComplement };
+            yield return new object[] { ExpressionType.PostDecrementAssign };
+            yield return new object[] { ExpressionType.PostIncrementAssign };
+            yield return new object[] { ExpressionType.PreDecrementAssign };
+            yield return new object[] { ExpressionType.PreIncrementAssign };
+            yield return new object[] { ExpressionType.UnaryPlus };
         }
     }
 
@@ -30,20 +30,20 @@ public class UnaryTests : TestBase
     {
         get
         {
-            yield return new object[] { Linq.ExpressionType.Convert };
-            yield return new object[] { Linq.ExpressionType.ConvertChecked };
-            yield return new object[] { Linq.ExpressionType.TypeAs };
-            yield return new object[] { Linq.ExpressionType.Unbox, typeof(int) };
+            yield return new object[] { ExpressionType.Convert };
+            yield return new object[] { ExpressionType.ConvertChecked };
+            yield return new object[] { ExpressionType.TypeAs };
+            yield return new object[] { ExpressionType.Unbox, typeof(int) };
         }
     }
 
     [TestMethod]
     [DynamicData(nameof(UnTypedData))]
-    public void UnTyped(Linq.ExpressionType expression, Type? operandType = null)
+    public void UnTyped(ExpressionType expression, Type? operandType = null)
     {
         operandType ??= typeof(int);
 
-        var expected = LinqExpression.MakeUnary(expression, LinqExpression.Parameter(operandType), null!);
+        var expected = Expression.MakeUnary(expression, Expression.Parameter(operandType), null!);
 
         var actual = $@"
 @prefix : <http://example.com/> .
@@ -64,12 +64,12 @@ public class UnaryTests : TestBase
 
     [TestMethod]
     [DynamicData(nameof(TypedData))]
-    public void Typed(Linq.ExpressionType expression, Type? type = null)
+    public void Typed(ExpressionType expression, Type? type = null)
     {
         var operandType = typeof(object);
         type ??= operandType;
 
-        var expected = LinqExpression.MakeUnary(expression, LinqExpression.Parameter(operandType), type);
+        var expected = Expression.MakeUnary(expression, Expression.Parameter(operandType), type);
 
         var actual = $@"
 @prefix : <http://example.com/> .
@@ -94,7 +94,7 @@ public class UnaryTests : TestBase
     [TestMethod]
     public void Quote()
     {
-        var expected = LinqExpression.MakeUnary(Linq.ExpressionType.Quote, LinqExpression.Lambda(LinqExpression.Constant(0L)), null!);
+        var expected = Expression.MakeUnary(ExpressionType.Quote, Expression.Lambda(Expression.Constant(0L)), null!);
 
         var actual = $@"
 @prefix : <http://example.com/> .
@@ -117,8 +117,8 @@ public class UnaryTests : TestBase
     public void Method()
     {
         var expected =
-            LinqExpression.Negate(
-                LinqExpression.Default(
+            Expression.Negate(
+                Expression.Default(
                     typeof(bool)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticFunctionWithArgument)));
 

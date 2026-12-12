@@ -9,8 +9,8 @@ public class TypeBinaryTests : TestBase
     public void TypeEqual()
     {
         var expected =
-            LinqExpression.TypeEqual(
-                LinqExpression.Empty(),
+            Expression.TypeEqual(
+                Expression.Empty(),
                 typeof(object));
 
         const string actual = @"
@@ -35,8 +35,8 @@ public class TypeBinaryTests : TestBase
     public void TypeIs()
     {
         var expected =
-            LinqExpression.TypeIs(
-                LinqExpression.Empty(),
+            Expression.TypeIs(
+                Expression.Empty(),
                 typeof(object));
 
         const string actual = @"

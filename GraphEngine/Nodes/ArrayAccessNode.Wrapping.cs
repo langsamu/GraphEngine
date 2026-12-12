@@ -8,12 +8,12 @@ public partial class ArrayAccessNode : ExpressionNode
 
     public ExpressionNode Array
     {
-        get => this.Singular(ArrayAccessArray, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ArrayAccessArray, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ArrayAccessArray, value);
     }
 
-    public IList<ExpressionNode> Indexes => this.List(ArrayAccessIndexes, NodeMappings.From, ExpressionNode.Choose)!;
+    public IList<ExpressionNode> Indexes => this.List(ArrayAccessIndexes, NodeMappings.From, Choose)!;
 
     public static ArrayAccessNode Wrap(INode node, IGraph graph) => node switch
     {

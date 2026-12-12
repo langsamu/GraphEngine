@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class FieldNode : MemberAccessNode
 {
-    protected FieldNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Field) { }
+    protected FieldNode(INode node, IGraph graph) : base(node, graph, Field) { }
 
     public static FieldNode Wrap(INode node, IGraph graph) => node switch
     {

@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public partial class BindNode : BaseBindNode
 {
-    protected BindNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Bind) { }
+    protected BindNode(INode node, IGraph graph) : base(node, graph, Bind) { }
 
-    public ExpressionNode Expression
+    public ExpressionNode ExpressionNode
     {
         get => this.Singular(BindExpression, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
 

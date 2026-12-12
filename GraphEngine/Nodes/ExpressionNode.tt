@@ -29,7 +29,7 @@ private void GenerateProperties()
 {
     foreach(var item in Data)
     {#>
-        INode t when t.Equals(Vocabulary.<#= item #>) => <#= item #>Node.Wrap(node, node.Graph),
+        INode t when t.Equals(<#= item #>) => <#= item #>Node.Wrap(node, node.Graph),
 <#+}
 }
 

@@ -4,17 +4,17 @@ namespace GraphEngine.Nodes;
 
 public partial class BlockNode
 {
-    public override Linq.Expression LinqExpression => (type: Type, empty: Variables.Count == 0) switch
+    public override Expression LinqExpression => (type: Type, empty: Variables.Count == 0) switch
     {
-        (type: not null, _) => Linq.Expression.Block(
+        (type: not null, _) => Expression.Block(
             Type.SystemType,
             from e in Variables select e.LinqParameter,
             Expressions.LinqExpressions()),
 
-        (_, empty: true) => Linq.Expression.Block(
+        (_, empty: true) => Expression.Block(
             Expressions.LinqExpressions().ToArray()),
 
-        _ => Linq.Expression.Block(
+        _ => Expression.Block(
             from e in Variables select e.LinqParameter,
             Expressions.LinqExpressions()),
     };

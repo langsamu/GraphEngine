@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class ReferenceEqualNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.ReferenceEqual(Left.LinqExpression, Right.LinqExpression);
+    public override Expression LinqExpression => Expression.ReferenceEqual(Left.LinqExpression, Right.LinqExpression);
 }

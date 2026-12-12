@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class ClearDebugInfoNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.ClearDebugInfo(Document.LinqDocument);
+    public override Expression LinqExpression => Expression.ClearDebugInfo(Document.LinqDocument);
 }

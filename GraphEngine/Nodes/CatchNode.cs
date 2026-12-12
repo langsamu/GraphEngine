@@ -4,15 +4,15 @@ namespace GraphEngine.Nodes;
 
 public partial class CatchNode
 {
-    public Linq.CatchBlock LinqCatchBlock => this switch
+    public CatchBlock LinqCatchBlock => this switch
     {
-        CatchNode { Type.SystemType: { } type } => Linq.Expression.MakeCatchBlock(
+        CatchNode { Type.SystemType: { } type } => Expression.MakeCatchBlock(
             type,
             Variable?.LinqParameter,
             Body.LinqExpression,
             Filter?.LinqExpression),
 
-        CatchNode { Variable.LinqParameter: { } variable } => Linq.Expression.MakeCatchBlock(
+        CatchNode { Variable.LinqParameter: { } variable } => Expression.MakeCatchBlock(
             variable.Type,
             variable,
             Body.LinqExpression,

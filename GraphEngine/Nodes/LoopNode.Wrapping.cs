@@ -8,7 +8,7 @@ public partial class LoopNode : ExpressionNode
 
     public ExpressionNode Body
     {
-        get => this.Singular(LoopBody, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(LoopBody, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(LoopBody, value);
     }

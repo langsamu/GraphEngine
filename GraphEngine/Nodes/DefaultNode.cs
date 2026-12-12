@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class DefaultNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.Default(Type.SystemType);
+    public override Expression LinqExpression => Expression.Default(Type.SystemType);
 }

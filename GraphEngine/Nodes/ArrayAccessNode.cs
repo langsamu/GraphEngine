@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class ArrayAccessNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.ArrayAccess(Array.LinqExpression, Indexes.LinqExpressions());
+    public override Expression LinqExpression => Expression.ArrayAccess(Array.LinqExpression, Indexes.LinqExpressions());
 }

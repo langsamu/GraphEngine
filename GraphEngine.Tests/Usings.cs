@@ -16,5 +16,4 @@ global using VDS.RDF.Parsing;
 global using VDS.RDF.Wrapping;
 global using VDS.RDF.Writing;
 global using CSharp = Microsoft.CSharp.RuntimeBinder;
-global using Linq = System.Linq.Expressions;
-global using LinqExpression = System.Linq.Expressions.Expression;
+global using System.Linq.Expressions;

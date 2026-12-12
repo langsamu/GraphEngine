@@ -20,7 +20,7 @@ public partial class DynamicNode : ExpressionNode
         set => this.Overwrite(DynamicReturnType, value);
     }
 
-    public IList<ExpressionNode> Arguments => this.List(DynamicArguments, NodeMappings.From, ExpressionNode.Choose)!;
+    public IList<ExpressionNode> Arguments => this.List(DynamicArguments, NodeMappings.From, Choose)!;
 
     public static DynamicNode Wrap(INode node, IGraph graph) => node switch
     {

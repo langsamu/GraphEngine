@@ -9,10 +9,10 @@ public class SerialisingVisitorTests
     public void ArrayAccess()
     {
         var expression =
-            LinqExpression.ArrayAccess(
-                LinqExpression.Parameter(
+            Expression.ArrayAccess(
+                Expression.Parameter(
                     typeof(int[])),
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(int)));
 
         ShouldRoundrip(expression);
@@ -22,10 +22,10 @@ public class SerialisingVisitorTests
     public void ArrayIndex_index()
     {
         var expression =
-            LinqExpression.ArrayIndex(
-                LinqExpression.Parameter(
+            Expression.ArrayIndex(
+                Expression.Parameter(
                     typeof(int[])),
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(int)));
 
         ShouldRoundrip(expression);
@@ -35,11 +35,11 @@ public class SerialisingVisitorTests
     public void ArrayIndex_indexes()
     {
         var expression =
-            LinqExpression.ArrayIndex(
-                LinqExpression.Parameter(
+            Expression.ArrayIndex(
+                Expression.Parameter(
                     typeof(int[])),
                 [
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         typeof(int)),
                 ]);
 
@@ -49,8 +49,8 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Binary()
     {
-        var param = LinqExpression.Parameter(typeof(int));
-        var expression = LinqExpression.Add(param, param);
+        var param = Expression.Parameter(typeof(int));
+        var expression = Expression.Add(param, param);
 
         ShouldRoundrip(expression);
     }
@@ -59,11 +59,11 @@ public class SerialisingVisitorTests
     public void BinaryMethod()
     {
         var zero =
-            LinqExpression.Default(
+            Expression.Default(
                 typeof(long));
 
         var expression =
-            LinqExpression.Add(
+            Expression.Add(
                 zero,
                 zero,
                 typeof(SampleClass).GetMethod(nameof(SampleClass.Equal)));
@@ -75,11 +75,11 @@ public class SerialisingVisitorTests
     public void BinaryLiftToNull()
     {
         var zero =
-            LinqExpression.Default(
+            Expression.Default(
                 typeof(int?));
 
         var expression =
-            LinqExpression.LessThan(
+            Expression.LessThan(
                 zero,
                 zero,
                 true,
@@ -93,16 +93,16 @@ public class SerialisingVisitorTests
     {
         var @object = typeof(object);
         var @null =
-            LinqExpression.Default(
+            Expression.Default(
                 @object);
 
         var expression =
-            LinqExpression.Coalesce(
+            Expression.Coalesce(
                 @null,
                 @null,
-                LinqExpression.Lambda(
+                Expression.Lambda(
                     @null,
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         @object)));
 
         ShouldRoundrip(expression);
@@ -112,7 +112,7 @@ public class SerialisingVisitorTests
     public void Dynamic_InvokeMember()
     {
         var expression =
-            LinqExpression.Dynamic(
+            Expression.Dynamic(
                 CSharp.Binder.InvokeMember(
                     CSharpBinderFlags.None,
                     "ToString",
@@ -122,7 +122,7 @@ public class SerialisingVisitorTests
                         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
                     ]),
                 typeof(object),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -131,18 +131,18 @@ public class SerialisingVisitorTests
     public void Dynamic_BinaryOperation()
     {
         var expression =
-            LinqExpression.Dynamic(
+            Expression.Dynamic(
                 CSharp.Binder.BinaryOperation(
                     CSharpBinderFlags.None,
-                    Linq.ExpressionType.Add,
+                    ExpressionType.Add,
                     null,
                     [
                         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
                         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
                     ]),
                 typeof(object),
-                LinqExpression.Constant(2L),
-                LinqExpression.Constant(3L));
+                Expression.Constant(2L),
+                Expression.Constant(3L));
 
         ShouldRoundrip(expression);
     }
@@ -150,7 +150,7 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Empty()
     {
-        var expression = LinqExpression.Empty();
+        var expression = Expression.Empty();
 
         ShouldRoundrip(expression);
     }
@@ -159,8 +159,8 @@ public class SerialisingVisitorTests
     public void Block_Expressions()
     {
         var expression =
-            LinqExpression.Block(
-                LinqExpression.Default(typeof(string)));
+            Expression.Block(
+                Expression.Default(typeof(string)));
 
         ShouldRoundrip(expression);
     }
@@ -169,13 +169,13 @@ public class SerialisingVisitorTests
     public void Block_ExpressionsVariables()
     {
         var expression =
-            LinqExpression.Block(
+            Expression.Block(
                 [
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         typeof(string)),
                 ],
                 [
-                    LinqExpression.Default(
+                    Expression.Default(
                         typeof(string)),
                 ]);
 
@@ -186,9 +186,9 @@ public class SerialisingVisitorTests
     public void Block_TypeExpressions()
     {
         var expression =
-            LinqExpression.Block(
+            Expression.Block(
                 typeof(object),
-                LinqExpression.Default(typeof(string)));
+                Expression.Default(typeof(string)));
 
         ShouldRoundrip(expression);
     }
@@ -197,14 +197,14 @@ public class SerialisingVisitorTests
     public void Block_TypeExpressionsVariables()
     {
         var expression =
-            LinqExpression.Block(
+            Expression.Block(
                 typeof(object),
                 [
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         typeof(string)),
                 ],
                 [
-                    LinqExpression.Default(
+                    Expression.Default(
                         typeof(string)),
                 ]);
 
@@ -214,8 +214,8 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Break()
     {
-        var expression = LinqExpression.Break(
-            LinqExpression.Label(
+        var expression = Expression.Break(
+            Expression.Label(
                 typeof(void)));
 
         ShouldRoundrip(expression);
@@ -225,7 +225,7 @@ public class SerialisingVisitorTests
     public void Call_Method()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod))!);
 
         ShouldRoundrip(expression);
@@ -235,9 +235,9 @@ public class SerialisingVisitorTests
     public void Call_Method_Arguments()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument))!,
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -246,7 +246,7 @@ public class SerialisingVisitorTests
     public void Call_Method_TypeArguments()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod))!.MakeGenericMethod(typeof(object)));
 
         ShouldRoundrip(expression);
@@ -256,9 +256,9 @@ public class SerialisingVisitorTests
     public void Call_Method_TypeArguments_Arguments()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument))!.MakeGenericMethod(typeof(object)),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -267,8 +267,8 @@ public class SerialisingVisitorTests
     public void Call_Method_Instance()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod))!);
 
@@ -279,11 +279,11 @@ public class SerialisingVisitorTests
     public void Call_Method_Instance_Arguments()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument))!,
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -292,8 +292,8 @@ public class SerialisingVisitorTests
     public void Call_Method_Instance_TypeArguments()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod))!.MakeGenericMethod(typeof(object)));
 
@@ -304,11 +304,11 @@ public class SerialisingVisitorTests
     public void Call_Method_Instance_TypeArguments_Arguments()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument))!.MakeGenericMethod(typeof(object)),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -317,7 +317,7 @@ public class SerialisingVisitorTests
     public void Call_Type()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.StaticMethod),
                 [],
@@ -330,12 +330,12 @@ public class SerialisingVisitorTests
     public void Call_Type_Arguments()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.StaticMethodWithArgument),
                 [],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         ShouldRoundrip(expression);
@@ -345,7 +345,7 @@ public class SerialisingVisitorTests
     public void Call_Type_TypeArguments()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.GenericStaticMethod),
                 [
@@ -360,14 +360,14 @@ public class SerialisingVisitorTests
     public void Call_Type_TypeArguments_Arguments()
     {
         var expression =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.GenericStaticMethodWithArgument),
                 [
                     typeof(object),
                 ],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         ShouldRoundrip(expression);
@@ -377,8 +377,8 @@ public class SerialisingVisitorTests
     public void Call_Default()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.InstanceMethod),
                 [],
@@ -391,13 +391,13 @@ public class SerialisingVisitorTests
     public void Call_Default_Arguments()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.InstanceMethodWithArgument),
                 [],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         ShouldRoundrip(expression);
@@ -407,8 +407,8 @@ public class SerialisingVisitorTests
     public void Call_Default_TypeArguments()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.GenericInstanceMethod),
                 [
@@ -423,15 +423,15 @@ public class SerialisingVisitorTests
     public void Call_Instance_TypeArgumentss_Arguments()
     {
         var expression =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.GenericInstanceMethodWithArgument),
                 [
                     typeof(object),
                 ],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         ShouldRoundrip(expression);
@@ -440,8 +440,8 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Condition()
     {
-        var param = LinqExpression.Parameter(typeof(bool));
-        var expression = LinqExpression.Condition(param, param, param);
+        var param = Expression.Parameter(typeof(bool));
+        var expression = Expression.Condition(param, param, param);
 
         ShouldRoundrip(expression);
     }
@@ -449,10 +449,10 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void ConditionType()
     {
-        var expression = LinqExpression.Condition(
-            LinqExpression.Parameter(typeof(bool)),
-            LinqExpression.Parameter(typeof(SampleDerivedClass)),
-            LinqExpression.Parameter(typeof(SampleClass)),
+        var expression = Expression.Condition(
+            Expression.Parameter(typeof(bool)),
+            Expression.Parameter(typeof(SampleDerivedClass)),
+            Expression.Parameter(typeof(SampleClass)),
             typeof(SampleClass));
 
         ShouldRoundrip(expression);
@@ -462,8 +462,8 @@ public class SerialisingVisitorTests
     public void DebugInfo()
     {
         var expression =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty),
                 1,
                 1,
@@ -477,8 +477,8 @@ public class SerialisingVisitorTests
     public void DebugInfo_language()
     {
         var expression =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty,
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a5")),
                 1,
@@ -493,8 +493,8 @@ public class SerialisingVisitorTests
     public void DebugInfo_language_vendor()
     {
         var expression =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty,
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a5"),
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a6")),
@@ -510,8 +510,8 @@ public class SerialisingVisitorTests
     public void DebugInfo_language_vendor_type()
     {
         var expression =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty,
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a5"),
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a6"),
@@ -528,8 +528,8 @@ public class SerialisingVisitorTests
     public void DebugInfo_clear()
     {
         var expression =
-            LinqExpression.ClearDebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.ClearDebugInfo(
+                Expression.SymbolDocument(
                     string.Empty));
 
         ShouldRoundrip(expression);
@@ -538,25 +538,25 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Factorial()
     {
-        var value = LinqExpression.Parameter(typeof(int), "value");
-        var result = LinqExpression.Parameter(typeof(int), "result");
-        var label = LinqExpression.Label(typeof(int), "label");
-        var one = LinqExpression.Constant(1);
-        var expression = LinqExpression.Block(
+        var value = Expression.Parameter(typeof(int), "value");
+        var result = Expression.Parameter(typeof(int), "result");
+        var label = Expression.Label(typeof(int), "label");
+        var one = Expression.Constant(1);
+        var expression = Expression.Block(
             [result],
-            LinqExpression.Assign(
+            Expression.Assign(
                 result,
                 one),
-            LinqExpression.Loop(
-                LinqExpression.Condition(
-                    LinqExpression.GreaterThan(
+            Expression.Loop(
+                Expression.Condition(
+                    Expression.GreaterThan(
                         value,
                         one),
-                    LinqExpression.MultiplyAssign(
+                    Expression.MultiplyAssign(
                         result,
-                        LinqExpression.PostDecrementAssign(
+                        Expression.PostDecrementAssign(
                             value)),
-                    LinqExpression.Break(
+                    Expression.Break(
                         label,
                         result),
                     typeof(void)),
@@ -568,8 +568,8 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void IfThen()
     {
-        var param = LinqExpression.Parameter(typeof(bool));
-        var expression = LinqExpression.IfThen(param, param);
+        var param = Expression.Parameter(typeof(bool));
+        var expression = Expression.IfThen(param, param);
 
         ShouldRoundrip(expression);
     }
@@ -577,8 +577,8 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void IfThenElse()
     {
-        var param = LinqExpression.Parameter(typeof(bool));
-        var expression = LinqExpression.IfThenElse(param, param, param);
+        var param = Expression.Parameter(typeof(bool));
+        var expression = Expression.IfThenElse(param, param, param);
 
         ShouldRoundrip(expression);
     }
@@ -587,7 +587,7 @@ public class SerialisingVisitorTests
     public void Lambda()
     {
         var expression =
-            LinqExpression.Lambda(LinqExpression.Empty());
+            Expression.Lambda(Expression.Empty());
 
         ShouldRoundrip(expression);
     }
@@ -596,12 +596,12 @@ public class SerialisingVisitorTests
     public void ListInit()
     {
         var expression =
-            LinqExpression.ListInit(
-                LinqExpression.New(
+            Expression.ListInit(
+                Expression.New(
                     typeof(List<long>)),
-                LinqExpression.ElementInit(
+                Expression.ElementInit(
                     typeof(List<long>).GetMethod("Add")!,
-                    LinqExpression.Constant(0L)));
+                    Expression.Constant(0L)));
 
         ShouldRoundrip(expression);
     }
@@ -610,8 +610,8 @@ public class SerialisingVisitorTests
     public void MemberAccess_field_expression()
     {
         var expression =
-            LinqExpression.Field(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.Field(
+                Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
         ShouldRoundrip(expression);
@@ -621,8 +621,8 @@ public class SerialisingVisitorTests
     public void MemberAccess_field_expression_type()
     {
         var expression =
-            LinqExpression.Field(
-                LinqExpression.Parameter(typeof(SampleDerivedClass)),
+            Expression.Field(
+                Expression.Parameter(typeof(SampleDerivedClass)),
                 typeof(SampleClass),
                 nameof(SampleClass.InstanceField));
 
@@ -633,7 +633,7 @@ public class SerialisingVisitorTests
     public void MemberAccess_field_type()
     {
         var expression =
-            LinqExpression.Field(
+            Expression.Field(
                 null,
                 typeof(SampleClass),
                 nameof(SampleClass.StaticField));
@@ -645,8 +645,8 @@ public class SerialisingVisitorTests
     public void MemberAccess_property_expression()
     {
         var expression =
-            LinqExpression.Property(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.Property(
+                Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceProperty));
 
         ShouldRoundrip(expression);
@@ -656,8 +656,8 @@ public class SerialisingVisitorTests
     public void MemberAccess_property_expression_type()
     {
         var expression =
-            LinqExpression.Property(
-                LinqExpression.Parameter(typeof(SampleDerivedClass)),
+            Expression.Property(
+                Expression.Parameter(typeof(SampleDerivedClass)),
                 typeof(SampleClass),
                 nameof(SampleClass.InstanceProperty));
 
@@ -668,7 +668,7 @@ public class SerialisingVisitorTests
     public void MemberAccess_property_type()
     {
         var expression =
-            LinqExpression.Property(
+            Expression.Property(
                 null,
                 typeof(SampleClass),
                 nameof(SampleClass.StaticProperty));
@@ -680,10 +680,10 @@ public class SerialisingVisitorTests
     public void MemberAccess_property_expression_arguments()
     {
         var expression =
-            LinqExpression.Property(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.Property(
+                Expression.Parameter(typeof(SampleClass)),
                 "Indexer",
-                LinqExpression.Parameter(typeof(int)));
+                Expression.Parameter(typeof(int)));
 
         ShouldRoundrip(expression);
     }
@@ -692,8 +692,8 @@ public class SerialisingVisitorTests
     public void MemberInit_no_bindings()
     {
         var expression =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)));
 
         ShouldRoundrip(expression);
@@ -703,12 +703,12 @@ public class SerialisingVisitorTests
     public void MemberInit_bind()
     {
         var expression =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)),
-                LinqExpression.Bind(
+                Expression.Bind(
                     typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
-                    LinqExpression.Constant(string.Empty)));
+                    Expression.Constant(string.Empty)));
 
         ShouldRoundrip(expression);
     }
@@ -717,14 +717,14 @@ public class SerialisingVisitorTests
     public void MemberInit_list_bind()
     {
         var expression =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)),
-                LinqExpression.ListBind(
+                Expression.ListBind(
                     typeof(SampleClass).GetProperty(nameof(SampleClass.ListProperty))!,
-                    LinqExpression.ElementInit(
+                    Expression.ElementInit(
                         typeof(List<long>).GetMethod("Add")!,
-                        LinqExpression.Constant(0L))));
+                        Expression.Constant(0L))));
 
         ShouldRoundrip(expression);
     }
@@ -733,14 +733,14 @@ public class SerialisingVisitorTests
     public void MemberInit_member_bind()
     {
         var expression =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)),
-                LinqExpression.MemberBind(
+                Expression.MemberBind(
                     typeof(SampleClass).GetField(nameof(SampleClass.ComplexField))!,
-                    LinqExpression.Bind(
+                    Expression.Bind(
                         typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
-                        LinqExpression.Constant(
+                        Expression.Constant(
                             string.Empty))));
 
         ShouldRoundrip(expression);
@@ -750,9 +750,9 @@ public class SerialisingVisitorTests
     public void NewArrayBounds()
     {
         var expression =
-            LinqExpression.NewArrayBounds(
+            Expression.NewArrayBounds(
                 typeof(long),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -761,9 +761,9 @@ public class SerialisingVisitorTests
     public void NewArrayInit()
     {
         var expression =
-            LinqExpression.NewArrayInit(
+            Expression.NewArrayInit(
                 typeof(long),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         ShouldRoundrip(expression);
     }
@@ -771,7 +771,7 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Parameter()
     {
-        var expression = LinqExpression.Parameter(typeof(object));
+        var expression = Expression.Parameter(typeof(object));
 
         ShouldRoundrip(expression);
     }
@@ -779,7 +779,7 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Parameter_with_name()
     {
-        var expression = LinqExpression.Parameter(typeof(object), "param");
+        var expression = Expression.Parameter(typeof(object), "param");
 
         ShouldRoundrip(expression);
     }
@@ -788,10 +788,10 @@ public class SerialisingVisitorTests
     public void ReferenceEqual()
     {
         var expression =
-            LinqExpression.ReferenceEqual(
-                LinqExpression.Parameter(
+            Expression.ReferenceEqual(
+                Expression.Parameter(
                     typeof(object)),
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(object)));
 
         ShouldRoundrip(expression);
@@ -801,10 +801,10 @@ public class SerialisingVisitorTests
     public void ReferenceNotEqual()
     {
         var expression =
-            LinqExpression.ReferenceNotEqual(
-                LinqExpression.Parameter(
+            Expression.ReferenceNotEqual(
+                Expression.Parameter(
                     typeof(object)),
-                LinqExpression.Parameter(
+                Expression.Parameter(
                     typeof(object)));
 
         ShouldRoundrip(expression);
@@ -814,8 +814,8 @@ public class SerialisingVisitorTests
     public void RuntimeVariables()
     {
         var expression =
-            LinqExpression.RuntimeVariables(
-                LinqExpression.Parameter(
+            Expression.RuntimeVariables(
+                Expression.Parameter(
                     typeof(object)));
 
         ShouldRoundrip(expression);
@@ -825,7 +825,7 @@ public class SerialisingVisitorTests
     public void Throw()
     {
         var expression =
-            LinqExpression.Throw(null);
+            Expression.Throw(null);
 
         ShouldRoundrip(expression);
     }
@@ -834,8 +834,8 @@ public class SerialisingVisitorTests
     public void Throw_value()
     {
         var expression =
-            LinqExpression.Throw(
-                LinqExpression.New(
+            Expression.Throw(
+                Expression.New(
                     typeof(ArgumentException)));
 
         ShouldRoundrip(expression);
@@ -845,7 +845,7 @@ public class SerialisingVisitorTests
     public void Throw_type()
     {
         var expression =
-            LinqExpression.Throw(
+            Expression.Throw(
                 null,
                 typeof(Exception));
 
@@ -856,8 +856,8 @@ public class SerialisingVisitorTests
     public void Throw_value_type()
     {
         var expression =
-            LinqExpression.Throw(
-                LinqExpression.New(
+            Expression.Throw(
+                Expression.New(
                     typeof(ArgumentException)),
                 typeof(Exception));
 
@@ -868,7 +868,7 @@ public class SerialisingVisitorTests
     public void Rethrow()
     {
         var expression =
-            LinqExpression.Rethrow();
+            Expression.Rethrow();
 
         ShouldRoundrip(expression);
     }
@@ -877,7 +877,7 @@ public class SerialisingVisitorTests
     public void Rethrow_type()
     {
         var expression =
-            LinqExpression.Rethrow(
+            Expression.Rethrow(
                 typeof(Exception));
 
         ShouldRoundrip(expression);
@@ -886,7 +886,7 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void TypeArguments()
     {
-        var expression = LinqExpression.Parameter(typeof(IEquatable<int>));
+        var expression = Expression.Parameter(typeof(IEquatable<int>));
 
         ShouldRoundrip(expression);
     }
@@ -895,8 +895,8 @@ public class SerialisingVisitorTests
     public void TypeBinary_equal()
     {
         var expression =
-            LinqExpression.TypeEqual(
-                LinqExpression.Empty(),
+            Expression.TypeEqual(
+                Expression.Empty(),
                 typeof(object));
 
         ShouldRoundrip(expression);
@@ -906,8 +906,8 @@ public class SerialisingVisitorTests
     public void TypeBinary_is()
     {
         var expression =
-            LinqExpression.TypeIs(
-                LinqExpression.Empty(),
+            Expression.TypeIs(
+                Expression.Empty(),
                 typeof(object));
 
         ShouldRoundrip(expression);
@@ -916,7 +916,7 @@ public class SerialisingVisitorTests
     [TestMethod]
     public void Unary()
     {
-        var expression = LinqExpression.ArrayLength(LinqExpression.Parameter(typeof(int[])));
+        var expression = Expression.ArrayLength(Expression.Parameter(typeof(int[])));
 
         ShouldRoundrip(expression);
     }
@@ -925,15 +925,15 @@ public class SerialisingVisitorTests
     public void UnaryMethod()
     {
         var expression =
-            LinqExpression.Negate(
-                LinqExpression.Default(
+            Expression.Negate(
+                Expression.Default(
                     typeof(bool)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticFunctionWithArgument)));
 
         ShouldRoundrip(expression);
     }
 
-    private static void ShouldRoundrip(LinqExpression original)
+    private static void ShouldRoundrip(Expression original)
     {
         using var g = new GraphEngine.Graph();
         var s = g.CreateBlankNode().In(g);

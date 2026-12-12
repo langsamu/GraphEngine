@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class TryNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.MakeTry(
+    public override Expression LinqExpression => Expression.MakeTry(
         Type?.SystemType,
         Body.LinqExpression,
         Finally?.LinqExpression,

@@ -5,7 +5,7 @@ namespace GraphEngine.Nodes;
 // TODO: Add overloads
 public partial class MemberBindNode
 {
-    public override Linq.MemberBinding LinqMemberBinding => Linq.Expression.MemberBind(
+    public override MemberBinding LinqMemberBinding => Expression.MemberBind(
         Member.ReflectionMember,
         from binding in Bindings select binding.LinqMemberBinding);
 }

@@ -9,8 +9,8 @@ public class PropertyTests : TestBase
     public void NameExpression()
     {
         var expected =
-            LinqExpression.Property(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.Property(
+                Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceProperty));
 
         const string actual = @"
@@ -34,8 +34,8 @@ public class PropertyTests : TestBase
     public void NameExpressionType()
     {
         var expected =
-            LinqExpression.Property(
-                LinqExpression.Parameter(typeof(SampleDerivedClass)),
+            Expression.Property(
+                Expression.Parameter(typeof(SampleDerivedClass)),
                 typeof(SampleClass),
                 nameof(SampleClass.InstanceProperty));
 
@@ -63,7 +63,7 @@ public class PropertyTests : TestBase
     public void NameType()
     {
         var expected =
-            LinqExpression.Property(
+            Expression.Property(
                 null,
                 typeof(SampleClass),
                 nameof(SampleClass.StaticProperty));
@@ -87,10 +87,10 @@ public class PropertyTests : TestBase
     public void NameExpressionArguments()
     {
         var expected =
-            LinqExpression.Property(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.Property(
+                Expression.Parameter(typeof(SampleClass)),
                 "Indexer",
-                LinqExpression.Parameter(typeof(int)));
+                Expression.Parameter(typeof(int)));
 
         const string actual = @"
 @prefix : <http://example.com/> .

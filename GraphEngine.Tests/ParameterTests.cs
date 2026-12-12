@@ -32,7 +32,7 @@ public class ParameterTests
     {
         var (g, p) = CreateGraph("System.String");
 
-        var results = new Linq.ParameterExpression[1000];
+        var results = new ParameterExpression[1000];
         Parallel.For(0, results.Length, i => results[i] = ParameterNode.Wrap(p, g).LinqParameter);
 
         results.Distinct().Should().ContainSingle();

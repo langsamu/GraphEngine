@@ -15,14 +15,14 @@ public partial class SwitchNode : ExpressionNode
 
     public ExpressionNode SwitchValue
     {
-        get => this.Singular(SwitchSwitchValue, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(SwitchSwitchValue, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(SwitchSwitchValue, value);
     }
 
     public ExpressionNode? DeafultBody
     {
-        get => this.Singular(SwitchDefaultBody, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(SwitchDefaultBody, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(SwitchDefaultBody, value);
     }

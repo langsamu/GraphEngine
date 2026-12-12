@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class IfThenNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.IfThen(Test.LinqExpression, IfTrue.LinqExpression);
+    public override Expression LinqExpression => Expression.IfThen(Test.LinqExpression, IfTrue.LinqExpression);
 }

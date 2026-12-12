@@ -15,4 +15,4 @@ global using VDS.RDF.Query.Inference;
 global using VDS.RDF.Wrapping;
 global using static GraphEngine.Vocabulary;
 global using CSharp = Microsoft.CSharp.RuntimeBinder;
-global using Linq = System.Linq.Expressions;
+global using System.Linq.Expressions;

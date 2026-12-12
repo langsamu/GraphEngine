@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class EmptyNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.Empty();
+    public override Expression LinqExpression => Expression.Empty();
 }

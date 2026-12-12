@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class InvokeNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.Invoke(Expression.LinqExpression, Arguments.LinqExpressions());
+    public override Expression LinqExpression => Expression.Invoke(ExpressionNode.LinqExpression, Arguments.LinqExpressions());
 }

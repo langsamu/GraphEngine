@@ -5,8 +5,8 @@ namespace GraphEngine.Nodes;
 // TODO: Add overloads
 public partial class ListInitNode
 {
-    public override Linq.Expression LinqExpression =>
-        Linq.Expression.ListInit(
+    public override Expression LinqExpression =>
+        Expression.ListInit(
             NewExpression.LinqNewExpression,
             from i in Initializers select i.LinqElementInit);
 }

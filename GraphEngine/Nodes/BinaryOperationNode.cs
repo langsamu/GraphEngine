@@ -6,7 +6,7 @@ public partial class BinaryOperationNode
 {
     internal override CallSiteBinder SystemBinder => this switch
     {
-        BinaryOperationNode { ExpressionType: { } expressionType } => Microsoft.CSharp.RuntimeBinder.Binder.BinaryOperation(
+        BinaryOperationNode { ExpressionTypeNode: { } expressionType } => CSharp.Binder.BinaryOperation(
             CSharpBinderFlags.None,
             expressionType.LinqExpressionType,
             null,

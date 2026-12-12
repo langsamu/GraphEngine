@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class DebugInfoNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.DebugInfo(Document.LinqDocument, StartLine, StartColumn, EndLine, EndColumn);
+    public override Expression LinqExpression => Expression.DebugInfo(Document.LinqDocument, StartLine, StartColumn, EndLine, EndColumn);
 }

@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class ClearDebugInfoNode : DebugInfoNode
 {
-    protected ClearDebugInfoNode(INode node, IGraph graph) : base(node, graph, Vocabulary.ClearDebugInfo) { }
+    protected ClearDebugInfoNode(INode node, IGraph graph) : base(node, graph, ClearDebugInfo) { }
 
     public static new ClearDebugInfoNode Wrap(INode node, IGraph graph) => node switch
     {

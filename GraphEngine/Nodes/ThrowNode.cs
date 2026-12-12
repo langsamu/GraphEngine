@@ -4,8 +4,8 @@ namespace GraphEngine.Nodes;
 
 public partial class ThrowNode
 {
-    public override Linq.Expression LinqExpression =>
-        Linq.Expression.Throw(
+    public override Expression LinqExpression =>
+        Expression.Throw(
             Value?.LinqExpression,
             Type?.SystemType ?? typeof(void));
 }

@@ -41,7 +41,7 @@ public class ExampleTests
         var expression = ExpressionNode.Choose(s)!.LinqExpression;
         Console.WriteLine(expression.GetDebugView());
 
-        var lambda = LinqExpression.Lambda(expression);
+        var lambda = Expression.Lambda(expression);
         var actual = lambda.Compile().DynamicInvoke();
 
         Assert.AreEqual(21L, actual);

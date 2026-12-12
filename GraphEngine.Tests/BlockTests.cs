@@ -9,8 +9,8 @@ public class BlockTests : TestBase
     public void Expressions()
     {
         var expected =
-            LinqExpression.Block(
-                LinqExpression.Default(typeof(string)));
+            Expression.Block(
+                Expression.Default(typeof(string)));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -34,13 +34,13 @@ public class BlockTests : TestBase
     public void ExpressionsVariables()
     {
         var expected =
-            LinqExpression.Block(
+            Expression.Block(
                 [
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         typeof(string)),
                 ],
                 [
-                    LinqExpression.Default(
+                    Expression.Default(
                         typeof(string)),
                 ]);
 
@@ -73,9 +73,9 @@ public class BlockTests : TestBase
     public void TypeExpressions()
     {
         var expected =
-            LinqExpression.Block(
+            Expression.Block(
                 typeof(object),
-                LinqExpression.Default(typeof(string)));
+                Expression.Default(typeof(string)));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -102,14 +102,14 @@ public class BlockTests : TestBase
     public void TypeExpressionsVariables()
     {
         var expected =
-            LinqExpression.Block(
+            Expression.Block(
                 typeof(object),
                 [
-                    LinqExpression.Parameter(
+                    Expression.Parameter(
                         typeof(string)),
                 ],
                 [
-                    LinqExpression.Default(
+                    Expression.Default(
                         typeof(string)),
                 ]);
 

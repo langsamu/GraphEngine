@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class NewArrayInitNode : NewArrayNode
 {
-    protected NewArrayInitNode(INode node, IGraph graph) : base(node, graph, Vocabulary.NewArrayInit) { }
+    protected NewArrayInitNode(INode node, IGraph graph) : base(node, graph, NewArrayInit) { }
 
     public static NewArrayInitNode Wrap(INode node, IGraph graph) => node switch
     {

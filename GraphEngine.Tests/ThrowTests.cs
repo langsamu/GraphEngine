@@ -9,7 +9,7 @@ public class ThrowTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.Throw(null);
+            Expression.Throw(null);
 
         const string actual = @"
 @prefix : <http://example.com/> .
@@ -26,8 +26,8 @@ public class ThrowTests : TestBase
     public void Value()
     {
         var expected =
-            LinqExpression.Throw(
-                LinqExpression.New(
+            Expression.Throw(
+                Expression.New(
                     typeof(ArgumentException)));
 
         const string actual = @"
@@ -49,8 +49,8 @@ public class ThrowTests : TestBase
     public void Value_type()
     {
         var expected =
-            LinqExpression.Throw(
-                LinqExpression.New(
+            Expression.Throw(
+                Expression.New(
                     typeof(ArgumentException)),
                 typeof(Exception));
 
@@ -76,7 +76,7 @@ public class ThrowTests : TestBase
     public void Type()
     {
         var expected =
-            LinqExpression.Throw(
+            Expression.Throw(
                 null,
                 typeof(Exception));
 

@@ -9,8 +9,8 @@ public class MemberInitTests : TestBase
     public void No_bindings()
     {
         var expected =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)));
 
         var actual = @"
@@ -33,12 +33,12 @@ public class MemberInitTests : TestBase
     public void Bind()
     {
         var expected =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)),
-                LinqExpression.Bind(
+                Expression.Bind(
                     typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
-                    LinqExpression.Constant(string.Empty)));
+                    Expression.Constant(string.Empty)));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -73,14 +73,14 @@ _:C3
     public void ListBind()
     {
         var expected =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)),
-                LinqExpression.ListBind(
+                Expression.ListBind(
                     typeof(SampleClass).GetProperty(nameof(SampleClass.ListProperty))!,
-                    LinqExpression.ElementInit(
+                    Expression.ElementInit(
                         typeof(List<long>).GetMethod("Add")!,
-                        LinqExpression.Constant(0L))));
+                        Expression.Constant(0L))));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -127,14 +127,14 @@ _:C3
     public void MemberBind()
     {
         var expected =
-            LinqExpression.MemberInit(
-                LinqExpression.New(
+            Expression.MemberInit(
+                Expression.New(
                     typeof(SampleClass)),
-                LinqExpression.MemberBind(
+                Expression.MemberBind(
                     typeof(SampleClass).GetField(nameof(SampleClass.ComplexField))!,
-                    LinqExpression.Bind(
+                    Expression.Bind(
                         typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
-                        LinqExpression.Constant(
+                        Expression.Constant(
                             string.Empty))));
 
         var actual = @"

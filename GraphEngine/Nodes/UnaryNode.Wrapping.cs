@@ -8,7 +8,7 @@ public partial class UnaryNode : ExpressionNode
 
     public ExpressionNode Operand
     {
-        get => this.Singular(UnaryOperand, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(UnaryOperand, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(UnaryOperand, value);
     }
@@ -20,7 +20,7 @@ public partial class UnaryNode : ExpressionNode
         set => this.OverwriteNullable(UnaryType, value);
     }
 
-    public ExpressionTypeNode ExpressionType
+    public ExpressionTypeNode ExpressionTypeNode
     {
         get => this.Singular(UnaryExpressionType, ExpressionTypeNode.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 

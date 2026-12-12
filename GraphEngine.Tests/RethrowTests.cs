@@ -9,7 +9,7 @@ public class RethrowTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.Rethrow();
+            Expression.Rethrow();
 
         const string actual = @"
 @prefix : <http://example.com/> .
@@ -26,7 +26,7 @@ public class RethrowTests : TestBase
     public void Type()
     {
         var expected =
-            LinqExpression.Rethrow(
+            Expression.Rethrow(
                 typeof(Exception));
 
         const string actual = @"

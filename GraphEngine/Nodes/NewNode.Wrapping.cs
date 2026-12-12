@@ -6,7 +6,7 @@ public partial class NewNode : ExpressionNode
 {
     protected NewNode(INode node, IGraph graph) : base(node, graph) { }
 
-    public IList<ExpressionNode> Arguments => this.List(NewArguments, NodeMappings.From, ExpressionNode.Choose)!;
+    public IList<ExpressionNode> Arguments => this.List(NewArguments, NodeMappings.From, Choose)!;
 
     public TypeNode Type
     {

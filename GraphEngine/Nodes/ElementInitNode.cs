@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public partial class ElementInitNode
 {
-    public Linq.ElementInit LinqElementInit => this switch
+    public ElementInit LinqElementInit => this switch
     {
-        ElementInitNode { AddMethod.ReflectionMethod: { } addMethod } => Linq.Expression.ElementInit(
+        ElementInitNode { AddMethod.ReflectionMethod: { } addMethod } => Expression.ElementInit(
             addMethod,
             Arguments.LinqExpressions()),
 

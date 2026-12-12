@@ -4,7 +4,7 @@ namespace GraphEngine.Tests;
 
 public class TestBase
 {
-    protected static void ShouldBe(string rdf, LinqExpression expected)
+    protected static void ShouldBe(string rdf, Expression expected)
     {
         using var g = new GraphEngine.Graph();
         g.LoadFromString(rdf);

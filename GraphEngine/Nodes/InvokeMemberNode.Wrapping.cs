@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class InvokeMemberNode : BinderNode
 {
-    protected InvokeMemberNode(INode node, IGraph graph) : base(node, graph, Vocabulary.InvokeMember) { }
+    protected InvokeMemberNode(INode node, IGraph graph) : base(node, graph, InvokeMember) { }
 
     public static InvokeMemberNode Wrap(INode node, IGraph graph) => node switch
     {

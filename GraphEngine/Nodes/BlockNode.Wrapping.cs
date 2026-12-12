@@ -13,7 +13,7 @@ public partial class BlockNode : ExpressionNode
         set => this.OverwriteNullable(BlockType, value);
     }
 
-    public IList<ExpressionNode> Expressions => this.List(BlockExpressions, NodeMappings.From, ExpressionNode.Choose)!;
+    public IList<ExpressionNode> Expressions => this.List(BlockExpressions, NodeMappings.From, Choose)!;
 
     public IList<ParameterNode> Variables => this.List(BlockVariables, NodeMappings.From, ParameterNode.Wrap)!;
 

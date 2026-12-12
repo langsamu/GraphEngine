@@ -4,5 +4,5 @@ namespace GraphEngine.Nodes;
 
 public partial class LabelNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.Label(Target.LinqTarget, DefaultValue?.LinqExpression);
+    public override Expression LinqExpression => Expression.Label(Target.LinqTarget, DefaultValue?.LinqExpression);
 }

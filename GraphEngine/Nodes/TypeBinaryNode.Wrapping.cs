@@ -6,18 +6,18 @@ public partial class TypeBinaryNode : ExpressionNode
 {
     protected TypeBinaryNode(INode node, IGraph graph) : base(node, graph) { }
 
-    public ExpressionTypeNode ExpressionType
+    public ExpressionTypeNode ExpressionTypeNode
     {
         get => this.Singular(TypeBinaryExpressionType, ExpressionTypeNode.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(TypeBinaryExpressionType, value);
     }
 
-    public ExpressionNode Expression
+    public ExpressionNode ExpressionNode
     {
-        get => this.Singular(TypeBinaryExpression, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(Vocabulary.TypeBinaryExpression, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => this.Overwrite(TypeBinaryExpression, value);
+        set => this.Overwrite(Vocabulary.TypeBinaryExpression, value);
     }
 
     public TypeNode Type

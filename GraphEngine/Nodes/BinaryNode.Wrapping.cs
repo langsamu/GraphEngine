@@ -8,19 +8,19 @@ public partial class BinaryNode : ExpressionNode
 
     public ExpressionNode Left
     {
-        get => this.Singular(BinaryLeft, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryLeft, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryLeft, value);
     }
 
     public ExpressionNode Right
     {
-        get => this.Singular(BinaryRight, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(BinaryRight, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(BinaryRight, value);
     }
 
-    public ExpressionTypeNode ExpressionType
+    public ExpressionTypeNode ExpressionTypeNode
     {
         get => this.Singular(BinaryExpressionType, ExpressionTypeNode.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 

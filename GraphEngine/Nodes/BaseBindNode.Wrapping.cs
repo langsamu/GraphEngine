@@ -22,9 +22,9 @@ public abstract partial class BaseBindNode : TypedNode
 
         return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
         {
-            INode t when t.Equals(Vocabulary.Bind) => BindNode.Wrap(node, node.Graph),
-            INode t when t.Equals(Vocabulary.ListBind) => ListBindNode.Wrap(node, node.Graph),
-            INode t when t.Equals(Vocabulary.MemberBind) => MemberBindNode.Wrap(node, node.Graph),
+            INode t when t.Equals(Bind) => BindNode.Wrap(node, node.Graph),
+            INode t when t.Equals(ListBind) => ListBindNode.Wrap(node, node.Graph),
+            INode t when t.Equals(MemberBind) => MemberBindNode.Wrap(node, node.Graph),
 
             null => throw new GraphEngineException($"type not found on node {node}"),
             var t => throw new GraphEngineException($"unknown bind type {t} on node {node}"),

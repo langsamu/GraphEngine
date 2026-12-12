@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public partial class PropertyOrFieldNode
 {
-    public override Linq.Expression LinqExpression => Expression switch
+    public override Expression LinqExpression => ExpressionNode switch
     {
-        not null => Linq.Expression.PropertyOrField(Expression.LinqExpression, Name),
+        not null => Expression.PropertyOrField(ExpressionNode.LinqExpression, Name),
         _ => throw new InvalidOperationException($"Expression missing from node {this}")
     };
 }

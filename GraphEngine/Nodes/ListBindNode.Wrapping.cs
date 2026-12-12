@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class ListBindNode : BaseBindNode
 {
-    protected ListBindNode(INode node, IGraph graph) : base(node, graph, Vocabulary.ListBind) { }
+    protected ListBindNode(INode node, IGraph graph) : base(node, graph, ListBind) { }
 
     public IList<ElementInitNode> Initializers => this.List(ListBindInitializers, NodeMappings.From, ElementInitNode.Wrap)!;
 

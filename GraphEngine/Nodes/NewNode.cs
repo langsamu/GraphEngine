@@ -6,9 +6,9 @@ namespace GraphEngine.Nodes;
 // TODO: Create ConstructorInfo node
 public partial class NewNode
 {
-    public override Linq.Expression LinqExpression => LinqNewExpression;
+    public override Expression LinqExpression => LinqNewExpression;
 
-    internal Linq.NewExpression LinqNewExpression
+    internal NewExpression LinqNewExpression
     {
         get
         {
@@ -17,7 +17,7 @@ public partial class NewNode
 
             return Type.SystemType.GetConstructor(types) switch
             {
-                { } constructor => Linq.Expression.New(
+                { } constructor => Expression.New(
                     constructor,
                     argumentExpressions),
 

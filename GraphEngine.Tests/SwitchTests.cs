@@ -9,14 +9,14 @@ public class SwitchTests
     public void All()
     {
         var expected =
-            LinqExpression.Switch(
+            Expression.Switch(
                 typeof(SampleClass),
-                LinqExpression.Constant(0L),
-                LinqExpression.Default(typeof(SampleDerivedClass)),
+                Expression.Constant(0L),
+                Expression.Default(typeof(SampleDerivedClass)),
                 typeof(SampleClass).GetMethod("Equal"),
-                LinqExpression.SwitchCase(
-                    LinqExpression.Default(typeof(SampleDerivedClass)),
-                    LinqExpression.Constant(0L)));
+                Expression.SwitchCase(
+                    Expression.Default(typeof(SampleDerivedClass)),
+                    Expression.Constant(0L)));
 
         using var g = new GraphEngine.Graph();
         g.LoadFromString(@"
@@ -69,6 +69,6 @@ _:zero
         Assert.AreEqual(typeof(SampleClass), actual.Type);
 
         // Make sure custom comparison is used
-        Assert.Throws<TargetInvocationException>(() => LinqExpression.Lambda(actual).Compile().DynamicInvoke());
+        Assert.Throws<TargetInvocationException>(() => Expression.Lambda(actual).Compile().DynamicInvoke());
     }
 }

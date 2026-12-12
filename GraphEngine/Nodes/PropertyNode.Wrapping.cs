@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public partial class PropertyNode : MemberAccessNode
 {
-    protected PropertyNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Property) { }
+    protected PropertyNode(INode node, IGraph graph) : base(node, graph, Property) { }
 
-    public IList<ExpressionNode> Arguments => this.List(PropertyArguments, NodeMappings.From, ExpressionNode.Choose)!;
+    public IList<ExpressionNode> Arguments => this.List(PropertyArguments, NodeMappings.From, Choose)!;
 
     public static PropertyNode Wrap(INode node, IGraph graph) => node switch
     {

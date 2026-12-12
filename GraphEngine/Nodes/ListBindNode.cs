@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class ListBindNode
 {
-    public override Linq.MemberBinding LinqMemberBinding => Linq.Expression.ListBind(
+    public override MemberBinding LinqMemberBinding => Expression.ListBind(
         Member.ReflectionMember,
         from initializer in Initializers select initializer.LinqElementInit);
 }

@@ -18,7 +18,7 @@ public static class Extensions
             _ => graph.CreateLiteralNode(value.ToString())
         };
 
-    internal static IEnumerable<Linq.Expression> LinqExpressions(this IEnumerable<ExpressionNode> expressions) =>
+    internal static IEnumerable<Expression> LinqExpressions(this IEnumerable<ExpressionNode> expressions) =>
         from e in expressions
         select e.LinqExpression;
 
@@ -32,14 +32,14 @@ public static class Extensions
     };
 
     // See https://referencesource.microsoft.com/#System.Core/Microsoft/Scripting/Ast/BinaryExpression.cs,374
-    internal static bool IsReferenceComparison(this Linq.BinaryExpression expression)
+    internal static bool IsReferenceComparison(this BinaryExpression expression)
     {
         var left = expression.Left.Type;
         var right = expression.Right.Type;
         var method = expression.Method;
         var kind = expression.NodeType;
 
-        return (kind == Linq.ExpressionType.Equal || kind == Linq.ExpressionType.NotEqual) &&
+        return (kind == ExpressionType.Equal || kind == ExpressionType.NotEqual) &&
             method == null && !left.IsValueType && !right.IsValueType;
     }
 

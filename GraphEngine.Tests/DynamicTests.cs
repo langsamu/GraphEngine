@@ -9,7 +9,7 @@ public class DynamicTests : TestBase
     public void InvokeMember()
     {
         var expected =
-            LinqExpression.Dynamic(
+            Expression.Dynamic(
                 CSharp.Binder.InvokeMember(
                     CSharpBinderFlags.None,
                     "ToString",
@@ -19,7 +19,7 @@ public class DynamicTests : TestBase
                         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
                     ]),
                 typeof(object),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         const string actual = @"
 @prefix : <http://example.com/> .
@@ -50,18 +50,18 @@ public class DynamicTests : TestBase
     public void BinaryOperation()
     {
         var expected =
-            LinqExpression.Dynamic(
+            Expression.Dynamic(
                 CSharp.Binder.BinaryOperation(
                     CSharpBinderFlags.None,
-                    Linq.ExpressionType.Add,
+                    ExpressionType.Add,
                     null,
                     [
                         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
                         CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
                     ]),
                 typeof(object),
-                LinqExpression.Constant(2L),
-                LinqExpression.Constant(3L));
+                Expression.Constant(2L),
+                Expression.Constant(3L));
 
         const string actual = @"
 @prefix : <http://example.com/> .

@@ -13,5 +13,5 @@ public abstract partial class NewArrayNode : ExpressionNode
         set => this.Overwrite(NewArrayType, value);
     }
 
-    public IList<ExpressionNode> Expressions => this.List(NewArrayExpressions, NodeMappings.From, ExpressionNode.Choose)!;
+    public IList<ExpressionNode> Expressions => this.List(NewArrayExpressions, NodeMappings.From, Choose)!;
 }

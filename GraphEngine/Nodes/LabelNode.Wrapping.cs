@@ -8,14 +8,14 @@ public partial class LabelNode : ExpressionNode
 
     public TargetNode Target
     {
-        get => this.Singular(LabelTarget, TargetNode.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(Vocabulary.LabelTarget, TargetNode.Wrap, throwWhenMissing: true, throwWhenMore: true)!;
 
-        set => this.Overwrite(LabelTarget, value);
+        set => this.Overwrite(Vocabulary.LabelTarget, value);
     }
 
     public ExpressionNode? DefaultValue
     {
-        get => this.Singular(LabelDefaultValue, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(LabelDefaultValue, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(LabelDefaultValue, value);
     }

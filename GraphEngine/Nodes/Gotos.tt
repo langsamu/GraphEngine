@@ -22,9 +22,9 @@ private void GenerateClasses()
 
 public class <#= item #>Node : BaseGotoNode
 {
-    protected <#= item #>Node(INode node, IGraph graph) : base(node, graph, Vocabulary.<#= item #>) { }
+    protected <#= item #>Node(INode node, IGraph graph) : base(node, graph, <#= item #>) { }
 
-    protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.<#= item #>;
+    protected override GotoExpressionKind Kind => GotoExpressionKind.<#= item #>;
 
     public static <#= item #>Node Wrap(INode node, IGraph graph) => node switch
     {

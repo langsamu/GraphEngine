@@ -4,10 +4,10 @@ namespace GraphEngine.Nodes;
 
 public partial class TypeBinaryNode
 {
-    public override Linq.Expression LinqExpression => ExpressionType.LinqExpressionType switch
+    public override Expression LinqExpression => ExpressionTypeNode.LinqExpressionType switch
     {
-        Linq.ExpressionType.TypeEqual => Linq.Expression.TypeEqual(Expression.LinqExpression, Type.SystemType),
-        Linq.ExpressionType.TypeIs => Linq.Expression.TypeIs(Expression.LinqExpression, Type.SystemType),
+        ExpressionType.TypeEqual => Expression.TypeEqual(ExpressionNode.LinqExpression, Type.SystemType),
+        ExpressionType.TypeIs => Expression.TypeIs(ExpressionNode.LinqExpression, Type.SystemType),
 
         var unknown => throw new InvalidOperationException($"{unknown} is not binarytype"),
     };

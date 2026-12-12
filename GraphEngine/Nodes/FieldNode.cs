@@ -4,17 +4,17 @@ namespace GraphEngine.Nodes;
 
 public partial class FieldNode
 {
-    public override Linq.Expression LinqExpression => this switch
+    public override Expression LinqExpression => this switch
     {
-        FieldNode { Type: { } type } => Linq.Expression.Field(
-            Expression?.LinqExpression,
+        FieldNode { Type: { } type } => Expression.Field(
+            ExpressionNode?.LinqExpression,
             type.SystemType,
             Name),
 
-        FieldNode { Expression.LinqExpression: { } expression } => Linq.Expression.Field(
+        FieldNode { ExpressionNode.LinqExpression: { } expression } => Expression.Field(
             expression,
             Name),
 
-        _ => throw new InvalidOperationException($"{this} needs a {nameof(Type)} or an {nameof(Expression)}.")
+        _ => throw new InvalidOperationException($"{this} needs a {nameof(Type)} or an {nameof(ExpressionNode)}.")
     };
 }

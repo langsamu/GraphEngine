@@ -24,8 +24,8 @@ public partial class Graph
     {
         get
         {
-            yield return Vocabulary.BaseGoto;
-            yield return Vocabulary.BaseBind;
+            yield return BaseGoto;
+            yield return BaseBind;
         }
     }
 

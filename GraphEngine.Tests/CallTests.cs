@@ -9,7 +9,7 @@ public class CallTests : TestBase
     public void Method()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod))!);
 
         var actual = @"
@@ -33,9 +33,9 @@ public class CallTests : TestBase
     public void Method_Arguments()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument))!,
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -63,7 +63,7 @@ public class CallTests : TestBase
     public void Method_TypeArguments()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod))!.MakeGenericMethod(typeof(object)));
 
         var actual = @"
@@ -92,9 +92,9 @@ public class CallTests : TestBase
     public void Method_TypeArguments_Arguments()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument))!.MakeGenericMethod(typeof(object)),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -127,8 +127,8 @@ public class CallTests : TestBase
     public void Method_Instance()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod))!);
 
@@ -158,11 +158,11 @@ public class CallTests : TestBase
     public void Method_Instance_Arguments()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument))!,
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -195,8 +195,8 @@ public class CallTests : TestBase
     public void Method_Instance_TypeArguments()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod))!.MakeGenericMethod(typeof(object)));
 
@@ -231,11 +231,11 @@ public class CallTests : TestBase
     public void Method_Instance_TypeArguments_Arguments()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument))!.MakeGenericMethod(typeof(object)),
-                LinqExpression.Constant(0L));
+                Expression.Constant(0L));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -273,7 +273,7 @@ public class CallTests : TestBase
     public void Type()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.StaticMethod),
                 [],
@@ -298,12 +298,12 @@ public class CallTests : TestBase
     public void Type_Arguments()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.StaticMethodWithArgument),
                 [],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         var actual = @"
@@ -330,7 +330,7 @@ public class CallTests : TestBase
     public void Type_TypeArguments()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.GenericStaticMethod),
                 [
@@ -362,14 +362,14 @@ public class CallTests : TestBase
     public void Type_TypeArguments_Arguments()
     {
         var expected =
-            LinqExpression.Call(
+            Expression.Call(
                 typeof(SampleClass),
                 nameof(SampleClass.GenericStaticMethodWithArgument),
                 [
                     typeof(object),
                 ],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         var actual = @"
@@ -401,8 +401,8 @@ public class CallTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.InstanceMethod),
                 [],
@@ -429,13 +429,13 @@ public class CallTests : TestBase
     public void Default_Arguments()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.InstanceMethodWithArgument),
                 [],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         var actual = @"
@@ -464,8 +464,8 @@ public class CallTests : TestBase
     public void Default_TypeArguments()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.GenericInstanceMethod),
                 [
@@ -499,15 +499,15 @@ public class CallTests : TestBase
     public void Instance_TypeArgumentss_Arguments()
     {
         var expected =
-            LinqExpression.Call(
-                LinqExpression.New(
+            Expression.Call(
+                Expression.New(
                     typeof(SampleClass)),
                 nameof(SampleClass.GenericInstanceMethodWithArgument),
                 [
                     typeof(object),
                 ],
                 [
-                    LinqExpression.Constant(0L),
+                    Expression.Constant(0L),
                 ]);
 
         var actual = @"

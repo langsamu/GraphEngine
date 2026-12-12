@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class IfThenElseNode : ConditionNode
 {
-    protected IfThenElseNode(INode node, IGraph graph) : base(node, graph, Vocabulary.IfThenElse) { }
+    protected IfThenElseNode(INode node, IGraph graph) : base(node, graph, IfThenElse) { }
 
     public static new IfThenElseNode Wrap(INode node, IGraph graph) => node switch
     {

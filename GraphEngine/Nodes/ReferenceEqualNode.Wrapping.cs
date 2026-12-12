@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class ReferenceEqualNode : BinaryNode
 {
-    protected ReferenceEqualNode(INode node, IGraph graph) : base(node, graph, Vocabulary.ReferenceEqual) { }
+    protected ReferenceEqualNode(INode node, IGraph graph) : base(node, graph, ReferenceEqual) { }
 
     public static new ReferenceEqualNode Wrap(INode node, IGraph graph) => node switch
     {

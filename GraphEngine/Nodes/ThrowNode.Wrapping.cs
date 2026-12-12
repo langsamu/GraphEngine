@@ -8,7 +8,7 @@ public partial class ThrowNode : ExpressionNode
 
     public ExpressionNode? Value
     {
-        get => this.Singular(ThrowValue, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(ThrowValue, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(ThrowValue, value);
     }

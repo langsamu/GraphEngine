@@ -8,21 +8,21 @@ public partial class ConditionNode : ExpressionNode
 
     public ExpressionNode Test
     {
-        get => this.Singular(ConditionTest, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ConditionTest, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ConditionTest, value);
     }
 
     public ExpressionNode IfTrue
     {
-        get => this.Singular(ConditionIfTrue, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ConditionIfTrue, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ConditionIfTrue, value);
     }
 
     public ExpressionNode IfFalse
     {
-        get => this.Singular(ConditionIfFalse, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(ConditionIfFalse, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(ConditionIfFalse, value);
     }

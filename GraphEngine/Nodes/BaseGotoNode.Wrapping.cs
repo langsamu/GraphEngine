@@ -22,7 +22,7 @@ public abstract partial class BaseGotoNode : ExpressionNode
 
     public ExpressionNode? Value
     {
-        get => this.Singular(GotoValue, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(GotoValue, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(GotoValue, value);
     }

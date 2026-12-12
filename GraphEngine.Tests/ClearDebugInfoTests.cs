@@ -9,8 +9,8 @@ public class ClearDebugInfoTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.ClearDebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.ClearDebugInfo(
+                Expression.SymbolDocument(
                     string.Empty));
 
         const string actual = @"

@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public class RethrowNode : ThrowNode
 {
-    protected RethrowNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Rethrow) { }
+    protected RethrowNode(INode node, IGraph graph) : base(node, graph, Rethrow) { }
 
     public static new RethrowNode Wrap(INode node, IGraph graph) => node switch
     {

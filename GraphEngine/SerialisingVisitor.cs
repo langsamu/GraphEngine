@@ -2,7 +2,7 @@
 
 namespace GraphEngine;
 
-public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor()
+public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
 {
     private readonly Dictionary<object, GraphWrapperNode> mapping = [];
     private readonly GraphWrapperNode node = node ?? throw new ArgumentNullException(nameof(node));
@@ -32,7 +32,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    public override Linq.Expression? Visit(Linq.Expression? node)
+    public override Expression? Visit(Expression? node)
     {
         if (node is null)
         {
@@ -45,11 +45,11 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    protected override Linq.Expression VisitBinary(Linq.BinaryExpression node)
+    protected override Expression VisitBinary(BinaryExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        if (node.NodeType == Linq.ExpressionType.ArrayIndex)
+        if (node.NodeType == ExpressionType.ArrayIndex)
         {
             var arrayIndex = ArrayIndexNode.Wrap(Current, Current.Graph);
 
@@ -62,7 +62,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
             if (node.IsReferenceComparison())
             {
-                if (node.NodeType == Linq.ExpressionType.Equal)
+                if (node.NodeType == ExpressionType.Equal)
                 {
                     binary = ReferenceEqualNode.Wrap(Current, Current.Graph);
                 }
@@ -80,7 +80,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
                     binary.Method = VisitMethod(method);
                 }
 
-                if (node.Conversion is Linq.LambdaExpression lambda)
+                if (node.Conversion is LambdaExpression lambda)
                 {
                     binary.Conversion = LambdaNode.Wrap(VisitCache(lambda), Current.Graph);
                 }
@@ -98,7 +98,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitBlock(Linq.BlockExpression node)
+    protected override Expression VisitBlock(BlockExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -122,7 +122,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitConditional(Linq.ConditionalExpression node)
+    protected override Expression VisitConditional(ConditionalExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -130,7 +130,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         if (node.Type == typeof(void))
         {
-            if (node.IfFalse is Linq.DefaultExpression defaultExpression && defaultExpression.Type == typeof(void))
+            if (node.IfFalse is DefaultExpression defaultExpression && defaultExpression.Type == typeof(void))
             {
                 condition = IfThenNode.Wrap(Current, Current.Graph);
             }
@@ -159,7 +159,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitConstant(Linq.ConstantExpression node)
+    protected override Expression VisitConstant(ConstantExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -180,7 +180,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitDebugInfo(Linq.DebugInfoExpression node)
+    protected override Expression VisitDebugInfo(DebugInfoExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -199,7 +199,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitDefault(Linq.DefaultExpression node)
+    protected override Expression VisitDefault(DefaultExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -217,7 +217,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitDynamic(Linq.DynamicExpression node)
+    protected override Expression VisitDynamic(DynamicExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -234,7 +234,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.ElementInit VisitElementInit(Linq.ElementInit node)
+    protected override ElementInit VisitElementInit(ElementInit node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -253,9 +253,9 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    protected override Linq.Expression VisitExtension(Linq.Expression node)
+    protected override Expression VisitExtension(Expression node)
     {
-        if (node is Linq.DynamicExpression dynamicExpression)
+        if (node is DynamicExpression dynamicExpression)
         {
             return VisitDynamic(dynamicExpression);
         }
@@ -263,7 +263,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         throw new InvalidOperationException($"unknown extension {node}");
     }
 
-    protected override Linq.Expression VisitGoto(Linq.GotoExpression node)
+    protected override Expression VisitGoto(GotoExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -284,7 +284,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitIndex(Linq.IndexExpression node)
+    protected override Expression VisitIndex(IndexExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -292,7 +292,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         {
             var property = PropertyNode.Wrap(Current, Current.Graph);
 
-            property.Expression = node.Object is null ? null : VisitCacheParse(node.Object);
+            property.ExpressionNode = node.Object is null ? null : VisitCacheParse(node.Object);
             property.Name = node.Indexer.Name;
 
             foreach (var index in node.Arguments)
@@ -320,7 +320,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.LabelTarget? VisitLabelTarget(Linq.LabelTarget? node)
+    protected override LabelTarget? VisitLabelTarget(LabelTarget? node)
     {
         if (node is null)
         {
@@ -345,7 +345,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    protected override Linq.Expression VisitListInit(Linq.ListInitExpression node)
+    protected override Expression VisitListInit(ListInitExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -361,7 +361,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitLambda<T>(Linq.Expression<T> node)
+    protected override Expression VisitLambda<T>(Expression<T> node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -377,7 +377,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitLoop(Linq.LoopExpression node)
+    protected override Expression VisitLoop(LoopExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -398,7 +398,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitMember(Linq.MemberExpression node)
+    protected override Expression VisitMember(MemberExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -413,7 +413,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         if (node.Expression is not null)
         {
-            memberAccess.Expression = VisitCacheParse(node.Expression);
+            memberAccess.ExpressionNode = VisitCacheParse(node.Expression);
         }
 
         if (node.Expression is null || node.Expression.Type != node.Member.DeclaringType)
@@ -429,33 +429,33 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.MemberAssignment VisitMemberAssignment(Linq.MemberAssignment node)
+    protected override MemberAssignment VisitMemberAssignment(MemberAssignment node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
         var bind = BindNode.Wrap(Current, Current.Graph);
 
         bind.Member = VisitMember(node.Member);
-        bind.Expression = VisitCacheParse(node.Expression);
+        bind.ExpressionNode = VisitCacheParse(node.Expression);
 
         return node;
     }
 
-    protected override Linq.MemberBinding VisitMemberBinding(Linq.MemberBinding node)
+    protected override MemberBinding VisitMemberBinding(MemberBinding node)
     {
         using (Wrap(node))
         {
             return node switch
             {
-                Linq.MemberAssignment binding => VisitMemberAssignment(binding),
-                Linq.MemberMemberBinding binding => VisitMemberMemberBinding(binding),
-                Linq.MemberListBinding binding => VisitMemberListBinding(binding),
+                MemberAssignment binding => VisitMemberAssignment(binding),
+                MemberMemberBinding binding => VisitMemberMemberBinding(binding),
+                MemberListBinding binding => VisitMemberListBinding(binding),
                 var n => throw new GraphEngineException($"unknown member binding {n}")
             };
         }
     }
 
-    protected override Linq.Expression VisitMemberInit(Linq.MemberInitExpression node)
+    protected override Expression VisitMemberInit(MemberInitExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -471,7 +471,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.MemberListBinding VisitMemberListBinding(Linq.MemberListBinding node)
+    protected override MemberListBinding VisitMemberListBinding(MemberListBinding node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -487,7 +487,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.MemberMemberBinding VisitMemberMemberBinding(Linq.MemberMemberBinding node)
+    protected override MemberMemberBinding VisitMemberMemberBinding(MemberMemberBinding node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -503,7 +503,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitMethodCall(Linq.MethodCallExpression node)
+    protected override Expression VisitMethodCall(MethodCallExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -524,7 +524,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitNew(Linq.NewExpression node)
+    protected override Expression VisitNew(NewExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -535,12 +535,12 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitNewArray(Linq.NewArrayExpression node)
+    protected override Expression VisitNewArray(NewArrayExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
         NewArrayNode newArray;
-        if (node.NodeType == Linq.ExpressionType.NewArrayBounds)
+        if (node.NodeType == ExpressionType.NewArrayBounds)
         {
             newArray = NewArrayBoundsNode.Wrap(Current, Current.Graph);
         }
@@ -565,7 +565,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitParameter(Linq.ParameterExpression node)
+    protected override Expression VisitParameter(ParameterExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -581,7 +581,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitRuntimeVariables(Linq.RuntimeVariablesExpression node)
+    protected override Expression VisitRuntimeVariables(RuntimeVariablesExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
@@ -595,24 +595,24 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    protected override Linq.Expression VisitTypeBinary(Linq.TypeBinaryExpression node)
+    protected override Expression VisitTypeBinary(TypeBinaryExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
         var typeBinary = TypeBinaryNode.Wrap(Current, Current.Graph);
 
-        typeBinary.ExpressionType = VisitExpressionType(node.NodeType);
-        typeBinary.Expression = VisitCacheParse(node.Expression);
+        typeBinary.ExpressionTypeNode = VisitExpressionType(node.NodeType);
+        typeBinary.ExpressionNode = VisitCacheParse(node.Expression);
         typeBinary.Type = VisitType(node.TypeOperand);
 
         return node;
     }
 
-    protected override Linq.Expression VisitUnary(Linq.UnaryExpression node)
+    protected override Expression VisitUnary(UnaryExpression node)
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        if (node.NodeType == Linq.ExpressionType.Throw)
+        if (node.NodeType == ExpressionType.Throw)
         {
             if (node.Operand is null && node.Type == typeof(void))
             {
@@ -621,7 +621,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
             var @throw = ThrowNode.Wrap(Current, Current.Graph);
 
-            if (node.Operand is Linq.Expression value)
+            if (node.Operand is Expression value)
             {
                 @throw.Value = VisitCacheParse(value);
             }
@@ -648,9 +648,9 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    private ExpressionNode VisitCacheParse(Linq.Expression node) => ExpressionNode.Choose(VisitCache(node))!;
+    private ExpressionNode VisitCacheParse(Expression node) => ExpressionNode.Choose(VisitCache(node))!;
 
-    private GraphWrapperNode VisitCache(Linq.Expression node) => this[Visit(node)!];
+    private GraphWrapperNode VisitCache(Expression node) => this[Visit(node)!];
 
     private ArgumentInfoNode VisitArgumentInfo(string argument)
     {
@@ -684,7 +684,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
                 case BinaryOperationBinder binaryOperation:
                     var binaryOperationBinder = BinaryOperationNode.Wrap(Current, Current.Graph);
 
-                    binaryOperationBinder.ExpressionType = VisitExpressionType(binaryOperation.Operation);
+                    binaryOperationBinder.ExpressionTypeNode = VisitExpressionType(binaryOperation.Operation);
 
                     // Left operand
                     binaryOperationBinder.Arguments.Add(ArgumentInfoNode.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
@@ -700,7 +700,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    private ExpressionTypeNode VisitExpressionType(Linq.ExpressionType expressionType)
+    private ExpressionTypeNode VisitExpressionType(ExpressionType expressionType)
     {
         using (Wrap(expressionType))
         {
@@ -749,7 +749,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    private SymbolDocumentNode VisitSymbolDocument(Linq.SymbolDocumentInfo document)
+    private SymbolDocumentNode VisitSymbolDocument(SymbolDocumentInfo document)
     {
         using (Wrap(document))
         {

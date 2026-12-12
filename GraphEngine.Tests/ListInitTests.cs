@@ -9,12 +9,12 @@ public class ListInitTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.ListInit(
-                LinqExpression.New(
+            Expression.ListInit(
+                Expression.New(
                     typeof(List<long>)),
-                LinqExpression.ElementInit(
+                Expression.ElementInit(
                     typeof(List<long>).GetMethod("Add")!,
-                    LinqExpression.Constant(0L)));
+                    Expression.Constant(0L)));
 
         var actual = @"
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class EmptyNode : ExpressionNode
 {
-    protected EmptyNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Empty) { }
+    protected EmptyNode(INode node, IGraph graph) : base(node, graph, Empty) { }
 
     public static EmptyNode Wrap(INode node, IGraph graph) => node switch
     {

@@ -4,7 +4,7 @@ namespace GraphEngine.Tests;
 
 internal static class TestExtensions
 {
-    internal static string GetDebugView(this Linq.Expression exp) => (string)typeof(Linq.Expression).GetProperty("DebugView", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(exp)!;
+    internal static string GetDebugView(this Expression exp) => (string)typeof(Expression).GetProperty("DebugView", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(exp)!;
 
     /*
      * TODO: Replcae invocations
@@ -13,7 +13,7 @@ internal static class TestExtensions
      * see https://github.com/fluentassertions/fluentassertions/blob/c192ca014ae920c96f76a747b72bf110c31ba153/Src/FluentAssertions/Equivalency/SelfReferenceEquivalencyAssertionOptions.cs
      * and https://github.com/fluentassertions/fluentassertions/blob/c7ec7c6d1603478566c09062d90dcc2433fdf534/Src/FluentAssertions/Equivalency/EqualityComparerEquivalencyStep.cs
      */
-    internal static ExpressionAssertions Should(this Linq.Expression expression) => new(expression, AssertionChain.GetOrCreate());
+    internal static ExpressionAssertions Should(this Expression expression) => new(expression, AssertionChain.GetOrCreate());
 
     internal static IEnumerable<T[]> Pairwise<T>(this IEnumerable<T> enumerable) => enumerable.Zip(enumerable.Skip(1), (previous, current) => new[] { previous, current });
 }

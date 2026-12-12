@@ -6,9 +6,9 @@ public abstract partial class MemberAccessNode : ExpressionNode
 {
     protected MemberAccessNode(INode node, IGraph graph, INode type) : base(node, graph, type) { }
 
-    public ExpressionNode? Expression
+    public ExpressionNode? ExpressionNode
     {
-        get => this.Singular(MemberAccessExpression, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(MemberAccessExpression, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(MemberAccessExpression, value);
     }

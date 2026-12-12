@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public class GotoNode : BaseGotoNode
 {
-    protected GotoNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Goto) { }
+    protected GotoNode(INode node, IGraph graph) : base(node, graph, Goto) { }
 
-    protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Goto;
+    protected override GotoExpressionKind Kind => GotoExpressionKind.Goto;
 
     public static GotoNode Wrap(INode node, IGraph graph) => node switch
     {
@@ -17,9 +17,9 @@ public class GotoNode : BaseGotoNode
 
 public class ReturnNode : BaseGotoNode
 {
-    protected ReturnNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Return) { }
+    protected ReturnNode(INode node, IGraph graph) : base(node, graph, Return) { }
 
-    protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Return;
+    protected override GotoExpressionKind Kind => GotoExpressionKind.Return;
 
     public static ReturnNode Wrap(INode node, IGraph graph) => node switch
     {
@@ -30,9 +30,9 @@ public class ReturnNode : BaseGotoNode
 
 public class BreakNode : BaseGotoNode
 {
-    protected BreakNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Break) { }
+    protected BreakNode(INode node, IGraph graph) : base(node, graph, Break) { }
 
-    protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Break;
+    protected override GotoExpressionKind Kind => GotoExpressionKind.Break;
 
     public static BreakNode Wrap(INode node, IGraph graph) => node switch
     {
@@ -43,9 +43,9 @@ public class BreakNode : BaseGotoNode
 
 public class ContinueNode : BaseGotoNode
 {
-    protected ContinueNode(INode node, IGraph graph) : base(node, graph, Vocabulary.Continue) { }
+    protected ContinueNode(INode node, IGraph graph) : base(node, graph, Continue) { }
 
-    protected override Linq.GotoExpressionKind Kind => Linq.GotoExpressionKind.Continue;
+    protected override GotoExpressionKind Kind => GotoExpressionKind.Continue;
 
     public static ContinueNode Wrap(INode node, IGraph graph) => node switch
     {

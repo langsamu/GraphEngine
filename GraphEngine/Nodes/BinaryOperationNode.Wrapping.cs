@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class BinaryOperationNode : BinderNode
 {
-    protected BinaryOperationNode(INode node, IGraph graph) : base(node, graph, Vocabulary.BinaryOperation) { }
+    protected BinaryOperationNode(INode node, IGraph graph) : base(node, graph, BinaryOperation) { }
 
     public static BinaryOperationNode Wrap(INode node, IGraph graph) => node switch
     {

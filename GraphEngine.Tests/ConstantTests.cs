@@ -9,7 +9,7 @@ public class ConstantTests : TestBase
     public void Null()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 null);
 
         const string actual = @"
@@ -27,7 +27,7 @@ public class ConstantTests : TestBase
     public void Null_with_type()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 null,
                 typeof(string));
 
@@ -48,7 +48,7 @@ public class ConstantTests : TestBase
     public void Uri()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 UriFactory.Create("urn:s"));
 
         const string actual = @"
@@ -66,7 +66,7 @@ public class ConstantTests : TestBase
     public void LangString()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 new GraphWrapperNode(new NodeFactory(new NodeFactoryOptions()).CreateLiteralNode(string.Empty, "en"), new VDS.RDF.Graph()));
 
         const string actual = @"
@@ -84,7 +84,7 @@ public class ConstantTests : TestBase
     public void Long_value()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 0L);
 
         const string actual = @"
@@ -102,7 +102,7 @@ public class ConstantTests : TestBase
     public void Int_value()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 0);
 
         const string actual = @"
@@ -121,7 +121,7 @@ public class ConstantTests : TestBase
     public void String_value()
     {
         var expected =
-            LinqExpression.Constant(
+            Expression.Constant(
                 "x");
 
         const string actual = @"

@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public partial class MemberBindNode : BaseBindNode
 {
-    protected MemberBindNode(INode node, IGraph graph) : base(node, graph, Vocabulary.MemberBind) { }
+    protected MemberBindNode(INode node, IGraph graph) : base(node, graph, MemberBind) { }
 
-    public IList<BaseBindNode> Bindings => this.List(MemberBindBindings, NodeMappings.From, BaseBindNode.Choose)!;
+    public IList<BaseBindNode> Bindings => this.List(MemberBindBindings, NodeMappings.From, Choose)!;
 
     public static MemberBindNode Wrap(INode node, IGraph graph) => node switch
     {

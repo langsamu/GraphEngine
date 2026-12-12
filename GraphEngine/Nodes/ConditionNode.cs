@@ -4,9 +4,9 @@ namespace GraphEngine.Nodes;
 
 public partial class ConditionNode
 {
-    public override Linq.Expression LinqExpression => Type switch
+    public override Expression LinqExpression => Type switch
     {
-        TypeNode type => Linq.Expression.Condition(Test.LinqExpression, IfTrue.LinqExpression, IfFalse.LinqExpression, type.SystemType),
-        _ => Linq.Expression.Condition(Test.LinqExpression, IfTrue.LinqExpression, IfFalse.LinqExpression)
+        TypeNode type => Expression.Condition(Test.LinqExpression, IfTrue.LinqExpression, IfFalse.LinqExpression, type.SystemType),
+        _ => Expression.Condition(Test.LinqExpression, IfTrue.LinqExpression, IfFalse.LinqExpression)
     };
 }

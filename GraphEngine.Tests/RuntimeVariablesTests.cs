@@ -9,8 +9,8 @@ public class RuntimeVariablesTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.RuntimeVariables(
-                LinqExpression.Parameter(
+            Expression.RuntimeVariables(
+                Expression.Parameter(
                     typeof(object)));
 
         const string actual = @"

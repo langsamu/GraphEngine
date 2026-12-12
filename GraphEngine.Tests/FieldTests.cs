@@ -9,8 +9,8 @@ public class FieldTests : TestBase
     public void ExpressionName()
     {
         var expected =
-            LinqExpression.Field(
-                LinqExpression.Parameter(typeof(SampleClass)),
+            Expression.Field(
+                Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
         const string actual = @"
@@ -34,8 +34,8 @@ public class FieldTests : TestBase
     public void ExpressionTypeName()
     {
         var expected =
-            LinqExpression.Field(
-                LinqExpression.Parameter(typeof(SampleDerivedClass)),
+            Expression.Field(
+                Expression.Parameter(typeof(SampleDerivedClass)),
                 typeof(SampleClass),
                 nameof(SampleClass.InstanceField));
 
@@ -63,7 +63,7 @@ public class FieldTests : TestBase
     public void TypeName()
     {
         var expected =
-            LinqExpression.Field(
+            Expression.Field(
                 null,
                 typeof(SampleClass),
                 nameof(SampleClass.StaticField));

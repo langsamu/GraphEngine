@@ -8,7 +8,7 @@ public partial class LambdaNode : ExpressionNode
 
     public ExpressionNode Body
     {
-        get => this.Singular(LambdaBody, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(LambdaBody, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(LambdaBody, value);
     }

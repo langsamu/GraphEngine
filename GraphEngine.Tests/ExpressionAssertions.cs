@@ -2,11 +2,11 @@
 
 namespace GraphEngine.Tests;
 
-internal sealed class ExpressionAssertions(LinqExpression expression, AssertionChain chain) : ReferenceTypeAssertions<LinqExpression, ExpressionAssertions>(expression, chain)
+internal sealed class ExpressionAssertions(Expression expression, AssertionChain chain) : ReferenceTypeAssertions<Expression, ExpressionAssertions>(expression, chain)
 {
     protected override string Identifier => "expression";
 
-    internal AndConstraint<ExpressionAssertions> Be(LinqExpression expected, string because = "", params object[] becauseArgs)
+    internal AndConstraint<ExpressionAssertions> Be(Expression expected, string because = "", params object[] becauseArgs)
     {
         this.CurrentAssertionChain
             .BecauseOf(because, becauseArgs)

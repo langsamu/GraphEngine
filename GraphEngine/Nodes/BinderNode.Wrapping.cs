@@ -13,7 +13,7 @@ public abstract partial class BinderNode : TypedNode
         set => this.OverwriteNullable(BinderName, value);
     }
 
-    public ExpressionTypeNode? ExpressionType
+    public ExpressionTypeNode? ExpressionTypeNode
     {
         get => this.Singular(BinderExpressionType, ExpressionTypeNode.Wrap, throwWhenMore: true);
 
@@ -31,8 +31,8 @@ public abstract partial class BinderNode : TypedNode
 
         return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
         {
-            INode t when t.Equals(Vocabulary.InvokeMember) => InvokeMemberNode.Wrap(node, node.Graph),
-            INode t when t.Equals(Vocabulary.BinaryOperation) => BinaryOperationNode.Wrap(node, node.Graph),
+            INode t when t.Equals(InvokeMember) => InvokeMemberNode.Wrap(node, node.Graph),
+            INode t when t.Equals(BinaryOperation) => BinaryOperationNode.Wrap(node, node.Graph),
 
             null => throw new GraphEngineException($"type not found on node {node}"),
             var t => throw new GraphEngineException($"unknown binder type {t} on node {node}"),

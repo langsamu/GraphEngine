@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public partial class MemberInitNode
 {
-    public override Linq.Expression LinqExpression => Linq.Expression.MemberInit(
+    public override Expression LinqExpression => Expression.MemberInit(
         NewExpression.LinqNewExpression,
         from binding in Bindings select binding.LinqMemberBinding);
 }

@@ -15,21 +15,21 @@ public partial class TryNode : ExpressionNode
 
     public ExpressionNode Body
     {
-        get => this.Singular(TryBody, ExpressionNode.Choose, throwWhenMissing: true, throwWhenMore: true)!;
+        get => this.Singular(TryBody, Choose, throwWhenMissing: true, throwWhenMore: true)!;
 
         set => this.Overwrite(TryBody, value);
     }
 
     public ExpressionNode? Finally
     {
-        get => this.Singular(TryFinally, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(TryFinally, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(TryFinally, value);
     }
 
     public ExpressionNode? Fault
     {
-        get => this.Singular(TryFault, ExpressionNode.Choose, throwWhenMore: true);
+        get => this.Singular(TryFault, Choose, throwWhenMore: true);
 
         set => this.OverwriteNullable(TryFault, value);
     }

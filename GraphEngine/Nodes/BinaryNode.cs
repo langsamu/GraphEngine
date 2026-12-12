@@ -4,66 +4,66 @@ namespace GraphEngine.Nodes;
 
 public partial class BinaryNode
 {
-    public override Linq.Expression LinqExpression =>
-        Linq.Expression.MakeBinary(
-            ExpressionType.LinqExpressionType,
+    public override Expression LinqExpression =>
+        Expression.MakeBinary(
+            ExpressionTypeNode.LinqExpressionType,
             Left.LinqExpression,
             Right.LinqExpression,
             LiftToNull ?? false,
             Method?.ReflectionMethod,
             Conversion?.LinqLambda);
 
-    public static BinaryNode Create(GraphWrapperNode node, Linq.ExpressionType type)
+    public static BinaryNode Create(GraphWrapperNode node, ExpressionType type)
     {
         ArgumentNullException.ThrowIfNull(node);
 
         var binary = (node, type) switch
         {
             (node: GraphWrapperNode n, type:
-                Linq.ExpressionType.Add or
-                Linq.ExpressionType.AddAssign or
-                Linq.ExpressionType.AddAssignChecked or
-                Linq.ExpressionType.AddChecked or
-                Linq.ExpressionType.And or
-                Linq.ExpressionType.AndAlso or
-                Linq.ExpressionType.AndAssign or
-                Linq.ExpressionType.ArrayIndex or
-                Linq.ExpressionType.Assign or
-                Linq.ExpressionType.Coalesce or
-                Linq.ExpressionType.Divide or
-                Linq.ExpressionType.DivideAssign or
-                Linq.ExpressionType.Equal or
-                Linq.ExpressionType.ExclusiveOr or
-                Linq.ExpressionType.ExclusiveOrAssign or
-                Linq.ExpressionType.GreaterThan or
-                Linq.ExpressionType.GreaterThanOrEqual or
-                Linq.ExpressionType.LeftShift or
-                Linq.ExpressionType.LeftShiftAssign or
-                Linq.ExpressionType.LessThan or
-                Linq.ExpressionType.LessThanOrEqual or
-                Linq.ExpressionType.Modulo or
-                Linq.ExpressionType.ModuloAssign or
-                Linq.ExpressionType.Multiply or
-                Linq.ExpressionType.MultiplyAssign or
-                Linq.ExpressionType.MultiplyAssignChecked or
-                Linq.ExpressionType.MultiplyChecked or
-                Linq.ExpressionType.NotEqual or
-                Linq.ExpressionType.Or or
-                Linq.ExpressionType.OrAssign or
-                Linq.ExpressionType.OrElse or
-                Linq.ExpressionType.Power or
-                Linq.ExpressionType.PowerAssign or
-                Linq.ExpressionType.RightShift or
-                Linq.ExpressionType.RightShiftAssign or
-                Linq.ExpressionType.Subtract or
-                Linq.ExpressionType.SubtractAssign or
-                Linq.ExpressionType.SubtractAssignChecked or
-                Linq.ExpressionType.SubtractChecked) => Wrap(n, n.Graph),
+                ExpressionType.Add or
+                ExpressionType.AddAssign or
+                ExpressionType.AddAssignChecked or
+                ExpressionType.AddChecked or
+                ExpressionType.And or
+                ExpressionType.AndAlso or
+                ExpressionType.AndAssign or
+                ExpressionType.ArrayIndex or
+                ExpressionType.Assign or
+                ExpressionType.Coalesce or
+                ExpressionType.Divide or
+                ExpressionType.DivideAssign or
+                ExpressionType.Equal or
+                ExpressionType.ExclusiveOr or
+                ExpressionType.ExclusiveOrAssign or
+                ExpressionType.GreaterThan or
+                ExpressionType.GreaterThanOrEqual or
+                ExpressionType.LeftShift or
+                ExpressionType.LeftShiftAssign or
+                ExpressionType.LessThan or
+                ExpressionType.LessThanOrEqual or
+                ExpressionType.Modulo or
+                ExpressionType.ModuloAssign or
+                ExpressionType.Multiply or
+                ExpressionType.MultiplyAssign or
+                ExpressionType.MultiplyAssignChecked or
+                ExpressionType.MultiplyChecked or
+                ExpressionType.NotEqual or
+                ExpressionType.Or or
+                ExpressionType.OrAssign or
+                ExpressionType.OrElse or
+                ExpressionType.Power or
+                ExpressionType.PowerAssign or
+                ExpressionType.RightShift or
+                ExpressionType.RightShiftAssign or
+                ExpressionType.Subtract or
+                ExpressionType.SubtractAssign or
+                ExpressionType.SubtractAssignChecked or
+                ExpressionType.SubtractChecked) => Wrap(n, n.Graph),
 
             _ => throw new InvalidOperationException($"{type} is not binary"),
         };
 
-        binary.ExpressionType = ExpressionTypeNode.Create(type, node.Graph);
+        binary.ExpressionTypeNode = ExpressionTypeNode.Create(type, node.Graph);
 
         return binary;
     }

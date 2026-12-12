@@ -9,8 +9,8 @@ public class DebugInfoTests : TestBase
     public void Default()
     {
         var expected =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty),
                 1,
                 1,
@@ -38,8 +38,8 @@ public class DebugInfoTests : TestBase
     public void Language()
     {
         var expected =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty,
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a5")),
                 1,
@@ -69,8 +69,8 @@ public class DebugInfoTests : TestBase
     public void LanguageVendor()
     {
         var expected =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty,
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a5"),
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a6")),
@@ -102,8 +102,8 @@ public class DebugInfoTests : TestBase
     public void LanguageVendorType()
     {
         var expected =
-            LinqExpression.DebugInfo(
-                LinqExpression.SymbolDocument(
+            Expression.DebugInfo(
+                Expression.SymbolDocument(
                     string.Empty,
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a5"),
                     new Guid("61eac4f1-bb04-4197-a7bd-eb5749f343a6"),
