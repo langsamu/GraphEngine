@@ -16,7 +16,7 @@ internal static class LocalValueMappings
             throw new InvalidOperationException($"{node} is not literal node");
         }
 
-        if (!int.TryParse(((ILiteralNode)node).Value, out var i))
+        if (!int.TryParse(((ILiteralNode)node).Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var i))
         {
             throw new InvalidOperationException($"{node} is not valid int");
         }

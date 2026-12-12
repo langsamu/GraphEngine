@@ -15,7 +15,7 @@ public static class Extensions
             int number => graph.CreateLiteralNode(number.ToString(CultureInfo.InvariantCulture), UriFactory.Create(XmlSpecsHelper.XmlSchemaDataTypeInt)),
             Guid guid => graph.CreateUriNode(new Uri($"urn:uuid:{guid}")),
             bool bit => new BooleanNode(bit),
-            _ => graph.CreateLiteralNode(value.ToString())
+            _ => graph.CreateLiteralNode(Convert.ToString(value, CultureInfo.InvariantCulture)!)
         };
 
     internal static IEnumerable<Expression> LinqExpressions(this IEnumerable<ExpressionNode> expressions) =>
