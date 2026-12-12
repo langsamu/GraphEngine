@@ -167,12 +167,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
 
         constant.Value = node.Value;
 
-        if (node.Value is null)
-        {
-            throw new NotSupportedException("Null constants are not supported.");
-        }
-
-        if (node.Type != node.Value.GetType())
+        if (node.Type != node.Value?.GetType())
         {
             constant.Type = VisitType(node.Type);
         }

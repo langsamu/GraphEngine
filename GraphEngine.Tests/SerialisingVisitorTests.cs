@@ -933,6 +933,18 @@ public class SerialisingVisitorTests
         ShouldRoundrip(expression);
     }
 
+    [TestMethod]
+    public void NullConstant()
+    {
+        ShouldRoundrip(Expression.Constant(null));
+    }
+
+    [TestMethod]
+    public void NullConstantWithType()
+    {
+        ShouldRoundrip(Expression.Constant(null, typeof(string)));
+    }
+
     private static void ShouldRoundrip(Expression original)
     {
         using var g = new GraphEngine.Graph();
