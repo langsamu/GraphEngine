@@ -29,7 +29,7 @@ public abstract partial class BinderNode : TypedNode
             return null;
         }
 
-        return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
+        return Wrap(node, node.Graph).RdfType switch
         {
             INode t when t.Equals(InvokeMember) => InvokeMemberNode.Wrap(node, node.Graph),
             INode t when t.Equals(BinaryOperation) => BinaryOperationNode.Wrap(node, node.Graph),

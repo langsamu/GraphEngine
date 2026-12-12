@@ -13,7 +13,7 @@ public partial class BindNode : BaseBindNode
         set => this.Overwrite(BindExpression, value);
     }
 
-    public static BindNode Wrap(INode node, IGraph graph) => node switch
+    public static new BindNode Wrap(INode node, IGraph graph) => node switch
     {
         BindNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

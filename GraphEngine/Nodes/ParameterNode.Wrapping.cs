@@ -20,7 +20,7 @@ public partial class ParameterNode : ExpressionNode
         set => this.OverwriteNullable(ParameterName, value);
     }
 
-    public static ParameterNode Wrap(INode node, IGraph graph) => node switch
+    public static new ParameterNode Wrap(INode node, IGraph graph) => node switch
     {
         ParameterNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

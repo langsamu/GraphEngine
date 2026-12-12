@@ -8,7 +8,7 @@ public partial class RuntimeVariablesNode : ExpressionNode
 
     public IList<ParameterNode> Variables => this.List(RuntimeVariablesVariables, NodeMappings.From, ParameterNode.Wrap)!;
 
-    public static RuntimeVariablesNode Wrap(INode node, IGraph graph) => node switch
+    public static new RuntimeVariablesNode Wrap(INode node, IGraph graph) => node switch
     {
         RuntimeVariablesNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

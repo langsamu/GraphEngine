@@ -38,7 +38,7 @@ public partial class CallNode : ExpressionNode
 
     public IList<TypeNode> TypeArguments => this.List(CallTypeArguments, NodeMappings.From, TypeNode.Wrap)!;
 
-    public static CallNode Wrap(INode node, IGraph graph) => node switch
+    public static new CallNode Wrap(INode node, IGraph graph) => node switch
     {
         CallNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

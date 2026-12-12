@@ -8,7 +8,7 @@ public partial class MemberBindNode : BaseBindNode
 
     public IList<BaseBindNode> Bindings => this.List(MemberBindBindings, NodeMappings.From, Choose)!;
 
-    public static MemberBindNode Wrap(INode node, IGraph graph) => node switch
+    public static new MemberBindNode Wrap(INode node, IGraph graph) => node switch
     {
         MemberBindNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

@@ -48,7 +48,7 @@ public partial class BinaryNode : ExpressionNode
         set => this.OverwriteNullable(BinaryConversion, value);
     }
 
-    public static BinaryNode Wrap(INode node, IGraph graph) => node switch
+    public static new BinaryNode Wrap(INode node, IGraph graph) => node switch
     {
         BinaryNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

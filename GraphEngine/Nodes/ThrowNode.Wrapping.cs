@@ -20,7 +20,7 @@ public partial class ThrowNode : ExpressionNode
         set => this.OverwriteNullable(ThrowType, value);
     }
 
-    public static ThrowNode Wrap(INode node, IGraph graph) => node switch
+    public static new ThrowNode Wrap(INode node, IGraph graph) => node switch
     {
         ThrowNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

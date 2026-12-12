@@ -22,7 +22,7 @@ public partial class DynamicNode : ExpressionNode
 
     public IList<ExpressionNode> Arguments => this.List(DynamicArguments, NodeMappings.From, Choose)!;
 
-    public static DynamicNode Wrap(INode node, IGraph graph) => node switch
+    public static new DynamicNode Wrap(INode node, IGraph graph) => node switch
     {
         DynamicNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

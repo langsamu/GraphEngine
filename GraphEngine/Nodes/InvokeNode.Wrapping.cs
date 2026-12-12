@@ -15,7 +15,7 @@ public partial class InvokeNode : ExpressionNode
 
     public IList<ExpressionNode> Arguments => this.List(InvokeArguments, NodeMappings.From, Choose)!;
 
-    public static InvokeNode Wrap(INode node, IGraph graph) => node switch
+    public static new InvokeNode Wrap(INode node, IGraph graph) => node switch
     {
         InvokeNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

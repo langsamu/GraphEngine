@@ -15,7 +15,7 @@ public partial class ArrayAccessNode : ExpressionNode
 
     public IList<ExpressionNode> Indexes => this.List(ArrayAccessIndexes, NodeMappings.From, Choose)!;
 
-    public static ArrayAccessNode Wrap(INode node, IGraph graph) => node switch
+    public static new ArrayAccessNode Wrap(INode node, IGraph graph) => node switch
     {
         ArrayAccessNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

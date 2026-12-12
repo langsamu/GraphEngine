@@ -17,7 +17,7 @@ public partial class BlockNode : ExpressionNode
 
     public IList<ParameterNode> Variables => this.List(BlockVariables, NodeMappings.From, ParameterNode.Wrap)!;
 
-    public static BlockNode Wrap(INode node, IGraph graph) => node switch
+    public static new BlockNode Wrap(INode node, IGraph graph) => node switch
     {
         BlockNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

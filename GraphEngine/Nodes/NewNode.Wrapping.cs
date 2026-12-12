@@ -15,7 +15,7 @@ public partial class NewNode : ExpressionNode
         set => this.Overwrite(NewType, value);
     }
 
-    internal static NewNode Wrap(INode node, IGraph graph) => node switch
+    internal static new NewNode Wrap(INode node, IGraph graph) => node switch
     {
         NewNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

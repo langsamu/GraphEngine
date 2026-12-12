@@ -27,7 +27,7 @@ public partial class TypeBinaryNode : ExpressionNode
         set => this.Overwrite(TypeBinaryType, value);
     }
 
-    public static TypeBinaryNode Wrap(INode node, IGraph graph) => node switch
+    public static new TypeBinaryNode Wrap(INode node, IGraph graph) => node switch
     {
         TypeBinaryNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

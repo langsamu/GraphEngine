@@ -6,7 +6,7 @@ public partial class EmptyNode : ExpressionNode
 {
     protected EmptyNode(INode node, IGraph graph) : base(node, graph, Empty) { }
 
-    public static EmptyNode Wrap(INode node, IGraph graph) => node switch
+    public static new EmptyNode Wrap(INode node, IGraph graph) => node switch
     {
         EmptyNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

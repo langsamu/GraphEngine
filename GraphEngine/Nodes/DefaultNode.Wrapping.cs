@@ -13,7 +13,7 @@ public partial class DefaultNode : ExpressionNode
         set => this.Overwrite(DefaultType, value);
     }
 
-    public static DefaultNode Wrap(INode node, IGraph graph) => node switch
+    public static new DefaultNode Wrap(INode node, IGraph graph) => node switch
     {
         DefaultNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

@@ -36,7 +36,7 @@ public partial class TryNode : ExpressionNode
 
     public IList<CatchNode> Handlers => this.List(TryHandlers, NodeMappings.From, CatchNode.Wrap)!;
 
-    public static TryNode Wrap(INode node, IGraph graph) => node switch
+    public static new TryNode Wrap(INode node, IGraph graph) => node switch
     {
         TryNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

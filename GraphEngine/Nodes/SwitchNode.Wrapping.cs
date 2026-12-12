@@ -36,7 +36,7 @@ public partial class SwitchNode : ExpressionNode
 
     public IList<CaseNode> Cases => this.List(SwitchCases, NodeMappings.From, CaseNode.Wrap)!;
 
-    public static SwitchNode Wrap(INode node, IGraph graph) => node switch
+    public static new SwitchNode Wrap(INode node, IGraph graph) => node switch
     {
         SwitchNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

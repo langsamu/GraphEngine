@@ -34,7 +34,7 @@ public partial class UnaryNode : ExpressionNode
         set => this.OverwriteNullable(UnaryMethod, value);
     }
 
-    public static UnaryNode Wrap(INode node, IGraph graph) => node switch
+    public static new UnaryNode Wrap(INode node, IGraph graph) => node switch
     {
         UnaryNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

@@ -20,7 +20,7 @@ public abstract partial class BaseBindNode : TypedNode
             return null;
         }
 
-        return node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
+        return Wrap(node, node.Graph).RdfType switch
         {
             INode t when t.Equals(Bind) => BindNode.Wrap(node, node.Graph),
             INode t when t.Equals(ListBind) => ListBindNode.Wrap(node, node.Graph),

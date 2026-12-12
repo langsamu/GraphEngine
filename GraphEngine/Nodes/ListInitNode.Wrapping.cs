@@ -15,7 +15,7 @@ public partial class ListInitNode : ExpressionNode
 
     public IList<ElementInitNode> Initializers => this.List(ListInitInitializers, NodeMappings.From, ElementInitNode.Wrap)!;
 
-    public static ListInitNode Wrap(INode node, IGraph graph) => node switch
+    public static new ListInitNode Wrap(INode node, IGraph graph) => node switch
     {
         ListInitNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

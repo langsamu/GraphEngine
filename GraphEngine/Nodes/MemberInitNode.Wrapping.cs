@@ -15,7 +15,7 @@ public partial class MemberInitNode : ExpressionNode
 
     public IList<BaseBindNode> Bindings => this.List(MemberInitBindings, NodeMappings.From, BaseBindNode.Choose)!;
 
-    public static MemberInitNode Wrap(INode node, IGraph graph) => node switch
+    public static new MemberInitNode Wrap(INode node, IGraph graph) => node switch
     {
         MemberInitNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

@@ -20,7 +20,7 @@ public partial class LabelNode : ExpressionNode
         set => this.OverwriteNullable(LabelDefaultValue, value);
     }
 
-    public static LabelNode Wrap(INode node, IGraph graph) => node switch
+    public static new LabelNode Wrap(INode node, IGraph graph) => node switch
     {
         LabelNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

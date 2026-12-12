@@ -15,7 +15,7 @@ public partial class LambdaNode : ExpressionNode
 
     public IList<ParameterNode> Parameters => this.List(LambdaParameters, NodeMappings.From, ParameterNode.Wrap)!;
 
-    internal static LambdaNode Wrap(INode node, IGraph graph) => node switch
+    internal static new LambdaNode Wrap(INode node, IGraph graph) => node switch
     {
         LambdaNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

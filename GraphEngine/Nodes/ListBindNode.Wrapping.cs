@@ -8,7 +8,7 @@ public partial class ListBindNode : BaseBindNode
 
     public IList<ElementInitNode> Initializers => this.List(ListBindInitializers, NodeMappings.From, ElementInitNode.Wrap)!;
 
-    public static ListBindNode Wrap(INode node, IGraph graph) => node switch
+    public static new ListBindNode Wrap(INode node, IGraph graph) => node switch
     {
         ListBindNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

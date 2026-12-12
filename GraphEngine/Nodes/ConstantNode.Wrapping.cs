@@ -20,7 +20,7 @@ public partial class ConstantNode : ExpressionNode
         set => this.OverwriteNullable(ConstantType, value);
     }
 
-    public static ConstantNode Wrap(INode node, IGraph graph) => node switch
+    public static new ConstantNode Wrap(INode node, IGraph graph) => node switch
     {
         ConstantNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

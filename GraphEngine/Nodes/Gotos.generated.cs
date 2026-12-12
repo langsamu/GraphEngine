@@ -8,7 +8,7 @@ public class GotoNode : BaseGotoNode
 
     protected override GotoExpressionKind Kind => GotoExpressionKind.Goto;
 
-    public static GotoNode Wrap(INode node, IGraph graph) => node switch
+    public static new GotoNode Wrap(INode node, IGraph graph) => node switch
     {
         GotoNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)
@@ -21,7 +21,7 @@ public class ReturnNode : BaseGotoNode
 
     protected override GotoExpressionKind Kind => GotoExpressionKind.Return;
 
-    public static ReturnNode Wrap(INode node, IGraph graph) => node switch
+    public static new ReturnNode Wrap(INode node, IGraph graph) => node switch
     {
         ReturnNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)
@@ -34,7 +34,7 @@ public class BreakNode : BaseGotoNode
 
     protected override GotoExpressionKind Kind => GotoExpressionKind.Break;
 
-    public static BreakNode Wrap(INode node, IGraph graph) => node switch
+    public static new BreakNode Wrap(INode node, IGraph graph) => node switch
     {
         BreakNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)
@@ -47,7 +47,7 @@ public class ContinueNode : BaseGotoNode
 
     protected override GotoExpressionKind Kind => GotoExpressionKind.Continue;
 
-    public static ContinueNode Wrap(INode node, IGraph graph) => node switch
+    public static new ContinueNode Wrap(INode node, IGraph graph) => node switch
     {
         ContinueNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

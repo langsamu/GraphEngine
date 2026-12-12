@@ -6,7 +6,7 @@ public partial class NewArrayInitNode : NewArrayNode
 {
     protected NewArrayInitNode(INode node, IGraph graph) : base(node, graph, NewArrayInit) { }
 
-    public static NewArrayInitNode Wrap(INode node, IGraph graph) => node switch
+    public static new NewArrayInitNode Wrap(INode node, IGraph graph) => node switch
     {
         NewArrayInitNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

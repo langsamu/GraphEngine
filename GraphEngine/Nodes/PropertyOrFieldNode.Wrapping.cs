@@ -6,7 +6,7 @@ public partial class PropertyOrFieldNode : MemberAccessNode
 {
     protected PropertyOrFieldNode(INode node, IGraph graph) : base(node, graph, PropertyOrField) { }
 
-    public static PropertyOrFieldNode Wrap(INode node, IGraph graph) => node switch
+    public static new PropertyOrFieldNode Wrap(INode node, IGraph graph) => node switch
     {
         PropertyOrFieldNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

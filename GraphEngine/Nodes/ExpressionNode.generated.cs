@@ -4,7 +4,7 @@ namespace GraphEngine.Nodes;
 
 public abstract partial class ExpressionNode
 {
-    private static ExpressionNode ChooseResource(GraphWrapperNode node) => node.Singular(Vocabulary.RdfType, ValueMappings.AsIs) switch
+    private static ExpressionNode ChooseResource(GraphWrapperNode node) => Wrap(node, node.Graph).RdfType switch
     {
         INode t when t.Equals(ArrayAccess) => ArrayAccessNode.Wrap(node, node.Graph),
         INode t when t.Equals(ArrayIndex) => ArrayIndexNode.Wrap(node, node.Graph),
@@ -48,6 +48,6 @@ public abstract partial class ExpressionNode
         INode t when t.Equals(Unary) => UnaryNode.Wrap(node, node.Graph),
         INode t when t.Equals(Variable) => VariableNode.Wrap(node, node.Graph),
 
-        _ => throw new GraphEngineException($"unknown type {node.Singular(Vocabulary.RdfType, ValueMappings.AsIs)} on node {node}")
+        _ => throw new GraphEngineException($"unknown type {Wrap(node, node.Graph).RdfType} on node {node}")
     };
 }

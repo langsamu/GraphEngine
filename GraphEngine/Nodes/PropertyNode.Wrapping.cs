@@ -8,7 +8,7 @@ public partial class PropertyNode : MemberAccessNode
 
     public IList<ExpressionNode> Arguments => this.List(PropertyArguments, NodeMappings.From, Choose)!;
 
-    public static PropertyNode Wrap(INode node, IGraph graph) => node switch
+    public static new PropertyNode Wrap(INode node, IGraph graph) => node switch
     {
         PropertyNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

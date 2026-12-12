@@ -27,7 +27,7 @@ public partial class LoopNode : ExpressionNode
         set => this.OverwriteNullable(LoopContinue, value);
     }
 
-    public static LoopNode Wrap(INode node, IGraph graph) => node switch
+    public static new LoopNode Wrap(INode node, IGraph graph) => node switch
     {
         LoopNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

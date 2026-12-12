@@ -41,7 +41,7 @@ public partial class DebugInfoNode : ExpressionNode
         set => this.Overwrite(DebugInfoEndColumn, value);
     }
 
-    public static DebugInfoNode Wrap(INode node, IGraph graph) => node switch
+    public static new DebugInfoNode Wrap(INode node, IGraph graph) => node switch
     {
         DebugInfoNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

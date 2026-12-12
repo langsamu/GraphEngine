@@ -22,7 +22,7 @@ public partial class ArrayIndexNode : ExpressionNode
 
     public IList<ExpressionNode> Indexes => this.List(ArrayIndexIndexes, NodeMappings.From, Choose)!;
 
-    public static ArrayIndexNode Wrap(INode node, IGraph graph) => node switch
+    public static new ArrayIndexNode Wrap(INode node, IGraph graph) => node switch
     {
         ArrayIndexNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)

@@ -34,7 +34,7 @@ public partial class ConditionNode : ExpressionNode
         set => this.OverwriteNullable(ConditionType, value);
     }
 
-    public static ConditionNode Wrap(INode node, IGraph graph) => node switch
+    public static new ConditionNode Wrap(INode node, IGraph graph) => node switch
     {
         ConditionNode { Graph: var nodeGraph } wrapper when ReferenceEquals(nodeGraph, graph) => wrapper,
         _ => new(node, graph)
