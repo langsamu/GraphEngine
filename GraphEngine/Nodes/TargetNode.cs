@@ -4,24 +4,19 @@ namespace GraphEngine.Nodes;
 
 public partial class TargetNode
 {
-    private static readonly Dictionary<INode, Linq.LabelTarget> Cache = [];
+    /// <summary>
+    /// Holds the <see cref="Linq.LabelTarget"/> created for each target node, per graph, so that the same node in the same graph always gives the same label target and different graphs never share one.
+    /// The graph is a weak key, so the entries of a graph are released together with it.
+    /// </summary>
+    private static readonly ConditionalWeakTable<IGraph, ConcurrentDictionary<INode, Linq.LabelTarget>> Cache = [];
 
-    public Linq.LabelTarget LinqTarget
+    public Linq.LabelTarget LinqTarget => Cache.GetValue(Graph, _ => []).GetOrAdd(this, Create, this);
+
+    private static Linq.LabelTarget Create(INode _, TargetNode node) => node switch
     {
-        get
-        {
-            if (!Cache.TryGetValue(this, out var label))
-            {
-                Cache[this] = label = this switch
-                {
-                    { Type: not null, Name: not null } => Linq.Expression.Label(Type.SystemType, Name),
-                    { Type: not null } => Linq.Expression.Label(Type.SystemType),
-                    { Name: not null } => Linq.Expression.Label(Name),
-                    _ => Linq.Expression.Label()
-                };
-            }
-
-            return label;
-        }
-    }
+        { Type.SystemType: { } type, Name: { } name } => Linq.Expression.Label(type, name),
+        { Type.SystemType: { } type } => Linq.Expression.Label(type),
+        { Name: { } name } => Linq.Expression.Label(name),
+        _ => Linq.Expression.Label()
+    };
 }

@@ -2,6 +2,7 @@
 
 global using GraphEngine.Nodes;
 global using Microsoft.CSharp.RuntimeBinder;
+global using System.Collections.Concurrent;
 global using System.Dynamic;
 global using System.Globalization;
 global using System.Reflection;
