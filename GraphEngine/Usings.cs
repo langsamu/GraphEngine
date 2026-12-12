@@ -1,5 +1,6 @@
 // MIT License, Copyright 2020 Samu Lang
 
+global using GraphEngine.Nodes;
 global using Microsoft.CSharp.RuntimeBinder;
 global using System.Dynamic;
 global using System.Globalization;

@@ -51,29 +51,29 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         if (node.NodeType == Linq.ExpressionType.ArrayIndex)
         {
-            var arrayIndex = ArrayIndex.Wrap(Current, Current.Graph);
+            var arrayIndex = ArrayIndexNode.Wrap(Current, Current.Graph);
 
             arrayIndex.Array = VisitCacheParse(node.Left);
             arrayIndex.Index = VisitCacheParse(node.Right);
         }
         else
         {
-            Binary binary;
+            BinaryNode binary;
 
             if (node.IsReferenceComparison())
             {
                 if (node.NodeType == Linq.ExpressionType.Equal)
                 {
-                    binary = ReferenceEqual.Wrap(Current, Current.Graph);
+                    binary = ReferenceEqualNode.Wrap(Current, Current.Graph);
                 }
                 else
                 {
-                    binary = ReferenceNotEqual.Wrap(Current, Current.Graph);
+                    binary = ReferenceNotEqualNode.Wrap(Current, Current.Graph);
                 }
             }
             else
             {
-                binary = Binary.Create(Current, node.NodeType);
+                binary = BinaryNode.Create(Current, node.NodeType);
 
                 if (node.Method is MethodInfo method)
                 {
@@ -82,7 +82,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
                 if (node.Conversion is Linq.LambdaExpression lambda)
                 {
-                    binary.Conversion = Lambda.Wrap(VisitCache(lambda), Current.Graph);
+                    binary.Conversion = LambdaNode.Wrap(VisitCache(lambda), Current.Graph);
                 }
 
                 if (node.IsLiftedToNull)
@@ -102,7 +102,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var block = Block.Wrap(Current, Current.Graph);
+        var block = BlockNode.Wrap(Current, Current.Graph);
 
         if (!Extensions.AreEquivalent(node.Type, node.Expressions.Last().Type))
         {
@@ -111,7 +111,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         foreach (var variable in node.Variables)
         {
-            block.Variables.Add(Parameter.Wrap(VisitCache(variable), Current.Graph));
+            block.Variables.Add(ParameterNode.Wrap(VisitCache(variable), Current.Graph));
         }
 
         foreach (var blockExpression in node.Expressions)
@@ -126,24 +126,24 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        Condition condition;
+        ConditionNode condition;
 
         if (node.Type == typeof(void))
         {
             if (node.IfFalse is Linq.DefaultExpression defaultExpression && defaultExpression.Type == typeof(void))
             {
-                condition = IfThen.Wrap(Current, Current.Graph);
+                condition = IfThenNode.Wrap(Current, Current.Graph);
             }
             else
             {
-                condition = IfThenElse.Wrap(Current, Current.Graph);
+                condition = IfThenElseNode.Wrap(Current, Current.Graph);
 
                 condition.IfFalse = VisitCacheParse(node.IfFalse);
             }
         }
         else
         {
-            condition = Condition.Wrap(Current, Current.Graph);
+            condition = ConditionNode.Wrap(Current, Current.Graph);
 
             condition.IfFalse = VisitCacheParse(node.IfFalse);
 
@@ -163,7 +163,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var constant = Constant.Wrap(Current, Current.Graph);
+        var constant = ConstantNode.Wrap(Current, Current.Graph);
 
         constant.Value = node.Value;
 
@@ -186,8 +186,8 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         var debugInfo = node.IsClear switch
         {
-            true => ClearDebugInfo.Wrap(Current, Current.Graph),
-            false => DebugInfo.Wrap(Current, Current.Graph),
+            true => ClearDebugInfoNode.Wrap(Current, Current.Graph),
+            false => DebugInfoNode.Wrap(Current, Current.Graph),
         };
 
         debugInfo.Document = VisitSymbolDocument(node.Document);
@@ -205,11 +205,11 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         if (node.Type == typeof(void))
         {
-            _ = Empty.Wrap(Current, Current.Graph);
+            _ = EmptyNode.Wrap(Current, Current.Graph);
         }
         else
         {
-            var defaultExpression = Default.Wrap(Current, Current.Graph);
+            var defaultExpression = DefaultNode.Wrap(Current, Current.Graph);
 
             defaultExpression.Type = VisitType(node.Type);
         }
@@ -221,7 +221,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var dynamicNode = Dynamic.Wrap(Current, Current.Graph);
+        var dynamicNode = DynamicNode.Wrap(Current, Current.Graph);
 
         dynamicNode.Binder = VisitBinder(node.Binder);
         dynamicNode.ReturnType = VisitType(node.Type);
@@ -240,7 +240,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         using (Wrap(node))
         {
-            var elementInit = ElementInit.Wrap(Current, Current.Graph);
+            var elementInit = ElementInitNode.Wrap(Current, Current.Graph);
 
             elementInit.AddMethod = VisitMethod(node.AddMethod);
 
@@ -267,9 +267,9 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var @goto = BaseGoto.Create(Current, node.Kind);
+        var @goto = BaseGotoNode.Create(Current, node.Kind);
 
-        @goto.Target = Target.Wrap(this[VisitLabelTarget(node.Target)!], Current.Graph);
+        @goto.Target = TargetNode.Wrap(this[VisitLabelTarget(node.Target)!], Current.Graph);
 
         if (node.Value is not null)
         {
@@ -290,7 +290,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         if (node.Indexer is not null)
         {
-            var property = Property.Wrap(Current, Current.Graph);
+            var property = PropertyNode.Wrap(Current, Current.Graph);
 
             property.Expression = node.Object is null ? null : VisitCacheParse(node.Object);
             property.Name = node.Indexer.Name;
@@ -307,7 +307,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
                 throw new NotSupportedException("Array access without an array is not supported.");
             }
 
-            var arrayAccess = ArrayAccess.Wrap(Current, Current.Graph);
+            var arrayAccess = ArrayAccessNode.Wrap(Current, Current.Graph);
 
             arrayAccess.Array = VisitCacheParse(node.Object);
 
@@ -329,7 +329,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         using (Wrap(node))
         {
-            var target = Target.Wrap(Current, Current.Graph);
+            var target = TargetNode.Wrap(Current, Current.Graph);
 
             if (node.Type != typeof(void))
             {
@@ -349,13 +349,13 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var listInit = ListInit.Wrap(Current, Current.Graph);
+        var listInit = ListInitNode.Wrap(Current, Current.Graph);
 
-        listInit.NewExpression = New.Wrap(VisitCache(node.NewExpression), Current.Graph);
+        listInit.NewExpression = NewNode.Wrap(VisitCache(node.NewExpression), Current.Graph);
 
         foreach (var initializer in node.Initializers)
         {
-            listInit.Initializers.Add(ElementInit.Wrap(this[VisitElementInit(initializer)], Current.Graph));
+            listInit.Initializers.Add(ElementInitNode.Wrap(this[VisitElementInit(initializer)], Current.Graph));
         }
 
         return node;
@@ -365,13 +365,13 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var lambda = Lambda.Wrap(Current, Current.Graph);
+        var lambda = LambdaNode.Wrap(Current, Current.Graph);
 
         lambda.Body = VisitCacheParse(node.Body);
 
         foreach (var parameter in node.Parameters)
         {
-            lambda.Parameters.Add(Parameter.Wrap(VisitCache(parameter), Current.Graph));
+            lambda.Parameters.Add(ParameterNode.Wrap(VisitCache(parameter), Current.Graph));
         }
 
         return node;
@@ -381,18 +381,18 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var loop = Loop.Wrap(Current, Current.Graph);
+        var loop = LoopNode.Wrap(Current, Current.Graph);
 
         loop.Body = VisitCacheParse(node.Body);
 
         if (node.ContinueLabel is not null)
         {
-            loop.Continue = Target.Wrap(this[VisitLabelTarget(node.ContinueLabel)!], Current.Graph);
+            loop.Continue = TargetNode.Wrap(this[VisitLabelTarget(node.ContinueLabel)!], Current.Graph);
         }
 
         if (node.BreakLabel is not null)
         {
-            loop.Break = Target.Wrap(this[VisitLabelTarget(node.BreakLabel)!], Current.Graph);
+            loop.Break = TargetNode.Wrap(this[VisitLabelTarget(node.BreakLabel)!], Current.Graph);
         }
 
         return node;
@@ -404,8 +404,8 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         var memberAccess = node.Member.MemberType switch
         {
-            MemberTypes.Field => Field.Wrap(Current, Current.Graph) as MemberAccess,
-            MemberTypes.Property => Property.Wrap(Current, Current.Graph) as MemberAccess,
+            MemberTypes.Field => FieldNode.Wrap(Current, Current.Graph) as MemberAccessNode,
+            MemberTypes.Property => PropertyNode.Wrap(Current, Current.Graph) as MemberAccessNode,
             var mt => throw new GraphEngineException($"unknown member type {mt}")
         };
 
@@ -433,7 +433,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var bind = Bind.Wrap(Current, Current.Graph);
+        var bind = BindNode.Wrap(Current, Current.Graph);
 
         bind.Member = VisitMember(node.Member);
         bind.Expression = VisitCacheParse(node.Expression);
@@ -459,13 +459,13 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var memberInit = MemberInit.Wrap(Current, Current.Graph);
+        var memberInit = MemberInitNode.Wrap(Current, Current.Graph);
 
-        memberInit.NewExpression = New.Wrap(VisitCache(node.NewExpression), Current.Graph);
+        memberInit.NewExpression = NewNode.Wrap(VisitCache(node.NewExpression), Current.Graph);
 
         foreach (var binding in node.Bindings)
         {
-            memberInit.Bindings.Add(BaseBind.Create(this[VisitMemberBinding(binding)], binding.BindingType));
+            memberInit.Bindings.Add(BaseBindNode.Create(this[VisitMemberBinding(binding)], binding.BindingType));
         }
 
         return node;
@@ -475,13 +475,13 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var listBinding = ListBind.Wrap(Current, Current.Graph);
+        var listBinding = ListBindNode.Wrap(Current, Current.Graph);
 
         listBinding.Member = VisitMember(node.Member);
 
         foreach (var item in node.Initializers)
         {
-            listBinding.Initializers.Add(ElementInit.Wrap(this[VisitElementInit(item)], Current.Graph));
+            listBinding.Initializers.Add(ElementInitNode.Wrap(this[VisitElementInit(item)], Current.Graph));
         }
 
         return node;
@@ -491,13 +491,13 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var memberBinding = MemberBind.Wrap(Current, Current.Graph);
+        var memberBinding = MemberBindNode.Wrap(Current, Current.Graph);
 
         memberBinding.Member = VisitMember(node.Member);
 
         foreach (var binding in node.Bindings)
         {
-            memberBinding.Bindings.Add(BaseBind.Create(this[VisitMemberBinding(binding)], binding.BindingType));
+            memberBinding.Bindings.Add(BaseBindNode.Create(this[VisitMemberBinding(binding)], binding.BindingType));
         }
 
         return node;
@@ -507,7 +507,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var call = Call.Wrap(Current, Current.Graph);
+        var call = CallNode.Wrap(Current, Current.Graph);
 
         call.Method = VisitMethod(node.Method);
 
@@ -528,7 +528,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var newExpression = New.Wrap(Current, Current.Graph);
+        var newExpression = NewNode.Wrap(Current, Current.Graph);
 
         newExpression.Type = VisitType(node.Type);
 
@@ -539,14 +539,14 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        NewArray newArray;
+        NewArrayNode newArray;
         if (node.NodeType == Linq.ExpressionType.NewArrayBounds)
         {
-            newArray = NewArrayBounds.Wrap(Current, Current.Graph);
+            newArray = NewArrayBoundsNode.Wrap(Current, Current.Graph);
         }
         else
         {
-            newArray = NewArrayInit.Wrap(Current, Current.Graph);
+            newArray = NewArrayInitNode.Wrap(Current, Current.Graph);
         }
 
         var elementType = node.Type.GetElementType();
@@ -569,7 +569,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var parameter = Parameter.Wrap(Current, Current.Graph);
+        var parameter = ParameterNode.Wrap(Current, Current.Graph);
 
         parameter.Type = VisitType(node.Type);
 
@@ -585,11 +585,11 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var runtimeVariables = RuntimeVariables.Wrap(Current, Current.Graph);
+        var runtimeVariables = RuntimeVariablesNode.Wrap(Current, Current.Graph);
 
         foreach (var variable in node.Variables)
         {
-            runtimeVariables.Variables.Add(Parameter.Wrap(VisitCache(variable), Current.Graph));
+            runtimeVariables.Variables.Add(ParameterNode.Wrap(VisitCache(variable), Current.Graph));
         }
 
         return node;
@@ -599,7 +599,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
     {
         ArgumentNullException.ThrowIfNull(node);
 
-        var typeBinary = TypeBinary.Wrap(Current, Current.Graph);
+        var typeBinary = TypeBinaryNode.Wrap(Current, Current.Graph);
 
         typeBinary.ExpressionType = VisitExpressionType(node.NodeType);
         typeBinary.Expression = VisitCacheParse(node.Expression);
@@ -616,24 +616,24 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         {
             if (node.Operand is null && node.Type == typeof(void))
             {
-                _ = Rethrow.Wrap(Current, Current.Graph);
+                _ = RethrowNode.Wrap(Current, Current.Graph);
             }
 
-            var @throw = Throw.Wrap(Current, Current.Graph);
+            var @throw = ThrowNode.Wrap(Current, Current.Graph);
 
             if (node.Operand is Linq.Expression value)
             {
                 @throw.Value = VisitCacheParse(value);
             }
 
-            if (node.Type is System.Type type)
+            if (node.Type is Type type)
             {
                 @throw.Type = VisitType(type);
             }
         }
         else
         {
-            var unary = Unary.Create(Current, node.NodeType);
+            var unary = UnaryNode.Create(Current, node.NodeType);
 
             unary.Type = VisitType(node.Type);
 
@@ -648,49 +648,49 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         return node;
     }
 
-    private Expression VisitCacheParse(Linq.Expression node) => Expression.Choose(VisitCache(node))!;
+    private ExpressionNode VisitCacheParse(Linq.Expression node) => ExpressionNode.Choose(VisitCache(node))!;
 
     private GraphWrapperNode VisitCache(Linq.Expression node) => this[Visit(node)!];
 
-    private ArgumentInfo VisitArgumentInfo(string argument)
+    private ArgumentInfoNode VisitArgumentInfo(string argument)
     {
         using (Wrap(argument))
         {
-            return ArgumentInfo.Wrap(Current, Current.Graph);
+            return ArgumentInfoNode.Wrap(Current, Current.Graph);
         }
     }
 
-    private Binder VisitBinder(CallSiteBinder callSiteBinder)
+    private BinderNode VisitBinder(CallSiteBinder callSiteBinder)
     {
         using (Wrap(callSiteBinder))
         {
             switch (callSiteBinder)
             {
                 case InvokeMemberBinder invokeMember:
-                    var invokeMemberBinder = InvokeMember.Wrap(Current, Current.Graph);
+                    var invokeMemberBinder = InvokeMemberNode.Wrap(Current, Current.Graph);
 
                     invokeMemberBinder.Name = invokeMember.Name;
 
                     // Object member is invoked on
-                    invokeMemberBinder.Arguments.Add(ArgumentInfo.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
+                    invokeMemberBinder.Arguments.Add(ArgumentInfoNode.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
 
                     foreach (var argument in invokeMember.CallInfo.ArgumentNames)
                     {
-                        invokeMemberBinder.Arguments.Add(ArgumentInfo.Wrap(this[VisitArgumentInfo(argument)], Current.Graph));
+                        invokeMemberBinder.Arguments.Add(ArgumentInfoNode.Wrap(this[VisitArgumentInfo(argument)], Current.Graph));
                     }
 
                     return invokeMemberBinder;
 
                 case BinaryOperationBinder binaryOperation:
-                    var binaryOperationBinder = BinaryOperation.Wrap(Current, Current.Graph);
+                    var binaryOperationBinder = BinaryOperationNode.Wrap(Current, Current.Graph);
 
                     binaryOperationBinder.ExpressionType = VisitExpressionType(binaryOperation.Operation);
 
                     // Left operand
-                    binaryOperationBinder.Arguments.Add(ArgumentInfo.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
+                    binaryOperationBinder.Arguments.Add(ArgumentInfoNode.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
 
                     // Right operand
-                    binaryOperationBinder.Arguments.Add(ArgumentInfo.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
+                    binaryOperationBinder.Arguments.Add(ArgumentInfoNode.Wrap(this[VisitArgumentInfo(string.Empty)], Current.Graph));
 
                     return binaryOperationBinder;
 
@@ -700,15 +700,15 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    private ExpressionType VisitExpressionType(Linq.ExpressionType expressionType)
+    private ExpressionTypeNode VisitExpressionType(Linq.ExpressionType expressionType)
     {
         using (Wrap(expressionType))
         {
-            return ExpressionType.Create(expressionType, node.Graph);
+            return ExpressionTypeNode.Create(expressionType, node.Graph);
         }
     }
 
-    private Member VisitMember(MemberInfo member)
+    private MemberNode VisitMember(MemberInfo member)
     {
         if (member.DeclaringType is null)
         {
@@ -717,7 +717,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         using (Wrap(member))
         {
-            var memberNode = Member.Wrap(Current, Current.Graph);
+            var memberNode = MemberNode.Wrap(Current, Current.Graph);
 
             memberNode.Type = VisitType(member.DeclaringType);
             memberNode.Name = member.Name;
@@ -726,7 +726,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    private Method VisitMethod(MethodInfo method)
+    private MethodNode VisitMethod(MethodInfo method)
     {
         if (method.DeclaringType is null)
         {
@@ -735,7 +735,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
 
         using (Wrap(method))
         {
-            var methodNode = Method.Wrap(Current, Current.Graph);
+            var methodNode = MethodNode.Wrap(Current, Current.Graph);
 
             methodNode.Type = VisitType(method.DeclaringType);
             methodNode.Name = method.Name;
@@ -749,11 +749,11 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         }
     }
 
-    private SymbolDocument VisitSymbolDocument(Linq.SymbolDocumentInfo document)
+    private SymbolDocumentNode VisitSymbolDocument(Linq.SymbolDocumentInfo document)
     {
         using (Wrap(document))
         {
-            var symbolDocument = SymbolDocument.Wrap(Current, Current.Graph);
+            var symbolDocument = SymbolDocumentNode.Wrap(Current, Current.Graph);
 
             symbolDocument.FileName = document.FileName;
             symbolDocument.Language = NullIfEmpty(document.Language);
@@ -766,11 +766,11 @@ public class SerialisingVisitor(GraphWrapperNode node) : Linq.ExpressionVisitor(
         static Guid? NullIfEmpty(Guid guid) => guid == Guid.Empty ? (Guid?)null : guid;
     }
 
-    private Type VisitType(System.Type type)
+    private TypeNode VisitType(Type type)
     {
         using (Wrap(type))
         {
-            var t = Type.Wrap(Current, Current.Graph);
+            var t = TypeNode.Wrap(Current, Current.Graph);
 
             t.Name = $"{type}, {type.Assembly}";
 

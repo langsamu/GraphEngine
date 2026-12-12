@@ -39,7 +39,7 @@ public class UnaryTests : TestBase
 
     [TestMethod]
     [DynamicData(nameof(UnTypedData))]
-    public void UnTyped(Linq.ExpressionType expression, System.Type? operandType = null)
+    public void UnTyped(Linq.ExpressionType expression, Type? operandType = null)
     {
         operandType ??= typeof(int);
 
@@ -64,7 +64,7 @@ public class UnaryTests : TestBase
 
     [TestMethod]
     [DynamicData(nameof(TypedData))]
-    public void Typed(Linq.ExpressionType expression, System.Type? type = null)
+    public void Typed(Linq.ExpressionType expression, Type? type = null)
     {
         var operandType = typeof(object);
         type ??= operandType;

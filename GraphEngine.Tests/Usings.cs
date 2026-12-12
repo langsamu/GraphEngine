@@ -8,6 +8,7 @@ global using FluentAssertions;
 global using FluentAssertions.Execution;
 global using FluentAssertions.Primitives;
 global using GraphEngine.Tests.Ontology;
+global using GraphEngine.Nodes;
 global using Microsoft.CSharp.RuntimeBinder;
 global using VDS.RDF;
 global using VDS.RDF.Ontology;

@@ -942,7 +942,7 @@ public class SerialisingVisitorTests
         new CompressingTurtleWriter(WriterCompressionLevel.Medium).Save(g, Console.Out, true);
         Console.WriteLine();
 
-        var processed = GraphEngine.Expression.Choose(s)!.LinqExpression;
+        var processed = ExpressionNode.Choose(s)!.LinqExpression;
         Console.WriteLine(processed.GetDebugView());
 
         processed.Should().Be(original);

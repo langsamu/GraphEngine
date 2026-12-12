@@ -18,7 +18,7 @@ public static class Extensions
             _ => graph.CreateLiteralNode(value.ToString())
         };
 
-    internal static IEnumerable<Linq.Expression> LinqExpressions(this IEnumerable<Expression> expressions) =>
+    internal static IEnumerable<Linq.Expression> LinqExpressions(this IEnumerable<ExpressionNode> expressions) =>
         from e in expressions
         select e.LinqExpression;
 
@@ -44,5 +44,5 @@ public static class Extensions
     }
 
     // See https://referencesource.microsoft.com/#System.Core/Microsoft/Scripting/Ast/TypeUtils.cs,d20b8274c8dc7b89
-    internal static bool AreEquivalent(System.Type t1, System.Type t2) => t1 == t2 || t1.IsEquivalentTo(t2);
+    internal static bool AreEquivalent(Type t1, Type t2) => t1 == t2 || t1.IsEquivalentTo(t2);
 }

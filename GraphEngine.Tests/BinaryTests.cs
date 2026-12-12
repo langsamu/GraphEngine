@@ -53,7 +53,7 @@ public class BinaryTests : TestBase
 
     [TestMethod]
     [DynamicData(nameof(Data))]
-    public void Regular(Linq.ExpressionType binaryType, System.Type? leftType = null, System.Type? rightType = null)
+    public void Regular(Linq.ExpressionType binaryType, Type? leftType = null, Type? rightType = null)
     {
         leftType ??= typeof(int);
         rightType ??= leftType;

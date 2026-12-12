@@ -38,7 +38,7 @@ public class ExampleTests
     {
         var s = g.GetUriNode(":s").In(g);
 
-        var expression = Expression.Choose(s)!.LinqExpression;
+        var expression = ExpressionNode.Choose(s)!.LinqExpression;
         Console.WriteLine(expression.GetDebugView());
 
         var lambda = LinqExpression.Lambda(expression);

@@ -25,13 +25,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Expressions\Expression.tt">
-      <DependentUpon>Expression.cs</DependentUpon>
-      <LastGenOutput>Expression.generated.cs</LastGenOutput>
+    <None Update="Nodes\ExpressionNode.tt">
+      <DependentUpon>ExpressionNode.cs</DependentUpon>
+      <LastGenOutput>ExpressionNode.generated.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>
-    <None Update="Expressions\Gotos.tt">
-      <DependentUpon>BaseGoto.cs</DependentUpon>
+    <None Update="Nodes\Gotos.tt">
+      <DependentUpon>BaseGotoNode.cs</DependentUpon>
       <LastGenOutput>Gotos.generated.cs</LastGenOutput>
       <Generator>TextTemplatingFileGenerator</Generator>
     </None>

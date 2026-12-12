@@ -1,7 +1,5 @@
 // MIT License, Copyright 2020 Samu Lang
 
-using VDS.RDF.Wrapping;
-
 namespace GraphEngine.Tests;
 
 [TestClass]
@@ -37,23 +35,23 @@ public class SetterTests
 ");
         var s = g.GetUriNode(":s").In(g);
 
-        var aa = s.List(Vocabulary.ArrayIndexIndexes, (Expression e, IGraph _) => e, Expression.Choose)!;
-        foreach (Parameter index in aa.Cast<Parameter>())
+        var aa = s.List(Vocabulary.ArrayIndexIndexes, (ExpressionNode e, IGraph _) => e, ExpressionNode.Choose)!;
+        foreach (ParameterNode index in aa.Cast<ParameterNode>())
         {
             Console.WriteLine(index.Type.Name);
         }
 
-        var item = Parameter.Wrap(s.Graph.CreateBlankNode(), g);
-        var type = Type.Wrap(s.Graph.CreateBlankNode(), g);
+        var item = ParameterNode.Wrap(s.Graph.CreateBlankNode(), g);
+        var type = TypeNode.Wrap(s.Graph.CreateBlankNode(), g);
         type.Name = "X";
-        var typeA = Type.Wrap(s.Graph.CreateBlankNode(), g);
+        var typeA = TypeNode.Wrap(s.Graph.CreateBlankNode(), g);
         typeA.Name = "Y";
         type.Arguments.Add(typeA);
         item.Type = type;
 
         aa.Add(item);
 
-        foreach (var index in aa.Cast<Parameter>())
+        foreach (var index in aa.Cast<ParameterNode>())
         {
             Console.WriteLine(index.Type.Name);
         }
