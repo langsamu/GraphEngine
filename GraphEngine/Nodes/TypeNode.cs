@@ -8,7 +8,7 @@ public partial class TypeNode
     {
         get
         {
-            var t = System.Type.GetType(Name) ?? throw new InvalidOperationException($"Type {Name} not found.");
+            var t = System.Type.GetType(Name, throwOnError: true)!;
 
             if (t.IsGenericTypeDefinition)
             {

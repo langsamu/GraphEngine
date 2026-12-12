@@ -39,7 +39,7 @@ public partial class SchemaTests
     {
         OntologyGraph.LoadFromEmbeddedResource("GraphEngine.Resources.Schema.ttl, GraphEngine");
 
-        using var reader = new StreamReader(typeof(Graph).Assembly.GetManifestResourceStream("GraphEngine.Resources.Schema.ttl") ?? throw new InvalidOperationException("Schema resource not found."));
+        using var reader = new StreamReader(typeof(Graph).Assembly.GetManifestResourceStream("GraphEngine.Resources.Schema.ttl")!);
         ontologyString = reader.ReadToEnd();
     }
 
