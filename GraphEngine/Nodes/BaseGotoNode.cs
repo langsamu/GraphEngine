@@ -19,7 +19,7 @@ public abstract partial class BaseGotoNode
             GotoExpressionKind.Break => BreakNode.Wrap(node, node.Graph),
             GotoExpressionKind.Continue => ContinueNode.Wrap(node, node.Graph),
 
-            _ => throw new GraphEngineException("{type} is not goto")
+            var unknown => throw new GraphEngineException($"Unknown goto expression kind {unknown}")
         };
     }
 }

@@ -27,7 +27,7 @@ public abstract partial class BaseBindNode : TypedNode
             var t when t.Contains(MemberBind) => MemberBindNode.Wrap(node, node.Graph),
 
             { Count: 0 } => throw new GraphEngineException($"type not found on node {node}"),
-            var t => throw new GraphEngineException($"unknown bind type {string.Join(", ", t)} on node {node}"),
+            var unknown => throw new GraphEngineException($"Unknown bind type {string.Join(", ", unknown)} on node {node}"),
         };
     }
 }

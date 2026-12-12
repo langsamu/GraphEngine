@@ -134,6 +134,6 @@ public partial class ExpressionTypeNode
             ExpressionType.UnaryPlus => ExpressionTypes.UnaryPlus,
             ExpressionType.Unbox => ExpressionTypes.Unbox,
 
-            var unknown => throw new InvalidOperationException($"Uknown expression type {unknown}")
+            var unknown => throw new InvalidOperationException($"Unknown expression type {unknown}")
         }, graph))!;
 }

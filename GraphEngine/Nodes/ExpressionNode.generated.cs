@@ -58,6 +58,6 @@ public abstract partial class ExpressionNode
         var t when t.Contains(Variable) => VariableNode.Wrap(node, node.Graph),
         var t when t.Contains(Parameter) => ParameterNode.Wrap(node, node.Graph),
 
-        _ => throw new GraphEngineException($"unknown type {string.Join(", ", Wrap(node, node.Graph).RdfType)} on node {node}")
+        _ => throw new GraphEngineException($"Unknown type {string.Join(", ", Wrap(node, node.Graph).RdfType)} on node {node}")
     };
 }

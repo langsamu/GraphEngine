@@ -36,7 +36,7 @@ public partial class UnaryNode
             ExpressionType.UnaryPlus or
             ExpressionType.Unbox => Wrap(node, node.Graph),
 
-            _ => throw new GraphEngineException($"{type} is not unary"),
+            var unknown => throw new GraphEngineException($"Unknown unary expression type {unknown}"),
         };
 
         unary.ExpressionTypeNode = ExpressionTypeNode.Create(type, node.Graph);

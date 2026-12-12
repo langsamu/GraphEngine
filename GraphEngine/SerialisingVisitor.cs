@@ -255,7 +255,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
             return VisitDynamic(dynamicExpression);
         }
 
-        throw new InvalidOperationException($"unknown extension {node}");
+        throw new InvalidOperationException($"Unknown extension {node}");
     }
 
     protected override Expression VisitGoto(GotoExpression node)
@@ -401,7 +401,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
         {
             MemberTypes.Field => FieldNode.Wrap(Current, Current.Graph) as MemberAccessNode,
             MemberTypes.Property => PropertyNode.Wrap(Current, Current.Graph) as MemberAccessNode,
-            var mt => throw new GraphEngineException($"unknown member type {mt}")
+            var unknown => throw new GraphEngineException($"Unknown member type {unknown}")
         };
 
         memberAccess.Name = node.Member.Name;
@@ -445,7 +445,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
                 MemberAssignment binding => VisitMemberAssignment(binding),
                 MemberMemberBinding binding => VisitMemberMemberBinding(binding),
                 MemberListBinding binding => VisitMemberListBinding(binding),
-                var n => throw new GraphEngineException($"unknown member binding {n}")
+                var unknown => throw new GraphEngineException($"Unknown member binding {unknown}")
             };
         }
     }
@@ -690,7 +690,7 @@ public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
                     return binaryOperationBinder;
 
                 case var unknown:
-                    throw new GraphEngineException($"Unkown binder {unknown}");
+                    throw new GraphEngineException($"Unknown binder {unknown}");
             }
         }
     }

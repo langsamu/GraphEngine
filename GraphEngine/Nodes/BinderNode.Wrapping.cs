@@ -35,7 +35,7 @@ public abstract partial class BinderNode : TypedNode
             var t when t.Contains(BinaryOperation) => BinaryOperationNode.Wrap(node, node.Graph),
 
             { Count: 0 } => throw new GraphEngineException($"type not found on node {node}"),
-            var t => throw new GraphEngineException($"unknown binder type {string.Join(", ", t)} on node {node}"),
+            var unknown => throw new GraphEngineException($"Unknown binder type {string.Join(", ", unknown)} on node {node}"),
         };
     }
 }

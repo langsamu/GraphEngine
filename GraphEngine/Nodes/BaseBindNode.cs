@@ -16,7 +16,7 @@ public abstract partial class BaseBindNode
             MemberBindingType.MemberBinding => MemberBindNode.Wrap(node, node.Graph),
             MemberBindingType.ListBinding => ListBindNode.Wrap(node, node.Graph),
 
-            _ => throw new GraphEngineException("{type} is not memberbind")
+            var unknown => throw new GraphEngineException($"Unknown member binding type {unknown}")
         };
     }
 }

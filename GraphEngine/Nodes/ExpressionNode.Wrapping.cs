@@ -11,6 +11,6 @@ public abstract partial class ExpressionNode : TypedNode
     {
         null => null,
         { NodeType: NodeType.Blank or NodeType.Uri } => ChooseResource(node),
-        _ => throw new GraphEngineException($"unknown node type {node.NodeType} on node {node}")
+        _ => throw new GraphEngineException($"Unknown node type {node.NodeType} on node {node}")
     };
 }

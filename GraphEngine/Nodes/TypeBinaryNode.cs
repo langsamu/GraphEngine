@@ -9,6 +9,6 @@ public partial class TypeBinaryNode
         ExpressionType.TypeEqual => Expression.TypeEqual(ExpressionNode.LinqExpression, Type.SystemType),
         ExpressionType.TypeIs => Expression.TypeIs(ExpressionNode.LinqExpression, Type.SystemType),
 
-        var unknown => throw new InvalidOperationException($"{unknown} is not binarytype"),
+        var unknown => throw new InvalidOperationException($"Unknown expression type {unknown}"),
     };
 }

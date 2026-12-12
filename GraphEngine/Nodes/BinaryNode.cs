@@ -60,7 +60,7 @@ public partial class BinaryNode
                 ExpressionType.SubtractAssignChecked or
                 ExpressionType.SubtractChecked) => Wrap(n, n.Graph),
 
-            _ => throw new InvalidOperationException($"{type} is not binary"),
+            var unknown => throw new InvalidOperationException($"Unknown binary expression type {unknown}"),
         };
 
         binary.ExpressionTypeNode = ExpressionTypeNode.Create(type, node.Graph);
