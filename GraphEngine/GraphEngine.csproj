@@ -2,9 +2,11 @@
 
   <PropertyGroup>
     <PackageId>ExpressionRDF</PackageId>
+    <Description>Deserializes LINQ expression trees from RDF graphs and serializes them back, so that executable code can be stored, queried and exchanged as linked data.</Description>
     <Authors>Samu Lang</Authors>
     <RepositoryUrl>https://github.com/langsamu/GraphEngine</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>linq expression rdf</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/langsamu/GraphEngine</PackageProjectUrl>
@@ -13,6 +15,10 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\**\*.*" />
