@@ -858,6 +858,36 @@ _:param
     }
 
     [TestMethod]
+    public void IfThenElseTypeLast()
+    {
+        var param = Expression.Parameter(typeof(bool));
+        var expected = Expression.IfThenElse(param, param, param);
+
+        using var g = new GraphEngine.Graph();
+        g.LoadFromString(@"
+@prefix : <http://example.com/> .
+
+:s
+    :conditionTest _:param ;
+    :conditionIfTrue _:param ;
+    :conditionIfFalse _:param ;
+    a :IfThenElse ;
+.
+
+_:param
+    :parameterType [
+        :typeName ""System.Boolean"" ;
+    ] ;
+.
+");
+        var s = g.GetUriNode(":s").In(g);
+
+        var actual = ExpressionNode.Choose(s)!.LinqExpression;
+
+        actual.Should().Be(expected);
+    }
+
+    [TestMethod]
     public void EatYourOwnDogfood()
     {
         using var g = new GraphEngine.Graph();
