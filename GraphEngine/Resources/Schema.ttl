@@ -1229,7 +1229,7 @@ this:schema
 :symbolDocumentDocumentType
     a owl:ObjectProperty ;
     rdfs:isDefinedBy this:schema ;
-    rdfs:domain :Switch ;
+    rdfs:domain :SymbolDocument ;
     rdfs:range rdfs:Resource ;
     rdfs:label "symbol document document type" ;
     rdfs:comment "" ;
@@ -1247,7 +1247,7 @@ this:schema
 :symbolDocumentLanguage
     a owl:ObjectProperty ;
     rdfs:isDefinedBy this:schema ;
-    rdfs:domain :Switch ;
+    rdfs:domain :SymbolDocument ;
     rdfs:range rdfs:Resource ;
     rdfs:label "symbol document language" ;
     rdfs:comment "" ;
@@ -1256,7 +1256,7 @@ this:schema
 :symbolDocumentLanguageVendor
     a owl:ObjectProperty ;
     rdfs:isDefinedBy this:schema ;
-    rdfs:domain :Switch ;
+    rdfs:domain :SymbolDocument ;
     rdfs:range rdfs:Resource ;
     rdfs:label "symbol document language vendor" ;
     rdfs:comment "" ;
