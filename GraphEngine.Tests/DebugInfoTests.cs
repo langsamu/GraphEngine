@@ -17,19 +17,19 @@ public class DebugInfoTests : TestBase
                 1,
                 1);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :debugInfoDocument [
-        :symbolDocumentFileName """" ;
-    ] ;
-    :debugInfoStartLine 1 ;
-    :debugInfoStartColumn 1 ;
-    :debugInfoEndLine 1 ;
-    :debugInfoEndColumn 1 ;
-.
-";
+            :s
+                :debugInfoDocument [
+                    :symbolDocumentFileName "" ;
+                ] ;
+                :debugInfoStartLine 1 ;
+                :debugInfoStartColumn 1 ;
+                :debugInfoEndLine 1 ;
+                :debugInfoEndColumn 1 ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -47,20 +47,20 @@ public class DebugInfoTests : TestBase
                 1,
                 1);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :debugInfoDocument [
-        :symbolDocumentFileName """" ;
-        :symbolDocumentLanguage <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a5> ;
-    ] ;
-    :debugInfoStartLine 1 ;
-    :debugInfoStartColumn 1 ;
-    :debugInfoEndLine 1 ;
-    :debugInfoEndColumn 1 ;
-.
-";
+            :s
+                :debugInfoDocument [
+                    :symbolDocumentFileName "" ;
+                    :symbolDocumentLanguage <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a5> ;
+                ] ;
+                :debugInfoStartLine 1 ;
+                :debugInfoStartColumn 1 ;
+                :debugInfoEndLine 1 ;
+                :debugInfoEndColumn 1 ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -79,21 +79,21 @@ public class DebugInfoTests : TestBase
                 1,
                 1);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :debugInfoDocument [
-        :symbolDocumentFileName """" ;
-        :symbolDocumentLanguage <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a5> ;
-        :symbolDocumentLanguageVendor <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a6> ;
-    ] ;
-    :debugInfoStartLine 1 ;
-    :debugInfoStartColumn 1 ;
-    :debugInfoEndLine 1 ;
-    :debugInfoEndColumn 1 ;
-.
-";
+            :s
+                :debugInfoDocument [
+                    :symbolDocumentFileName "" ;
+                    :symbolDocumentLanguage <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a5> ;
+                    :symbolDocumentLanguageVendor <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a6> ;
+                ] ;
+                :debugInfoStartLine 1 ;
+                :debugInfoStartColumn 1 ;
+                :debugInfoEndLine 1 ;
+                :debugInfoEndColumn 1 ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -113,22 +113,22 @@ public class DebugInfoTests : TestBase
                 1,
                 1);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :debugInfoDocument [
-        :symbolDocumentFileName """" ;
-        :symbolDocumentLanguage <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a5> ;
-        :symbolDocumentLanguageVendor <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a6> ;
-        :symbolDocumentDocumentType <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a7> ;
-    ] ;
-    :debugInfoStartLine 1 ;
-    :debugInfoStartColumn 1 ;
-    :debugInfoEndLine 1 ;
-    :debugInfoEndColumn 1 ;
-.
-";
+            :s
+                :debugInfoDocument [
+                    :symbolDocumentFileName "" ;
+                    :symbolDocumentLanguage <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a5> ;
+                    :symbolDocumentLanguageVendor <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a6> ;
+                    :symbolDocumentDocumentType <urn:uuid:61eac4f1-bb04-4197-a7bd-eb5749f343a7> ;
+                ] ;
+                :debugInfoStartLine 1 ;
+                :debugInfoStartColumn 1 ;
+                :debugInfoEndLine 1 ;
+                :debugInfoEndColumn 1 ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

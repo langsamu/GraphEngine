@@ -45,19 +45,19 @@ public class UnaryTests : TestBase
 
         var expected = Expression.MakeUnary(expression, Expression.Parameter(operandType), null!);
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :unaryExpressionType xt:{expression} ;
-    :unaryOperand [
-        :parameterType [
-            :typeName ""{operandType}"" ;
-        ] ;
-    ] ;
-.
-";
+            :s
+                :unaryExpressionType xt:{expression} ;
+                :unaryOperand [
+                    :parameterType [
+                        :typeName "{operandType}" ;
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -71,22 +71,22 @@ public class UnaryTests : TestBase
 
         var expected = Expression.MakeUnary(expression, Expression.Parameter(operandType), type);
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :unaryExpressionType xt:{expression} ;
-    :unaryOperand [
-        :parameterType [
-            :typeName ""{operandType}"" ;
-        ] ;
-    ] ;
-    :unaryType [
-        :typeName ""{type}"" ;
-    ] ;
-.
-";
+            :s
+                :unaryExpressionType xt:{expression} ;
+                :unaryOperand [
+                    :parameterType [
+                        :typeName "{operandType}" ;
+                    ] ;
+                ] ;
+                :unaryType [
+                    :typeName "{type}" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -96,19 +96,19 @@ public class UnaryTests : TestBase
     {
         var expected = Expression.MakeUnary(ExpressionType.Quote, Expression.Lambda(Expression.Constant(0L)), null!);
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :unaryExpressionType xt:Quote ;
-    :unaryOperand [
-        :lambdaBody [
-            :constantValue 0 ;
-        ] ;
-    ] ;
-.
-";
+            :s
+                :unaryExpressionType xt:Quote ;
+                :unaryOperand [
+                    :lambdaBody [
+                        :constantValue 0 ;
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -122,25 +122,25 @@ public class UnaryTests : TestBase
                     typeof(bool)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticFunctionWithArgument)));
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :unaryExpressionType xt:Negate ;
-    :unaryOperand [
-        :defaultType [
-            :typeName ""System.Boolean"" ;
-        ] ;
-    ] ;
-    :unaryMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""StaticFunctionWithArgument"" ;
-    ] ;
-.
-";
+            :s
+                :unaryExpressionType xt:Negate ;
+                :unaryOperand [
+                    :defaultType [
+                        :typeName "System.Boolean" ;
+                    ] ;
+                ] ;
+                :unaryMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "StaticFunctionWithArgument" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

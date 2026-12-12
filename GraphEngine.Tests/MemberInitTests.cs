@@ -13,18 +13,18 @@ public class MemberInitTests : TestBase
                 Expression.New(
                     typeof(SampleClass)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :memberInitNewExpression [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-.
-";
+            :s
+                :memberInitNewExpression [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -40,31 +40,31 @@ public class MemberInitTests : TestBase
                     typeof(SampleClass).GetField(nameof(SampleClass.InstanceField))!,
                     Expression.Constant(string.Empty)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :memberInitNewExpression [
-        :newType _:C3 ;
-    ] ;
-    :memberInitBindings (
-        [
-            :bindMember [
-                :memberType _:C3 ;
-                :memberName ""InstanceField"" ;
-            ] ;
-            :bindExpression [
-                :constantValue """" ;
-            ] ;
-        ]
-    ) ;
-.
+            :s
+                :memberInitNewExpression [
+                    :newType _:C3 ;
+                ] ;
+                :memberInitBindings (
+                    [
+                        :bindMember [
+                            :memberType _:C3 ;
+                            :memberName "InstanceField" ;
+                        ] ;
+                        :bindExpression [
+                            :constantValue "" ;
+                        ] ;
+                    ]
+                ) ;
+            .
 
-_:C3
-    :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-.
-";
+            _:C3
+                :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -82,43 +82,43 @@ _:C3
                         typeof(List<long>).GetMethod("Add")!,
                         Expression.Constant(0L))));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :memberInitNewExpression [
-        :newType _:C3 ;
-    ] ;
-    :memberInitBindings (
-        [
-            :bindMember [
-                :memberType _:C3 ;
-                :memberName ""ListProperty"" ;
-            ] ;
-            :listBindInitializers (
-                [
-                    :elementInitAddMethod [
-                        :memberType [
-                            :typeName ""System.Collections.Generic.List`1[System.Int64]"" ;
+            :s
+                :memberInitNewExpression [
+                    :newType _:C3 ;
+                ] ;
+                :memberInitBindings (
+                    [
+                        :bindMember [
+                            :memberType _:C3 ;
+                            :memberName "ListProperty" ;
                         ] ;
-                        :memberName ""Add"" ;
-                    ] ;
-                    :elementInitArguments (
-                        [
-                            :constantValue 0 ;
-                        ]
-                    ) ;
-                ]
-            ) ;
-        ]
-    ) ;
-.
+                        :listBindInitializers (
+                            [
+                                :elementInitAddMethod [
+                                    :memberType [
+                                        :typeName "System.Collections.Generic.List`1[System.Int64]" ;
+                                    ] ;
+                                    :memberName "Add" ;
+                                ] ;
+                                :elementInitArguments (
+                                    [
+                                        :constantValue 0 ;
+                                    ]
+                                ) ;
+                            ]
+                        ) ;
+                    ]
+                ) ;
+            .
 
-_:C3
-    :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-.
-";
+            _:C3
+                :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -137,41 +137,41 @@ _:C3
                         Expression.Constant(
                             string.Empty))));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :memberInitNewExpression [
-        :newType _:C3 ;
-    ] ;
-    :memberInitBindings (
-        [
-            :bindMember [
-                a :Member ;
-                :memberType _:C3 ;
-                :memberName ""ComplexField"" ;
-            ] ;
-            :memberBindBindings (
-                [
-                    :bindMember [
-                        :memberType _:C3 ;
-                        :memberName ""InstanceField"" ;
-                    ] ;
-                    :bindExpression [
-                        :constantValue """" ;
-                    ] ;
-                ]
-            ) ;
-        ]
-    ) ;
-.
+            :s
+                :memberInitNewExpression [
+                    :newType _:C3 ;
+                ] ;
+                :memberInitBindings (
+                    [
+                        :bindMember [
+                            a :Member ;
+                            :memberType _:C3 ;
+                            :memberName "ComplexField" ;
+                        ] ;
+                        :memberBindBindings (
+                            [
+                                :bindMember [
+                                    :memberType _:C3 ;
+                                    :memberName "InstanceField" ;
+                                ] ;
+                                :bindExpression [
+                                    :constantValue "" ;
+                                ] ;
+                            ]
+                        ) ;
+                    ]
+                ) ;
+            .
 
-_:C3
-    a :Type ;
-    :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-.
-";
+            _:C3
+                a :Type ;
+                :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

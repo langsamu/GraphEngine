@@ -13,14 +13,14 @@ public class PropertyOrFieldTests : TestBase
                 Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :PropertyOrField ;
-    :memberAccessName ""InstanceField"" ;
-.
-";
+            :s
+                a :PropertyOrField ;
+                :memberAccessName "InstanceField" ;
+            .
+            """;
 
         ((Action)(() => ShouldBe(actual, expected))).Should().Throw<InvalidOperationException>();
     }
@@ -33,19 +33,19 @@ public class PropertyOrFieldTests : TestBase
                 Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :PropertyOrField ;
-    :memberAccessExpression [
-        :parameterType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :memberAccessName ""InstanceField"" ;
-.
-";
+            :s
+                a :PropertyOrField ;
+                :memberAccessExpression [
+                    :parameterType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :memberAccessName "InstanceField" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

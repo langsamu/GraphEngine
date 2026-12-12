@@ -12,19 +12,19 @@ public class CallTests : TestBase
             Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethod))!);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""StaticMethod"" ;
-    ] ;
-.
-";
+            :s
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "StaticMethod" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -37,24 +37,24 @@ public class CallTests : TestBase
                 typeof(SampleClass).GetMethod(nameof(SampleClass.StaticMethodWithArgument))!,
                 Expression.Constant(0L));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""StaticMethodWithArgument"" ;
-    ] ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "StaticMethodWithArgument" ;
+                ] ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -66,24 +66,24 @@ public class CallTests : TestBase
             Expression.Call(
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethod))!.MakeGenericMethod(typeof(object)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""GenericStaticMethod"" ;
-        :methodTypeArguments (
-            [
-                :typeName ""System.Object""
-            ]
-        ) ;
-    ] ;
-.
-";
+            :s
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "GenericStaticMethod" ;
+                    :methodTypeArguments (
+                        [
+                            :typeName "System.Object"
+                        ]
+                    ) ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -96,29 +96,29 @@ public class CallTests : TestBase
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericStaticMethodWithArgument))!.MakeGenericMethod(typeof(object)),
                 Expression.Constant(0L));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""GenericStaticMethodWithArgument"" ;
-        :methodTypeArguments (
-            [
-                :typeName ""System.Object""
-            ]
-        ) ;
-    ] ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "GenericStaticMethodWithArgument" ;
+                    :methodTypeArguments (
+                        [
+                            :typeName "System.Object"
+                        ]
+                    ) ;
+                ] ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -132,24 +132,24 @@ public class CallTests : TestBase
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethod))!);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""InstanceMethod"" ;
-    ] ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "InstanceMethod" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -164,29 +164,29 @@ public class CallTests : TestBase
                 typeof(SampleClass).GetMethod(nameof(SampleClass.InstanceMethodWithArgument))!,
                 Expression.Constant(0L));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""InstanceMethodWithArgument"" ;
-    ] ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "InstanceMethodWithArgument" ;
+                ] ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -200,29 +200,29 @@ public class CallTests : TestBase
                     typeof(SampleClass)),
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethod))!.MakeGenericMethod(typeof(object)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""GenericInstanceMethod"" ;
-        :methodTypeArguments (
-            [
-                :typeName ""System.Object""
-            ]
-        ) ;
-    ] ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "GenericInstanceMethod" ;
+                    :methodTypeArguments (
+                        [
+                            :typeName "System.Object"
+                        ]
+                    ) ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -237,34 +237,34 @@ public class CallTests : TestBase
                 typeof(SampleClass).GetMethod(nameof(SampleClass.GenericInstanceMethodWithArgument))!.MakeGenericMethod(typeof(object)),
                 Expression.Constant(0L));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""GenericInstanceMethodWithArgument"" ;
-        :methodTypeArguments (
-            [
-                :typeName ""System.Object""
-            ]
-        ) ;
-    ] ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "GenericInstanceMethodWithArgument" ;
+                    :methodTypeArguments (
+                        [
+                            :typeName "System.Object"
+                        ]
+                    ) ;
+                ] ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -279,17 +279,17 @@ public class CallTests : TestBase
                 [],
                 []);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    :callMethodName ""StaticMethod"" ;
-.
-";
+            :s
+                :callType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                :callMethodName "StaticMethod" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -306,22 +306,22 @@ public class CallTests : TestBase
                     Expression.Constant(0L),
                 ]);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    :callMethodName ""StaticMethodWithArgument"" ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                :callMethodName "StaticMethodWithArgument" ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -338,22 +338,22 @@ public class CallTests : TestBase
                 ],
                 []);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    :callMethodName ""GenericStaticMethod"" ;
-    :callTypeArguments (
-        [
-            :typeName ""System.Object""
-        ]
-    ) ;
-.
-";
+            :s
+                :callType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                :callMethodName "GenericStaticMethod" ;
+                :callTypeArguments (
+                    [
+                        :typeName "System.Object"
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -372,27 +372,27 @@ public class CallTests : TestBase
                     Expression.Constant(0L),
                 ]);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    :callMethodName ""GenericStaticMethodWithArgument"" ;
-    :callTypeArguments (
-        [
-            :typeName ""System.Object"" ;
-        ]
-    ) ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                :callMethodName "GenericStaticMethodWithArgument" ;
+                :callTypeArguments (
+                    [
+                        :typeName "System.Object" ;
+                    ]
+                ) ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -408,19 +408,19 @@ public class CallTests : TestBase
                 [],
                 []);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethodName ""InstanceMethod"" ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethodName "InstanceMethod" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -438,24 +438,24 @@ public class CallTests : TestBase
                     Expression.Constant(0L),
                 ]);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethodName ""InstanceMethodWithArgument"" ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethodName "InstanceMethodWithArgument" ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -473,24 +473,24 @@ public class CallTests : TestBase
                 ],
                 []);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethodName ""GenericInstanceMethod"" ;
-    :callTypeArguments (
-        [
-            :typeName ""System.Object"" ;
-        ]
-    ) ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethodName "GenericInstanceMethod" ;
+                :callTypeArguments (
+                    [
+                        :typeName "System.Object" ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -510,29 +510,29 @@ public class CallTests : TestBase
                     Expression.Constant(0L),
                 ]);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :callInstance [
-        :newType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :callMethodName ""GenericInstanceMethodWithArgument"" ;
-    :callTypeArguments (
-        [
-            :typeName ""System.Object"" ;
-        ]
-    ) ;
-    :callArguments (
-        [
-            :constantValue 0;
-        ]
-    ) ;
-.
-";
+            :s
+                :callInstance [
+                    :newType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :callMethodName "GenericInstanceMethodWithArgument" ;
+                :callTypeArguments (
+                    [
+                        :typeName "System.Object" ;
+                    ]
+                ) ;
+                :callArguments (
+                    [
+                        :constantValue 0;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

@@ -21,27 +21,27 @@ public class DynamicTests : TestBase
                 typeof(object),
                 Expression.Constant(0L));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :dynamicBinder [
-        a :InvokeMember ;
-        :binderName ""ToString"";
-        :binderArguments (
-            []
-        ) ;
-    ] ;
-    :dynamicReturnType [
-        :typeName ""System.Object"" ;
-    ] ;
-    :dynamicArguments (
-        [
-            :constantValue 0 ;
-        ]
-    ) ;
-.
-";
+            :s
+                :dynamicBinder [
+                    a :InvokeMember ;
+                    :binderName "ToString";
+                    :binderArguments (
+                        []
+                    ) ;
+                ] ;
+                :dynamicReturnType [
+                    :typeName "System.Object" ;
+                ] ;
+                :dynamicArguments (
+                    [
+                        :constantValue 0 ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -63,32 +63,32 @@ public class DynamicTests : TestBase
                 Expression.Constant(2L),
                 Expression.Constant(3L));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :dynamicBinder [
-        a :BinaryOperation ;
-        :binderExpressionType xt:Add ;
-        :binderArguments (
-            []
-            []
-        ) ;
-    ] ;
-    :dynamicReturnType [
-        :typeName ""System.Object"" ;
-    ] ;
-    :dynamicArguments (
-        [
-            :constantValue 2 ;
-        ]
-        [
-            :constantValue 3 ;
-        ]
-    ) ;
-.
-";
+            :s
+                :dynamicBinder [
+                    a :BinaryOperation ;
+                    :binderExpressionType xt:Add ;
+                    :binderArguments (
+                        []
+                        []
+                    ) ;
+                ] ;
+                :dynamicReturnType [
+                    :typeName "System.Object" ;
+                ] ;
+                :dynamicArguments (
+                    [
+                        :constantValue 2 ;
+                    ]
+                    [
+                        :constantValue 3 ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

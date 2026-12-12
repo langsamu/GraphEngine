@@ -13,19 +13,19 @@ public class FieldTests : TestBase
                 Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceField));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Field ;
-    :memberAccessExpression [
-        :parameterType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :memberAccessName ""InstanceField"" ;
-.
-";
+            :s
+                a :Field ;
+                :memberAccessExpression [
+                    :parameterType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :memberAccessName "InstanceField" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -39,22 +39,22 @@ public class FieldTests : TestBase
                 typeof(SampleClass),
                 nameof(SampleClass.InstanceField));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Field ;
-    :memberAccessExpression [
-        :parameterType [
-            :typeName ""GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :memberAccessType [
-        :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-    ] ;
-    :memberAccessName ""InstanceField"" ;
-.
-";
+            :s
+                a :Field ;
+                :memberAccessExpression [
+                    :parameterType [
+                        :typeName "GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :memberAccessType [
+                    :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                ] ;
+                :memberAccessName "InstanceField" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -68,17 +68,17 @@ public class FieldTests : TestBase
                 typeof(SampleClass),
                 nameof(SampleClass.StaticField));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Field ;
-    :memberAccessType [
-        :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-    ] ;
-    :memberAccessName ""StaticField"" ;
-.
-";
+            :s
+                a :Field ;
+                :memberAccessType [
+                    :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                ] ;
+                :memberAccessName "StaticField" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

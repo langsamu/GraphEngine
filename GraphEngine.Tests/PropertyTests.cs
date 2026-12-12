@@ -13,19 +13,19 @@ public class PropertyTests : TestBase
                 Expression.Parameter(typeof(SampleClass)),
                 nameof(SampleClass.InstanceProperty));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Property ;
-    :memberAccessExpression [
-        :parameterType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :memberAccessName ""InstanceProperty"" ;
-.
-";
+            :s
+                a :Property ;
+                :memberAccessExpression [
+                    :parameterType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :memberAccessName "InstanceProperty" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -39,22 +39,22 @@ public class PropertyTests : TestBase
                 typeof(SampleClass),
                 nameof(SampleClass.InstanceProperty));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Property ;
-    :memberAccessExpression [
-        :parameterType [
-            :typeName ""GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :memberAccessType [
-        :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-    ] ;
-    :memberAccessName ""InstanceProperty"" ;
-.
-";
+            :s
+                a :Property ;
+                :memberAccessExpression [
+                    :parameterType [
+                        :typeName "GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :memberAccessType [
+                    :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                ] ;
+                :memberAccessName "InstanceProperty" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -68,17 +68,17 @@ public class PropertyTests : TestBase
                 typeof(SampleClass),
                 nameof(SampleClass.StaticProperty));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Property ;
-    :memberAccessType [
-        :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-    ] ;
-    :memberAccessName ""StaticProperty"" ;
-.
-";
+            :s
+                a :Property ;
+                :memberAccessType [
+                    :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                ] ;
+                :memberAccessName "StaticProperty" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -92,26 +92,26 @@ public class PropertyTests : TestBase
                 "Indexer",
                 Expression.Parameter(typeof(int)));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Property ;
-    :memberAccessExpression [
-        :parameterType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-    ] ;
-    :memberAccessName ""Indexer"" ;
-    :propertyArguments (
-        [
-            :parameterType [
-                :typeName ""System.Int32"" ;
-            ] ;
-        ]
-    ) ;
-.
-";
+            :s
+                a :Property ;
+                :memberAccessExpression [
+                    :parameterType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                ] ;
+                :memberAccessName "Indexer" ;
+                :propertyArguments (
+                    [
+                        :parameterType [
+                            :typeName "System.Int32" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

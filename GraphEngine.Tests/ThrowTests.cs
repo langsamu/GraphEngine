@@ -11,13 +11,13 @@ public class ThrowTests : TestBase
         var expected =
             Expression.Throw(null);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Throw ;
-.
-";
+            :s
+                a :Throw ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -30,17 +30,17 @@ public class ThrowTests : TestBase
                 Expression.New(
                     typeof(ArgumentException)));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :throwValue [
-        :newType [
-            :typeName ""System.ArgumentException"";
-        ] ;
-    ] ;
-.
-";
+            :s
+                :throwValue [
+                    :newType [
+                        :typeName "System.ArgumentException";
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -54,20 +54,20 @@ public class ThrowTests : TestBase
                     typeof(ArgumentException)),
                 typeof(Exception));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :throwValue [
-        :newType [
-            :typeName ""System.ArgumentException"";
-        ] ;
-    ] ;
-    :throwType [
-        :typeName ""System.Exception"";
-    ] ;
-.
-";
+            :s
+                :throwValue [
+                    :newType [
+                        :typeName "System.ArgumentException";
+                    ] ;
+                ] ;
+                :throwType [
+                    :typeName "System.Exception";
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -80,15 +80,15 @@ public class ThrowTests : TestBase
                 null,
                 typeof(Exception));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :throwType [
-        :typeName ""System.Exception"";
-    ] ;
-.
-";
+            :s
+                :throwType [
+                    :typeName "System.Exception";
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

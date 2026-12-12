@@ -8,10 +8,10 @@ public partial class SchemaTests
     private static readonly Ontology.Graph OntologyGraph = new();
     private static string ontologyString = null!;
 
-    [GeneratedRegex(@"^:\p{Lu}\w*", RegexOptions.Multiline)]
+    [GeneratedRegex("""^:\p{Lu}\w*""", RegexOptions.Multiline)]
     private static partial Regex ClassNameExtractor { get; }
 
-    [GeneratedRegex(@"^:\p{Ll}\w*", RegexOptions.Multiline)]
+    [GeneratedRegex("""^:\p{Ll}\w*""", RegexOptions.Multiline)]
     private static partial Regex PropertyNameExtractor { get; }
 
     private static IEnumerable<object[]> Ontologies => OntologyGraph.Ontologies.Select(o => new[] { o });
@@ -47,7 +47,7 @@ public partial class SchemaTests
     [DynamicData(nameof(Classes))]
     public void Class_name_is_in_pascal_case(ClassNode @class)
     {
-        Vocabulary.BaseUri.MakeRelativeUri(@class.Uri!).ToString().Should().MatchRegex(@"^[A-Z]([a-z]|[A-Z]|[0-9])*$", "classes must be PascalCased");
+        Vocabulary.BaseUri.MakeRelativeUri(@class.Uri!).ToString().Should().MatchRegex("""^[A-Z]([a-z]|[A-Z]|[0-9])*$""", "classes must be PascalCased");
     }
 
     [TestMethod]
@@ -186,7 +186,7 @@ public partial class SchemaTests
     [DynamicData(nameof(Properties))]
     public void Property_name_is_in_camel_case(Ontology.PropertyNode property)
     {
-        Vocabulary.BaseUri.MakeRelativeUri(property.Uri!).ToString().Should().MatchRegex(@"^[a-z]([a-z]|[A-Z]|[0-9])*$", "properties must be camelCased");
+        Vocabulary.BaseUri.MakeRelativeUri(property.Uri!).ToString().Should().MatchRegex("""^[a-z]([a-z]|[A-Z]|[0-9])*$""", "properties must be camelCased");
     }
 
     [TestMethod]

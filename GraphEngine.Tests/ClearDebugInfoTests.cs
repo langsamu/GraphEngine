@@ -13,16 +13,16 @@ public class ClearDebugInfoTests : TestBase
                 Expression.SymbolDocument(
                     string.Empty));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :ClearDebugInfo ;
-    :debugInfoDocument [
-        :symbolDocumentFileName """" ;
-    ] ;
-.
-";
+            :s
+                a :ClearDebugInfo ;
+                :debugInfoDocument [
+                    :symbolDocumentFileName "" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

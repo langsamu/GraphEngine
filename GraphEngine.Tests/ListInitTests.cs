@@ -16,33 +16,33 @@ public class ListInitTests : TestBase
                     typeof(List<long>).GetMethod("Add")!,
                     Expression.Constant(0L)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :listInitNewExpression [
-        :newType [
-            :typeName ""System.Collections.Generic.List`1[System.Int64]"" ;
-        ] ;
-    ] ;
-    :listInitInitializers (
-        [
-            :elementInitAddMethod [
-                :memberType [
-                    :typeName ""System.Collections.Generic.List`1[System.Int64]"" ;
+            :s
+                :listInitNewExpression [
+                    :newType [
+                        :typeName "System.Collections.Generic.List`1[System.Int64]" ;
+                    ] ;
                 ] ;
-                :memberName ""Add"" ;
-            ] ;
-            :elementInitArguments (
-                [
-                    :constantValue 0 ;
-                ]
-            ) ;
-        ]
-    ) ;
-.
-";
+                :listInitInitializers (
+                    [
+                        :elementInitAddMethod [
+                            :memberType [
+                                :typeName "System.Collections.Generic.List`1[System.Int64]" ;
+                            ] ;
+                            :memberName "Add" ;
+                        ] ;
+                        :elementInitArguments (
+                            [
+                                :constantValue 0 ;
+                            ]
+                        ) ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

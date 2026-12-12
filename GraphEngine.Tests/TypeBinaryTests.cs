@@ -13,20 +13,20 @@ public class TypeBinaryTests : TestBase
                 Expression.Empty(),
                 typeof(object));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :typeBinaryExpressionType xt:TypeEqual ;
-    :typeBinaryExpression [
-        a :Empty ;
-    ];
-    :typeBinaryType [
-        :typeName ""System.Object"" ;
-    ] ;
-.
-";
+            :s
+                :typeBinaryExpressionType xt:TypeEqual ;
+                :typeBinaryExpression [
+                    a :Empty ;
+                ];
+                :typeBinaryType [
+                    :typeName "System.Object" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -39,20 +39,20 @@ public class TypeBinaryTests : TestBase
                 Expression.Empty(),
                 typeof(object));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :typeBinaryExpressionType xt:TypeIs ;
-    :typeBinaryExpression [
-        a :Empty ;
-    ];
-    :typeBinaryType [
-        :typeName ""System.Object"" ;
-    ] ;
-.
-";
+            :s
+                :typeBinaryExpressionType xt:TypeIs ;
+                :typeBinaryExpression [
+                    a :Empty ;
+                ];
+                :typeBinaryType [
+                    :typeName "System.Object" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

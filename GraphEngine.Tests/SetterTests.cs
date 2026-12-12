@@ -9,30 +9,30 @@ public class SetterTests
     public void All()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :arrayIndexArray [
-        :parameterType [
-            :typeName ""System.Int32[]"" ;
-        ] ;
-    ] ;
-    :arrayIndexIndexes (
-        [
-            :parameterType [
-                :typeName ""System.Int32"" ;
-            ] ;
-        ]
-        [
-            :parameterType [
-                :typeName ""System.Int64"" ;
-            ] ;
-        ]
-    ) ;
-.
-");
+            :s
+                :arrayIndexArray [
+                    :parameterType [
+                        :typeName "System.Int32[]" ;
+                    ] ;
+                ] ;
+                :arrayIndexIndexes (
+                    [
+                        :parameterType [
+                            :typeName "System.Int32" ;
+                        ] ;
+                    ]
+                    [
+                        :parameterType [
+                            :typeName "System.Int64" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var aa = s.List(Vocabulary.ArrayIndexIndexes, (ExpressionNode e, IGraph _) => e, ExpressionNode.Choose)!;

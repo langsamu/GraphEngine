@@ -11,13 +11,13 @@ public class RethrowTests : TestBase
         var expected =
             Expression.Rethrow();
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Rethrow ;
-.
-";
+            :s
+                a :Rethrow ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -29,16 +29,16 @@ public class RethrowTests : TestBase
             Expression.Rethrow(
                 typeof(Exception));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Rethrow ;
-    :throwType [
-        :typeName ""System.Exception"";
-    ] ;
-.
-";
+            :s
+                a :Rethrow ;
+                :throwType [
+                    :typeName "System.Exception";
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

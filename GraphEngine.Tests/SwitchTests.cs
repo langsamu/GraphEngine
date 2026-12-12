@@ -19,44 +19,44 @@ public class SwitchTests
                     Expression.Constant(0L)));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :switchType [
-        :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-    ] ;
-    :switchSwitchValue _:zero ;
-    :switchDefaultBody [
-        :defaultType [
-            :typeName ""GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests"" ;
-        ]
-    ] ;
-    :switchCases (
-        [
-            :caseTestValues (
-                _:zero
-            ) ;
-            :caseBody [
-                :defaultType [
-                    :typeName ""GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests"" ;
-                ]
-            ] ;
-        ]
-    ) ;
-    :switchComparison [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""Equal"" ;
-    ] ;
-.
+            :s
+                :switchType [
+                    :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                ] ;
+                :switchSwitchValue _:zero ;
+                :switchDefaultBody [
+                    :defaultType [
+                        :typeName "GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests" ;
+                    ]
+                ] ;
+                :switchCases (
+                    [
+                        :caseTestValues (
+                            _:zero
+                        ) ;
+                        :caseBody [
+                            :defaultType [
+                                :typeName "GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests" ;
+                            ]
+                        ] ;
+                    ]
+                ) ;
+                :switchComparison [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "Equal" ;
+                ] ;
+            .
 
-_:zero
-    :constantValue 0 ;
-.
-");
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;

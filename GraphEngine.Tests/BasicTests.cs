@@ -9,30 +9,30 @@ public class BasicTests
     public void POC()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :blockExpressions (
-        [
-            :binaryExpressionType xt:Subtract ;
-            :binaryLeft [
-                :binaryExpressionType xt:Add ;
-                :binaryLeft [
-                    :constantValue 1;
-                ] ;
-                :binaryRight [
-                    :constantValue 2;
-                ] ;
-            ] ;
-            :binaryRight [
-                :constantValue 3;
-            ] ;
-        ]
-    ) ;
-.
-");
+            :s
+                :blockExpressions (
+                    [
+                        :binaryExpressionType xt:Subtract ;
+                        :binaryLeft [
+                            :binaryExpressionType xt:Add ;
+                            :binaryLeft [
+                                :constantValue 1;
+                            ] ;
+                            :binaryRight [
+                                :constantValue 2;
+                            ] ;
+                        ] ;
+                        :binaryRight [
+                            :constantValue 3;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """);
 
         var s = g.GetUriNode(":s").In(g);
 
@@ -45,22 +45,22 @@ public class BasicTests
     public void Lambda()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :lambdaBody [
-        :binaryExpressionType xt:Add ;
-        :binaryLeft [
-            :constantValue 1;
-        ] ;
-        :binaryRight [
-            :constantValue 2;
-        ] ;
-    ]
-.
-");
+            :s
+                :lambdaBody [
+                    :binaryExpressionType xt:Add ;
+                    :binaryLeft [
+                        :constantValue 1;
+                    ] ;
+                    :binaryRight [
+                        :constantValue 2;
+                    ] ;
+                ]
+            .
+            """);
 
         var s = g.GetUriNode(":s").In(g);
         var result = (LambdaExpression)ExpressionNode.Choose(s)!.LinqExpression;
@@ -74,21 +74,21 @@ public class BasicTests
     public void NewWithArguments()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :newType [
-        :typeName ""System.Text.StringBuilder"" ;
-    ] ;
-    :newArguments (
-        [
-            :constantValue ""1""^^xsd:int;
-        ]
-    ) ;
-.
-");
+            :s
+                :newType [
+                    :typeName "System.Text.StringBuilder" ;
+                ] ;
+                :newArguments (
+                    [
+                        :constantValue "1"^^xsd:int;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var result = ExpressionNode.Choose(s)!.LinqExpression;
@@ -100,16 +100,16 @@ public class BasicTests
     public void NewWithoutArguments()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :newType [
-        :typeName ""System.Text.StringBuilder"" ;
-    ] ;
-.
-");
+            :s
+                :newType [
+                    :typeName "System.Text.StringBuilder" ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var result = ExpressionNode.Choose(s)!.LinqExpression;
@@ -121,23 +121,23 @@ public class BasicTests
     public void Assign()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        g.LoadFromString("""
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :binaryExpressionType xt:Assign ;
-    :binaryLeft [
-        :parameterType [
-            :typeName ""System.Int64"" ;
-        ] ;
-    ] ;
-    :binaryRight [
-        :constantValue 0;
-    ] ;
-.
-");
+            :s
+                :binaryExpressionType xt:Assign ;
+                :binaryLeft [
+                    :parameterType [
+                        :typeName "System.Int64" ;
+                    ] ;
+                ] ;
+                :binaryRight [
+                    :constantValue 0;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var result = ExpressionNode.Choose(s)!.LinqExpression;
@@ -172,72 +172,72 @@ public class BasicTests
                 label));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        g.LoadFromString("""
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-_:constantValue
-    :parameterType [
-        :typeName ""System.Int32"" ;
-    ] ;
-.
-
-_:result
-    :parameterType [
-        :typeName ""System.Int32"" ;
-    ] ;
-.
-
-_:label
-    :targetType [
-        :typeName ""System.Int32"" ;
-    ] ;
-.
-
-_:one
-    :constantValue ""1""^^xsd:int ;
-.
-
-:s
-    :blockVariables (
-        _:result
-    ) ;
-    :blockExpressions (
-        [
-            :binaryExpressionType xt:Assign ;
-            :binaryLeft _:result ;
-            :binaryRight _:one ;
-        ]
-        [
-            :loopBody [
-                :conditionTest [
-                    :binaryExpressionType xt:GreaterThan ;
-                    :binaryLeft _:constantValue ;
-                    :binaryRight _:one ;
+            _:constantValue
+                :parameterType [
+                    :typeName "System.Int32" ;
                 ] ;
-                :conditionIfTrue [
-                    :binaryExpressionType xt:MultiplyAssign ;
-                    :binaryLeft _:result ;
-                    :binaryRight [
-                        :unaryExpressionType xt:PostDecrementAssign ;
-                        :unaryOperand _:constantValue ;
-                    ] ;
+            .
+
+            _:result
+                :parameterType [
+                    :typeName "System.Int32" ;
                 ] ;
-                :conditionIfFalse [
-                    a :Break ;
-                    :gotoTarget _:label ;
-                    :gotoValue _:result ;
+            .
+
+            _:label
+                :targetType [
+                    :typeName "System.Int32" ;
                 ] ;
-                :conditionType [
-                    :typeName ""System.Void"" ;
-                ] ;
-            ] ;
-            :loopBreak _:label ;
-        ]
-    ) ;
-.
-");
+            .
+
+            _:one
+                :constantValue "1"^^xsd:int ;
+            .
+
+            :s
+                :blockVariables (
+                    _:result
+                ) ;
+                :blockExpressions (
+                    [
+                        :binaryExpressionType xt:Assign ;
+                        :binaryLeft _:result ;
+                        :binaryRight _:one ;
+                    ]
+                    [
+                        :loopBody [
+                            :conditionTest [
+                                :binaryExpressionType xt:GreaterThan ;
+                                :binaryLeft _:constantValue ;
+                                :binaryRight _:one ;
+                            ] ;
+                            :conditionIfTrue [
+                                :binaryExpressionType xt:MultiplyAssign ;
+                                :binaryLeft _:result ;
+                                :binaryRight [
+                                    :unaryExpressionType xt:PostDecrementAssign ;
+                                    :unaryOperand _:constantValue ;
+                                ] ;
+                            ] ;
+                            :conditionIfFalse [
+                                a :Break ;
+                                :gotoTarget _:label ;
+                                :gotoValue _:result ;
+                            ] ;
+                            :conditionType [
+                                :typeName "System.Void" ;
+                            ] ;
+                        ] ;
+                        :loopBreak _:label ;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -253,15 +253,15 @@ _:one
         var expected = Expression.Default(typeof(byte));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :defaultType [
-        :typeName ""System.Byte"" ;
-    ] ;
-.
-");
+            :s
+                :defaultType [
+                    :typeName "System.Byte" ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -280,21 +280,21 @@ _:one
                 Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    a :NewArrayBounds ;
-    :newArrayType [
-        :typeName ""System.Int64"" ;
-    ] ;
-    :newArrayExpressions (
-        [
-            :constantValue 0 ;
-        ]
-    ) ;
-.
-");
+            :s
+                a :NewArrayBounds ;
+                :newArrayType [
+                    :typeName "System.Int64" ;
+                ] ;
+                :newArrayExpressions (
+                    [
+                        :constantValue 0 ;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -310,21 +310,21 @@ _:one
         var expected = Expression.NewArrayInit(typeof(long), Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    a :NewArrayInit ;
-    :newArrayType [
-        :typeName ""System.Int64"" ;
-    ] ;
-    :newArrayExpressions (
-        [
-            :constantValue 0 ;
-        ]
-    ) ;
-.
-");
+            :s
+                a :NewArrayInit ;
+                :newArrayType [
+                    :typeName "System.Int64" ;
+                ] ;
+                :newArrayExpressions (
+                    [
+                        :constantValue 0 ;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -342,17 +342,17 @@ _:one
             Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :tryBody _:zero ;
-    :tryFault _:zero ;
-.
-_:zero
-    :constantValue 0 ;
-.
-");
+            :s
+                :tryBody _:zero ;
+                :tryFault _:zero ;
+            .
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -370,17 +370,17 @@ _:zero
             Expression.Constant(0L));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :tryBody _:zero ;
-    :tryFinally _:zero ;
-.
-_:zero
-    :constantValue 0 ;
-.
-");
+            :s
+                :tryBody _:zero ;
+                :tryFinally _:zero ;
+            .
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -400,24 +400,24 @@ _:zero
                 Expression.Constant(0L)));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :tryBody _:zero ;
-    :tryHandlers (
-        [
-            :catchType [
-                :typeName ""System.Exception"" ;
-            ] ;
-            :catchBody _:zero ;
-        ]
-    ) ;
-.
-_:zero
-    :constantValue 0 ;
-.
-");
+            :s
+                :tryBody _:zero ;
+                :tryHandlers (
+                    [
+                        :catchType [
+                            :typeName "System.Exception" ;
+                        ] ;
+                        :catchBody _:zero ;
+                    ]
+                ) ;
+            .
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -438,26 +438,26 @@ _:zero
                 Expression.Constant(0L)));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :tryBody _:zero ;
-    :tryHandlers (
-        [
-            :catchVariable [
-                :parameterType [
-                    :typeName ""System.Exception"" ;
-                ] ;
-            ] ;
-            :catchBody _:zero ;
-        ]
-    ) ;
-.
-_:zero
-    :constantValue 0 ;
-.
-");
+            :s
+                :tryBody _:zero ;
+                :tryHandlers (
+                    [
+                        :catchVariable [
+                            :parameterType [
+                                :typeName "System.Exception" ;
+                            ] ;
+                        ] ;
+                        :catchBody _:zero ;
+                    ]
+                ) ;
+            .
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -480,30 +480,30 @@ _:zero
                     Expression.Constant(0L))));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :tryBody _:zero ;
-    :tryHandlers (
-        [
-            :catchType [
-                :typeName ""System.Exception"" ;
-            ] ;
-            :catchBody _:zero ;
-            :catchFilter [
-                :binaryExpressionType xt:Equal ;
-                :binaryLeft _:zero ;
-                :binaryRight _:zero ;
-            ] ;
-        ]
-    ) ;
-.
-_:zero
-    :constantValue 0 ;
-.
-");
+            :s
+                :tryBody _:zero ;
+                :tryHandlers (
+                    [
+                        :catchType [
+                            :typeName "System.Exception" ;
+                        ] ;
+                        :catchBody _:zero ;
+                        :catchFilter [
+                            :binaryExpressionType xt:Equal ;
+                            :binaryLeft _:zero ;
+                            :binaryRight _:zero ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -527,32 +527,32 @@ _:zero
                     Expression.Constant(0L))));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :tryBody _:zero ;
-    :tryHandlers (
-        [
-            :catchVariable [
-                :parameterType [
-                    :typeName ""System.Exception"" ;
-                ] ;
-            ] ;
-            :catchBody _:zero ;
-            :catchFilter [
-                :binaryExpressionType xt:Equal ;
-                :binaryLeft _:zero ;
-                :binaryRight _:zero ;
-            ] ;
-        ]
-    ) ;
-.
-_:zero
-    :constantValue 0 ;
-.
-");
+            :s
+                :tryBody _:zero ;
+                :tryHandlers (
+                    [
+                        :catchVariable [
+                            :parameterType [
+                                :typeName "System.Exception" ;
+                            ] ;
+                        ] ;
+                        :catchBody _:zero ;
+                        :catchFilter [
+                            :binaryExpressionType xt:Equal ;
+                            :binaryLeft _:zero ;
+                            :binaryRight _:zero ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            _:zero
+                :constantValue 0 ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -572,24 +572,24 @@ _:zero
                 typeof(int)));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :arrayAccessArray [
-        :parameterType [
-            :typeName ""System.Int32[]"" ;
-        ] ;
-    ] ;
-    :arrayAccessIndexes (
-        [
-            :parameterType [
-                :typeName ""System.Int32"" ;
-            ] ;
-        ]
-    ) ;
-.
-");
+            :s
+                :arrayAccessArray [
+                    :parameterType [
+                        :typeName "System.Int32[]" ;
+                    ] ;
+                ] ;
+                :arrayAccessIndexes (
+                    [
+                        :parameterType [
+                            :typeName "System.Int32" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -605,13 +605,13 @@ _:zero
         var expected = Expression.Empty();
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    a :Empty ;
-.
-");
+            :s
+                a :Empty ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -632,23 +632,23 @@ _:zero
                 typeof(int)));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :labelTarget [
-        :targetName ""target"" ;
-        :targetType _:int ;
-    ] ;
-    :labelDefaultValue [
-        :parameterType _:int ;
-    ] ;
-.
+            :s
+                :labelTarget [
+                    :targetName "target" ;
+                    :targetType _:int ;
+                ] ;
+                :labelDefaultValue [
+                    :parameterType _:int ;
+                ] ;
+            .
 
-_:int
-    :typeName ""System.Int32"" ;
-.
-");
+            _:int
+                :typeName "System.Int32" ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -668,22 +668,22 @@ _:int
                 typeof(int)));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :arrayIndexArray [
-        :parameterType [
-            :typeName ""System.Int32[]"" ;
-        ] ;
-    ] ;
-    :arrayIndexIndex [
-        :parameterType [
-            :typeName ""System.Int32"" ;
-        ] ;
-    ] ;
-.
-");
+            :s
+                :arrayIndexArray [
+                    :parameterType [
+                        :typeName "System.Int32[]" ;
+                    ] ;
+                ] ;
+                :arrayIndexIndex [
+                    :parameterType [
+                        :typeName "System.Int32" ;
+                    ] ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -705,24 +705,24 @@ _:int
             ]);
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :arrayIndexArray [
-        :parameterType [
-            :typeName ""System.Int32[]"" ;
-        ] ;
-    ] ;
-    :arrayIndexIndexes (
-        [
-            :parameterType [
-                :typeName ""System.Int32"" ;
-            ] ;
-        ]
-    ) ;
-.
-");
+            :s
+                :arrayIndexArray [
+                    :parameterType [
+                        :typeName "System.Int32[]" ;
+                    ] ;
+                ] ;
+                :arrayIndexIndexes (
+                    [
+                        :parameterType [
+                            :typeName "System.Int32" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -739,21 +739,21 @@ _:int
         var expected = Expression.Condition(param, param, param);
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :conditionTest _:param ;
-    :conditionIfTrue _:param ;
-    :conditionIfFalse _:param ;
-.
+            :s
+                :conditionTest _:param ;
+                :conditionIfTrue _:param ;
+                :conditionIfFalse _:param ;
+            .
 
-_:param
-    :parameterType [
-        :typeName ""System.Boolean"" ;
-    ] ;
-.
-");
+            _:param
+                :parameterType [
+                    :typeName "System.Boolean" ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -773,18 +773,18 @@ _:param
             typeof(SampleClass));
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :conditionTest [:parameterType [:typeName ""System.Boolean"" ;]] ;
-    :conditionIfTrue [:parameterType _:C1] ;
-    :conditionIfFalse [:parameterType [:typeName ""GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests"" ;]] ;
-    :conditionType _:C1 ;
-.
+            :s
+                :conditionTest [:parameterType [:typeName "System.Boolean" ;]] ;
+                :conditionIfTrue [:parameterType _:C1] ;
+                :conditionIfFalse [:parameterType [:typeName "GraphEngine.Tests.SampleDerivedClass, GraphEngine.Tests" ;]] ;
+                :conditionType _:C1 ;
+            .
 
-_:C1 :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" .
-");
+            _:C1 :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -801,21 +801,21 @@ _:C1 :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" .
         var expected = Expression.IfThen(param, param);
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    a :IfThen ;
-    :conditionTest _:param ;
-    :conditionIfTrue _:param ;
-.
+            :s
+                a :IfThen ;
+                :conditionTest _:param ;
+                :conditionIfTrue _:param ;
+            .
 
-_:param
-    :parameterType [
-        :typeName ""System.Boolean"" ;
-    ] ;
-.
-");
+            _:param
+                :parameterType [
+                    :typeName "System.Boolean" ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -832,22 +832,22 @@ _:param
         var expected = Expression.IfThenElse(param, param, param);
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    a :IfThenElse ;
-    :conditionTest _:param ;
-    :conditionIfTrue _:param ;
-    :conditionIfFalse _:param ;
-.
+            :s
+                a :IfThenElse ;
+                :conditionTest _:param ;
+                :conditionIfTrue _:param ;
+                :conditionIfFalse _:param ;
+            .
 
-_:param
-    :parameterType [
-        :typeName ""System.Boolean"" ;
-    ] ;
-.
-");
+            _:param
+                :parameterType [
+                    :typeName "System.Boolean" ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -864,22 +864,22 @@ _:param
         var expected = Expression.IfThenElse(param, param, param);
 
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :conditionTest _:param ;
-    :conditionIfTrue _:param ;
-    :conditionIfFalse _:param ;
-    a :IfThenElse ;
-.
+            :s
+                :conditionTest _:param ;
+                :conditionIfTrue _:param ;
+                :conditionIfFalse _:param ;
+                a :IfThenElse ;
+            .
 
-_:param
-    :parameterType [
-        :typeName ""System.Boolean"" ;
-    ] ;
-.
-");
+            _:param
+                :parameterType [
+                    :typeName "System.Boolean" ;
+                ] ;
+            .
+            """);
         var s = g.GetUriNode(":s").In(g);
 
         var actual = ExpressionNode.Choose(s)!.LinqExpression;
@@ -891,25 +891,25 @@ _:param
     public void EatYourOwnDogfood()
     {
         using var g = new GraphEngine.Graph();
-        g.LoadFromString(@"
-@prefix : <http://example.com/> .
+        g.LoadFromString("""
+            @prefix : <http://example.com/> .
 
-:s
-    :lambdaBody [
-        :callInstance _:g ;
-        :callMethodName ""Clear"" ;
-    ] ;
-    :lambdaParameters (
-        _:g
-    ) ;
-.
+            :s
+                :lambdaBody [
+                    :callInstance _:g ;
+                    :callMethodName "Clear" ;
+                ] ;
+                :lambdaParameters (
+                    _:g
+                ) ;
+            .
 
-_:g
-    :parameterType [
-        :typeName ""VDS.RDF.IGraph, dotNetRDF"" ;
-    ] ;
-.
-");
+            _:g
+                :parameterType [
+                    :typeName "VDS.RDF.IGraph, dotNetRDF" ;
+                ] ;
+            .
+            """);
 
         var s = g.GetUriNode(":s").In(g);
 

@@ -12,20 +12,20 @@ public class BlockTests : TestBase
             Expression.Block(
                 Expression.Default(typeof(string)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :blockExpressions (
-        [
-            :defaultType [
-                :typeName ""System.String"" ;
-            ] ;
-        ]
-    ) ;
-.
-";
+            :s
+                :blockExpressions (
+                    [
+                        :defaultType [
+                            :typeName "System.String" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -44,27 +44,27 @@ public class BlockTests : TestBase
                         typeof(string)),
                 ]);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :blockVariables (
-        [
-            :parameterType [
-                :typeName ""System.String"" ;
-            ] ;
-        ]
-    ) ;
-    :blockExpressions (
-        [
-            :defaultType [
-                :typeName ""System.String"" ;
-            ] ;
-        ]
-    ) ;
-.
-";
+            :s
+                :blockVariables (
+                    [
+                        :parameterType [
+                            :typeName "System.String" ;
+                        ] ;
+                    ]
+                ) ;
+                :blockExpressions (
+                    [
+                        :defaultType [
+                            :typeName "System.String" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -77,23 +77,23 @@ public class BlockTests : TestBase
                 typeof(object),
                 Expression.Default(typeof(string)));
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :blockType [
-        :typeName ""System.Object"" ;
-    ] ;
-    :blockExpressions (
-        [
-            :defaultType [
-                :typeName ""System.String"" ;
-            ] ;
-        ]
-    ) ;
-.
-";
+            :s
+                :blockType [
+                    :typeName "System.Object" ;
+                ] ;
+                :blockExpressions (
+                    [
+                        :defaultType [
+                            :typeName "System.String" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -113,30 +113,30 @@ public class BlockTests : TestBase
                         typeof(string)),
                 ]);
 
-        var actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        var actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :blockType [
-        :typeName ""System.Object"" ;
-    ] ;
-    :blockVariables (
-        [
-            :parameterType [
-                :typeName ""System.String"" ;
-            ] ;
-        ]
-    ) ;
-    :blockExpressions (
-        [
-            :defaultType [
-                :typeName ""System.String"" ;
-            ] ;
-        ]
-    ) ;
-.
-";
+            :s
+                :blockType [
+                    :typeName "System.Object" ;
+                ] ;
+                :blockVariables (
+                    [
+                        :parameterType [
+                            :typeName "System.String" ;
+                        ] ;
+                    ]
+                ) ;
+                :blockExpressions (
+                    [
+                        :defaultType [
+                            :typeName "System.String" ;
+                        ] ;
+                    ]
+                ) ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

@@ -65,24 +65,24 @@ public class BinaryTests : TestBase
             Expression.Parameter(
                 rightType));
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :binaryExpressionType xt:{binaryType} ;
-    :binaryLeft [
-        :parameterType [
-            :typeName ""{leftType}"" ;
-        ]
-    ] ;
-    :binaryRight [
-        :parameterType [
-            :typeName ""{rightType}"" ;
-        ] ;
-    ] ;
-.
-";
+            :s
+                :binaryExpressionType xt:{binaryType} ;
+                :binaryLeft [
+                    :parameterType [
+                        :typeName "{leftType}" ;
+                    ]
+                ] ;
+                :binaryRight [
+                    :parameterType [
+                        :typeName "{rightType}" ;
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -97,23 +97,23 @@ public class BinaryTests : TestBase
                 Expression.Parameter(
                     typeof(object)));
 
-        var actual = $@"
-@prefix : <http://example.com/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
 
-:s
-    a :ReferenceEqual ;
-    :binaryLeft [
-        :parameterType [
-            :typeName ""System.Object"" ;
-        ]
-    ] ;
-    :binaryRight [
-        :parameterType [
-            :typeName ""System.Object"" ;
-        ] ;
-    ] ;
-.
-";
+            :s
+                a :ReferenceEqual ;
+                :binaryLeft [
+                    :parameterType [
+                        :typeName "System.Object" ;
+                    ]
+                ] ;
+                :binaryRight [
+                    :parameterType [
+                        :typeName "System.Object" ;
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -128,23 +128,23 @@ public class BinaryTests : TestBase
                 Expression.Parameter(
                     typeof(object)));
 
-        var actual = $@"
-@prefix : <http://example.com/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
 
-:s
-    a :ReferenceNotEqual ;
-    :binaryLeft [
-        :parameterType [
-            :typeName ""System.Object"" ;
-        ]
-    ] ;
-    :binaryRight [
-        :parameterType [
-            :typeName ""System.Object"" ;
-        ] ;
-    ] ;
-.
-";
+            :s
+                a :ReferenceNotEqual ;
+                :binaryLeft [
+                    :parameterType [
+                        :typeName "System.Object" ;
+                    ]
+                ] ;
+                :binaryRight [
+                    :parameterType [
+                        :typeName "System.Object" ;
+                    ] ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -162,28 +162,28 @@ public class BinaryTests : TestBase
                 zero,
                 typeof(SampleClass).GetMethod(nameof(SampleClass.Equal)));
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :binaryExpressionType xt:Add ;
-    :binaryLeft _:zero ;
-    :binaryRight _:zero ;
-    :binaryMethod [
-        :memberType [
-            :typeName ""GraphEngine.Tests.SampleClass, GraphEngine.Tests"" ;
-        ] ;
-        :memberName ""Equal"" ;
-    ] ;
-.
+            :s
+                :binaryExpressionType xt:Add ;
+                :binaryLeft _:zero ;
+                :binaryRight _:zero ;
+                :binaryMethod [
+                    :memberType [
+                        :typeName "GraphEngine.Tests.SampleClass, GraphEngine.Tests" ;
+                    ] ;
+                    :memberName "Equal" ;
+                ] ;
+            .
 
-_:zero
-    :defaultType [
-        :typeName ""System.Int64"" ;
-    ] ;
-.
-";
+            _:zero
+                :defaultType [
+                    :typeName "System.Int64" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -205,27 +205,27 @@ _:zero
                     Expression.Parameter(
                         @object)));
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :binaryExpressionType xt:Coalesce ;
-    :binaryLeft _:null ;
-    :binaryRight _:null ;
-    :binaryConversion [
-        :lambdaBody _:null ;
-        :lambdaParameters (
-            [
-                :parameterType _:object ;
-            ]
-        ) ;
-    ] ;
-.
+            :s
+                :binaryExpressionType xt:Coalesce ;
+                :binaryLeft _:null ;
+                :binaryRight _:null ;
+                :binaryConversion [
+                    :lambdaBody _:null ;
+                    :lambdaParameters (
+                        [
+                            :parameterType _:object ;
+                        ]
+                    ) ;
+                ] ;
+            .
 
-_:object :typeName ""System.Object"" .
-_:null :defaultType _:object .
-";
+            _:object :typeName "System.Object" .
+            _:null :defaultType _:object .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -244,23 +244,23 @@ _:null :defaultType _:object .
                 true,
                 null);
 
-        var actual = $@"
-@prefix : <http://example.com/> .
-@prefix xt: <http://example.com/ExpressionTypes/> .
+        var actual = $"""
+            @prefix : <http://example.com/> .
+            @prefix xt: <http://example.com/ExpressionTypes/> .
 
-:s
-    :binaryExpressionType xt:LessThan ;
-    :binaryLeft _:zero ;
-    :binaryRight _:zero ;
-    :binaryLiftToNull true ;
-.
+            :s
+                :binaryExpressionType xt:LessThan ;
+                :binaryLeft _:zero ;
+                :binaryRight _:zero ;
+                :binaryLiftToNull true ;
+            .
 
-_:zero
-    :defaultType [
-        :typeName ""System.Nullable`1[System.Int32]"" ;
-    ] ;
-.
-";
+            _:zero
+                :defaultType [
+                    :typeName "System.Nullable`1[System.Int32]" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }

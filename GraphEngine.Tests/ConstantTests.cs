@@ -12,13 +12,13 @@ public class ConstantTests : TestBase
             Expression.Constant(
                 null);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    a :Constant ; # needs explicit type statement because there's no other predicate to infer from
-.
-";
+            :s
+                a :Constant ; # needs explicit type statement because there's no other predicate to infer from
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -31,15 +31,15 @@ public class ConstantTests : TestBase
                 null,
                 typeof(string));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :constantType [
-        :typeName ""System.String"" ;
-    ] ;
-.
-";
+            :s
+                :constantType [
+                    :typeName "System.String" ;
+                ] ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -51,13 +51,13 @@ public class ConstantTests : TestBase
             Expression.Constant(
                 UriFactory.Create("urn:s"));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :constantValue <urn:s> ;
-.
-";
+            :s
+                :constantValue <urn:s> ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -69,13 +69,13 @@ public class ConstantTests : TestBase
             Expression.Constant(
                 new GraphWrapperNode(new NodeFactory(new NodeFactoryOptions()).CreateLiteralNode(string.Empty, "en"), new VDS.RDF.Graph()));
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :constantValue """"@en ;
-.
-";
+            :s
+                :constantValue ""@en ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -87,13 +87,13 @@ public class ConstantTests : TestBase
             Expression.Constant(
                 0L);
 
-        const string actual = @"
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix : <http://example.com/> .
 
-:s
-    :constantValue 0 ;
-.
-";
+            :s
+                :constantValue 0 ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -105,14 +105,14 @@ public class ConstantTests : TestBase
             Expression.Constant(
                 0);
 
-        const string actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :constantValue ""0""^^xsd:int ;
-.
-";
+            :s
+                :constantValue "0"^^xsd:int ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
@@ -124,14 +124,14 @@ public class ConstantTests : TestBase
             Expression.Constant(
                 "x");
 
-        const string actual = @"
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://example.com/> .
+        const string actual = """
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            @prefix : <http://example.com/> .
 
-:s
-    :constantValue ""x"" ;
-.
-";
+            :s
+                :constantValue "x" ;
+            .
+            """;
 
         ShouldBe(actual, expected);
     }
