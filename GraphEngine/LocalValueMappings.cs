@@ -30,37 +30,4 @@ internal static class LocalValueMappings
         _ => node.AsObject()
     };
 
-    internal static Guid? AsGuid(GraphWrapperNode? node)
-    {
-        if (node is null)
-        {
-            return null;
-        }
-
-        if (node.NodeType != NodeType.Uri)
-        {
-            throw new InvalidOperationException($"{node} is not uri node");
-        }
-
-        var uri = ((IUriNode)node).Uri;
-
-        if (uri.Scheme != "urn")
-        {
-            throw new InvalidOperationException($"{uri} is not URN");
-        }
-
-        const string uuid = "uuid:";
-        var path = uri.AbsolutePath;
-        if (!path.StartsWith(uuid, StringComparison.Ordinal))
-        {
-            throw new InvalidOperationException($"{uri} is not UUID URN");
-        }
-
-        if (!Guid.TryParse(path.AsSpan(uuid.Length), out var g))
-        {
-            throw new InvalidOperationException($"{path} is not valid UUID");
-        }
-
-        return g;
-    }
 }

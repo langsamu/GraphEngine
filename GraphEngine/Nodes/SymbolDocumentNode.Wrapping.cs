@@ -15,23 +15,23 @@ public partial class SymbolDocumentNode : GraphWrapperNode
 
     public Guid? Language
     {
-        get => this.Singular(SymbolDocumentLanguage, LocalValueMappings.AsGuid, throwWhenMore: true);
+        get => this.Singular(SymbolDocumentLanguage, ValueMappings.As<Guid?>, throwWhenMore: true);
 
-        set => this.OverwriteNullable(SymbolDocumentLanguage, value, LocalNodeMappings.FromGuid);
+        set => this.OverwriteNullable(SymbolDocumentLanguage, value, NodeMappings.From);
     }
 
     public Guid? LanguageVendor
     {
-        get => this.Singular(SymbolDocumentLanguageVendor, LocalValueMappings.AsGuid, throwWhenMore: true);
+        get => this.Singular(SymbolDocumentLanguageVendor, ValueMappings.As<Guid?>, throwWhenMore: true);
 
-        set => this.OverwriteNullable(SymbolDocumentLanguageVendor, value, LocalNodeMappings.FromGuid);
+        set => this.OverwriteNullable(SymbolDocumentLanguageVendor, value, NodeMappings.From);
     }
 
     public Guid? DocumentType
     {
-        get => this.Singular(SymbolDocumentDocumentType, LocalValueMappings.AsGuid, throwWhenMore: true);
+        get => this.Singular(SymbolDocumentDocumentType, ValueMappings.As<Guid?>, throwWhenMore: true);
 
-        set => this.OverwriteNullable(SymbolDocumentDocumentType, value, LocalNodeMappings.FromGuid);
+        set => this.OverwriteNullable(SymbolDocumentDocumentType, value, NodeMappings.From);
     }
 
     public static SymbolDocumentNode Wrap(INode node, IGraph graph) => node switch

@@ -13,7 +13,7 @@ public static class Extensions
             Uri uri => graph.CreateUriNode(uri),
             long number => graph.CreateLiteralNode(number.ToString(CultureInfo.InvariantCulture), UriFactory.Create(XmlSpecsHelper.XmlSchemaDataTypeInteger)),
             int number => graph.CreateLiteralNode(number.ToString(CultureInfo.InvariantCulture), UriFactory.Create(XmlSpecsHelper.XmlSchemaDataTypeInt)),
-            Guid guid => graph.CreateUriNode(new Uri($"urn:uuid:{guid}")),
+            Guid guid => NodeMappings.From(guid, graph),
             bool bit => new BooleanNode(bit),
             _ => graph.CreateLiteralNode(Convert.ToString(value, CultureInfo.InvariantCulture)!)
         };
