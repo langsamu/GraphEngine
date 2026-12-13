@@ -8,9 +8,9 @@ public partial class ConstantNode : ExpressionNode
 
     public object? Value
     {
-        get => this.Singular(ConstantValue, LocalValueMappings.As<object>, throwWhenMore: true);
+        get => this.Singular(ConstantValue, ValueMappings.As<object>, throwWhenMore: true);
 
-        set => this.OverwriteNullable(ConstantValue, value, LocalNodeMappings.From);
+        set => this.OverwriteNullable(ConstantValue, value, NodeMappings.From);
     }
 
     public TypeNode? Type

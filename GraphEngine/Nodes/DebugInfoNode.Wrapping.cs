@@ -15,30 +15,30 @@ public partial class DebugInfoNode : ExpressionNode
 
     public int StartLine
     {
-        get => this.Singular(DebugInfoStartLine, LocalValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoStartLine, ValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
 
-        set => this.Overwrite(DebugInfoStartLine, value, LocalNodeMappings.From);
+        set => this.Overwrite(DebugInfoStartLine, value);
     }
 
     public int StartColumn
     {
-        get => this.Singular(DebugInfoStartColumn, LocalValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoStartColumn, ValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
 
-        set => this.Overwrite(DebugInfoStartColumn, value, LocalNodeMappings.From);
+        set => this.Overwrite(DebugInfoStartColumn, value);
     }
 
     public int EndLine
     {
-        get => this.Singular(DebugInfoEndLine, LocalValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoEndLine, ValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
 
-        set => this.Overwrite(DebugInfoEndLine, value, LocalNodeMappings.From);
+        set => this.Overwrite(DebugInfoEndLine, value);
     }
 
     public int EndColumn
     {
-        get => this.Singular(DebugInfoEndColumn, LocalValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
+        get => this.Singular(DebugInfoEndColumn, ValueMappings.As<int>, throwWhenMissing: true, throwWhenMore: true);
 
-        set => this.Overwrite(DebugInfoEndColumn, value, LocalNodeMappings.From);
+        set => this.Overwrite(DebugInfoEndColumn, value);
     }
 
     public static new DebugInfoNode Wrap(INode node, IGraph graph) => node switch
