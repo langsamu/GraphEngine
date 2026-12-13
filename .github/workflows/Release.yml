@@ -2,6 +2,7 @@ name: Release
 
 permissions:
   contents: read
+  id-token: write
 
 env:
   CONFIGURATION: Release
@@ -42,7 +43,13 @@ jobs:
     - name: Pack
       run: dotnet pack --no-build --configuration $CONFIGURATION --output artifacts -p:Version=$GitVersion_SemVer
 
+    - name: NuGet login
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: langsamu
+
     - name: Publish
       env:
-        NUGET_KEY: ${{ secrets.NuGetKey }}
+        NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
       run: dotnet nuget push "artifacts/*.nupkg" --api-key $NUGET_KEY --source https://api.nuget.org/v3/index.json
