@@ -29,6 +29,7 @@ public partial class Graph
         }
     }
 
+    // TODO: Inferred rdf:type triples are asserted into this graph and are never retracted. After the supporting triple is retracted (e.g. ConstantNode.Value = 1L then null), the inferred type stays. Inferred and asserted types cannot be told apart.
     private void Graph_TripleAsserted(object sender, TripleEventArgs args)
     {
         using var g = new NonIndexedGraph();
