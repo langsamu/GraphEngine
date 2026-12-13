@@ -945,6 +945,30 @@ public class SerialisingVisitorTests
         ShouldRoundrip(Expression.Constant(null, typeof(string)));
     }
 
+    [TestMethod]
+    public void IntConstant()
+    {
+        ShouldRoundrip(Expression.Constant(1));
+    }
+
+    [TestMethod]
+    public void LongConstant()
+    {
+        ShouldRoundrip(Expression.Constant(1L));
+    }
+
+    [TestMethod]
+    public void StringConstant()
+    {
+        ShouldRoundrip(Expression.Constant("x"));
+    }
+
+    [TestMethod]
+    public void UriConstant()
+    {
+        ShouldRoundrip(Expression.Constant(new Uri("urn:s")));
+    }
+
     private static void ShouldRoundrip(Expression original)
     {
         using var g = new GraphEngine.Graph();
