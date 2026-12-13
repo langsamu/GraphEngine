@@ -4,6 +4,7 @@ namespace GraphEngine;
 
 internal static class LocalValueMappings
 {
+    // Missing upstream: a datatype-aware ValueMappings.As<T> that reads any integer literal into int when the value fits. ValueMappings.As<int> throws because integer literals are read as long.
     internal static int AsInt(GraphWrapperNode? node)
     {
         if (node is null)
@@ -24,10 +25,18 @@ internal static class LocalValueMappings
         return i;
     }
 
-    internal static object? AsObject(GraphWrapperNode? node) => node switch
+    // Missing upstream: the same datatype-aware reading, so that As<T> goes through the local AsObject and xsd:int reads as int.
+    internal static T? As<T>(GraphWrapperNode? node) => node!.AsObject() switch
     {
-        null => null,
-        _ => node.AsObject()
+        null => default,
+        T typed => typed,
+        var result => throw new InvalidCastException($"Cannot cast [{result}] to [{typeof(T)}]"),
     };
 
+    // Missing upstream: the xsd:int case. The upstream AsObject is internal and reads xsd:int as long.
+    internal static object? AsObject(this GraphWrapperNode wrapper) => wrapper switch
+    {
+        ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeInt, Value: var value } => int.Parse(value, CultureInfo.InvariantCulture),
+        _ => ValueMappings.As<object>(wrapper),
+    };
 }

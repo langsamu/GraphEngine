@@ -6,30 +6,9 @@ public static class Extensions
 {
     public static GraphWrapperNode In(this INode node, IGraph graph) => new(node, graph);
 
-    internal static INode AsNode(this object value, IGraph graph) =>
-        value switch
-        {
-            INode node => node,
-            Uri uri => graph.CreateUriNode(uri),
-            long number => graph.CreateLiteralNode(number.ToString(CultureInfo.InvariantCulture), UriFactory.Create(XmlSpecsHelper.XmlSchemaDataTypeInteger)),
-            int number => graph.CreateLiteralNode(number.ToString(CultureInfo.InvariantCulture), UriFactory.Create(XmlSpecsHelper.XmlSchemaDataTypeInt)),
-            Guid guid => NodeMappings.From(guid, graph),
-            bool bit => new BooleanNode(bit),
-            _ => graph.CreateLiteralNode(Convert.ToString(value, CultureInfo.InvariantCulture)!)
-        };
-
     internal static IEnumerable<Expression> LinqExpressions(this IEnumerable<ExpressionNode> expressions) =>
         from e in expressions
         select e.LinqExpression;
-
-    internal static object AsObject(this GraphWrapperNode wrapper) => wrapper switch
-    {
-        IUriNode { NodeType: NodeType.Uri } uriNode => uriNode.Uri,
-        ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeString } literalNode => literalNode.Value,
-        ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeInteger } literalNode => long.Parse(literalNode.Value, CultureInfo.InvariantCulture),
-        ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeInt } literalNode => int.Parse(literalNode.Value, CultureInfo.InvariantCulture),
-        _ => wrapper,
-    };
 
     // See https://referencesource.microsoft.com/#System.Core/Microsoft/Scripting/Ast/BinaryExpression.cs,374
     internal static bool IsReferenceComparison(this BinaryExpression expression)
