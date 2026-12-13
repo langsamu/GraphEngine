@@ -651,7 +651,14 @@ public class SerialisingVisitor(GraphWrapperNode node) : ExpressionVisitor()
     {
         using (Wrap(argument))
         {
-            return ArgumentInfoNode.Wrap(Current, Current.Graph);
+            var argumentInfo = ArgumentInfoNode.Wrap(Current, Current.Graph);
+
+            if (argument.Length > 0)
+            {
+                argumentInfo.Name = argument;
+            }
+
+            return argumentInfo;
         }
     }
 

@@ -5,5 +5,5 @@ namespace GraphEngine.Nodes;
 public partial class ArgumentInfoNode
 {
     internal CSharpArgumentInfo Info =>
-        CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null);
+        CSharpArgumentInfo.Create(Name is null ? CSharpArgumentInfoFlags.None : CSharpArgumentInfoFlags.NamedArgument, Name);
 }

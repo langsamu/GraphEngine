@@ -4,6 +4,8 @@ namespace GraphEngine;
 
 public static partial class Vocabulary
 {
+    public static IUriNode ArgumentInfo { get; } = EngineNode("ArgumentInfo");
+
     public static IUriNode ArrayAccess { get; } = EngineNode("ArrayAccess");
 
     public static IUriNode ArrayIndex { get; } = EngineNode("ArrayIndex");
@@ -113,6 +115,8 @@ public static partial class Vocabulary
     public static IUriNode Unary { get; } = EngineNode("Unary");
 
     public static IUriNode Variable { get; } = EngineNode("Variable");
+
+    public static IUriNode ArgumentName { get; } = EngineNode("argumentName");
 
     public static IUriNode ArrayAccessArray { get; } = EngineNode("arrayAccessArray");
 

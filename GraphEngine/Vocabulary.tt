@@ -31,6 +31,7 @@ private IEnumerable<(string Property, string Uri)> Data {
     get
     {
         // Classes
+        yield return ("ArgumentInfo", "ArgumentInfo");
         yield return ("ArrayAccess", "ArrayAccess");
         yield return ("ArrayIndex", "ArrayIndex");
         yield return ("BaseBind", "BaseBind");
@@ -88,6 +89,7 @@ private IEnumerable<(string Property, string Uri)> Data {
         yield return ("Variable", "Variable");
 
         // Properties
+        yield return ("ArgumentName", "argumentName");
         yield return ("ArrayAccessArray", "arrayAccessArray");
         yield return ("ArrayAccessIndexes", "arrayAccessIndexes");
         yield return ("ArrayIndexArray", "arrayIndexArray");

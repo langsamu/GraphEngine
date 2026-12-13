@@ -16,6 +16,13 @@ this:schema
 
 # Classes
 
+:ArgumentInfo
+    a owl:Class ;
+    rdfs:isDefinedBy this:schema ;
+    rdfs:label "Argument info" ;
+    rdfs:comment "" ;
+.
+
 :ArrayAccess
     a owl:Class ;
     rdfs:subClassOf :Expression ;
@@ -460,6 +467,15 @@ this:schema
 .
 
 # Properties
+
+:argumentName
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy this:schema ;
+    rdfs:domain :ArgumentInfo ;
+    rdfs:range xsd:string ;
+    rdfs:label "argument name" ;
+    rdfs:comment "Name of a named argument." ;
+.
 
 :arrayAccessArray
     a owl:ObjectProperty ;

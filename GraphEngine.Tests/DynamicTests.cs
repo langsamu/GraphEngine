@@ -47,6 +47,53 @@ public class DynamicTests : TestBase
     }
 
     [TestMethod]
+    public void InvokeMemberNamedArgument()
+    {
+        var expected =
+            Expression.Dynamic(
+                CSharp.Binder.InvokeMember(
+                    CSharpBinderFlags.None,
+                    "ToString",
+                    null,
+                    null,
+                    [
+                        CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.None, null),
+                        CSharpArgumentInfo.Create(CSharpArgumentInfoFlags.NamedArgument, "format"),
+                    ]),
+                typeof(object),
+                Expression.Constant(0L),
+                Expression.Constant("x"));
+
+        const string actual = """
+            @prefix : <http://example.com/> .
+
+            :s
+                :dynamicBinder [
+                    a :InvokeMember ;
+                    :binderName "ToString";
+                    :binderArguments (
+                        []
+                        [ :argumentName "format" ]
+                    ) ;
+                ] ;
+                :dynamicReturnType [
+                    :typeName "System.Object" ;
+                ] ;
+                :dynamicArguments (
+                    [
+                        :constantValue 0 ;
+                    ]
+                    [
+                        :constantValue "x" ;
+                    ]
+                ) ;
+            .
+            """;
+
+        ShouldBe(actual, expected);
+    }
+
+    [TestMethod]
     public void BinaryOperation()
     {
         var expected =
