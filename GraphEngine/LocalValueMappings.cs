@@ -33,10 +33,11 @@ internal static class LocalValueMappings
         var result => throw new InvalidCastException($"Cannot cast [{result}] to [{typeof(T)}]"),
     };
 
-    // Missing upstream: the xsd:int case. The upstream AsObject is internal and reads xsd:int as long.
+    // Missing upstream: the xsd:int and xsd:long cases. The upstream AsObject is internal and reads every integer literal as long.
     internal static object? AsObject(this GraphWrapperNode wrapper) => wrapper switch
     {
         ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeInt, Value: var value } => int.Parse(value, CultureInfo.InvariantCulture),
+        ILiteralNode { NodeType: NodeType.Literal, DataType.AbsoluteUri: XmlSpecsHelper.XmlSchemaDataTypeLong, Value: var value } => long.Parse(value, CultureInfo.InvariantCulture),
         _ => ValueMappings.As<object>(wrapper),
     };
 }
