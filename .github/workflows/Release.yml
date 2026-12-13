@@ -7,6 +7,7 @@ permissions:
 env:
   CONFIGURATION: Release
   DO_NOT_TRACK: 1
+  VERSION: ${{ github.event.release.tag_name }}
 
 on:
   release:
@@ -25,23 +26,17 @@ jobs:
       with:
         global-json-file: global.json
 
-    - name: Install tools
-      run: dotnet tool restore
-
-    - name: GitVersion
-      run: dotnet dotnet-gitversion --output buildserver
-
     - name: Install dependencies
       run: dotnet restore
 
     - name: Build
-      run: dotnet build --no-restore --configuration $CONFIGURATION -p:ContinuousIntegrationBuild=true -p:Version=$GitVersion_SemVer
+      run: dotnet build --no-restore --configuration $CONFIGURATION -p:ContinuousIntegrationBuild=true -p:Version=$VERSION
 
     - name: Test
       run: dotnet test --no-build --configuration $CONFIGURATION
 
     - name: Pack
-      run: dotnet pack --no-build --configuration $CONFIGURATION --output artifacts -p:Version=$GitVersion_SemVer
+      run: dotnet pack --no-build --configuration $CONFIGURATION --output artifacts -p:Version=$VERSION
 
     - name: NuGet login
       id: login
