@@ -8,6 +8,8 @@
     <PackageReference Include="dotNetRDF" />
     <PackageReference Include="ExpressionTreeToolkit.Core" />
     <PackageReference Include="FluentAssertions" />
+    <!-- TODO: Remove when dotNetRDF 4.0.0 is published. It removes AngleSharp (https://github.com/dotnetrdf/dotnetrdf/pull/892). Until then, override the vulnerable transitive version. -->
+    <PackageReference Include="AngleSharp" />
   </ItemGroup>
 
   <ItemGroup>

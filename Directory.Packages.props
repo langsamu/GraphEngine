@@ -5,6 +5,8 @@
   <ItemGroup>
     <PackageVersion Include="dotNetRDF" Version="3.5.2" />
     <PackageVersion Include="langsamu.dotNetRdf.Wrapping" Version="0.1.0-alpha.4" />
+    <!-- TODO: Remove when dotNetRDF 4.0.0 is published. It removes AngleSharp (https://github.com/dotnetrdf/dotnetrdf/pull/892). Until then, override the vulnerable 1.4.0 from dotNetRdf.Core (https://github.com/advisories/GHSA-pgww-w46g-26qg). -->
+    <PackageVersion Include="AngleSharp" Version="1.5.0" />
     <PackageVersion Include="ExpressionTreeToolkit.Core" Version="0.4.0" />
     <PackageVersion Include="FluentAssertions" Version="8.11.0" />
   </ItemGroup>

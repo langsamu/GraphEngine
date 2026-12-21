@@ -27,6 +27,8 @@
   <ItemGroup>
     <PackageReference Include="dotNetRDF" />
     <PackageReference Include="langsamu.dotNetRdf.Wrapping" />
+    <!-- TODO: Remove when dotNetRDF 4.0.0 is published. It removes AngleSharp (https://github.com/dotnetrdf/dotnetrdf/pull/892). Until then, override the vulnerable transitive version. -->
+    <PackageReference Include="AngleSharp" />
   </ItemGroup>
 
   <ItemGroup>
